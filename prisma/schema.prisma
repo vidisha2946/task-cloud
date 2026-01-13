@@ -1,0 +1,153 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = "env("DATABASE_URL")"
+}
+
+model User {
+  id           Int       @id @default(autoincrement()) @map("UserID")
+  userName     String    @unique @map("UserName") @db.VarChar(50)
+  email        String    @unique @map("Email") @db.VarChar(100)
+  passwordHash String    @map("PasswordHash") @db.VarChar(255)
+  createdAt    DateTime  @default(now()) @map("CreatedAt")
+
+  // Relations
+  userRoles       UserRole[]
+  createdProjects Project[]       @relation("ProjectCreator")
+  assignedTasks   Task[]          @relation("TaskAssignee")
+  comments        TaskComment[]
+  taskChanges     TaskHistory[]
+  taskAssignees   TaskAssignee[]
+
+  @@map("Users")
+}
+
+model Role {
+  id       Int        @id @default(autoincrement()) @map("RoleID")
+  roleName String     @unique @map("RoleName") @db.VarChar(50)
+
+  // Relations
+  userRoles UserRole[]
+
+  @@map("Roles")
+}
+
+model UserRole {
+  id     Int @id @default(autoincrement()) @map("UserRoleID")
+  userId Int @map("UserID")
+  roleId Int @map("RoleID")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+  @@map("UserRoles")
+}
+
+model Project {
+  id          Int       @id @default(autoincrement()) @map("ProjectID")
+  projectName String    @map("ProjectName") @db.VarChar(100)
+  description String?   @map("Description") @db.VarChar(255)
+  createdBy   Int       @map("CreatedBy")
+  createdAt   DateTime  @default(now()) @map("CreatedAt")
+
+  // Relations
+  creator   User       @relation("ProjectCreator", fields: [createdBy], references: [id], onDelete: Cascade)
+  taskLists TaskList[]
+
+  @@map("Projects")
+}
+
+model TaskList {
+  id        Int    @id @default(autoincrement()) @map("ListID")
+  projectId Int    @map("ProjectID")
+  listName  String @map("ListName") @db.VarChar(100)
+
+  // Relations
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tasks   Task[]
+
+  @@map("TaskLists")
+}
+
+model Task {
+  id          Int       @id @default(autoincrement()) @map("TaskID")
+  listId      Int       @map("ListID")
+  assignedTo  Int?      @map("AssignedTo")
+  title       String    @map("Title") @db.VarChar(100)
+  description String?   @map("Description") @db.VarChar(255)
+  priority    Priority  @default(Medium) @map("Priority")
+  status      Status    @default(Pending) @map("Status")
+  dueDate     DateTime? @map("DueDate") @db.Date
+  createdAt   DateTime  @default(now()) @map("CreatedAt")
+
+  // Relations
+  taskList TaskList      @relation(fields: [listId], references: [id], onDelete: Cascade)
+  assignee User?         @relation("TaskAssignee", fields: [assignedTo], references: [id], onDelete: SetNull)
+  comments TaskComment[]
+  history  TaskHistory[]
+
+  // Many-to-many for multiple assignees (Manager feature)
+  taskAssignees TaskAssignee[]
+
+  @@map("Tasks")
+}
+
+// Junction table for multiple assignees per task
+model TaskAssignee {
+  id     Int @id @default(autoincrement())
+  taskId Int @map("TaskID")
+  userId Int @map("UserID")
+
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, userId])
+  @@map("TaskAssignees")
+}
+
+model TaskComment {
+  id          Int      @id @default(autoincrement()) @map("CommentID")
+  taskId      Int      @map("TaskID")
+  userId      Int      @map("UserID")
+  commentText String   @map("CommentText") @db.VarChar(255)
+  createdAt   DateTime @default(now()) @map("CreatedAt")
+
+  // Relations
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("TaskComments")
+}
+
+model TaskHistory {
+  id         Int      @id @default(autoincrement()) @map("HistoryID")
+  taskId     Int      @map("TaskID")
+  changedBy  Int      @map("ChangedBy")
+  changeType String   @map("ChangeType") @db.VarChar(50)
+  oldValue   String?  @map("OldValue") @db.VarChar(255)
+  newValue   String?  @map("NewValue") @db.VarChar(255)
+  changeTime DateTime @default(now()) @map("ChangeTime")
+
+  // Relations
+  task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [changedBy], references: [id], onDelete: Cascade)
+
+  @@map("TaskHistory")
+}
+
+enum Priority {
+  Low
+  Medium
+  High
+}
+
+enum Status {
+  Pending
+  InProgress @map("In Progress")
+  Completed
+}
