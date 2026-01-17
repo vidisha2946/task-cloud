@@ -28,8 +28,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Get user
-    const user = await prisma.user.findUnique({
-      where: { id: session.userId },
+    const user = await prisma.users.findUnique({
+      where: { UserID: session.userId },
     });
 
     if (!user) {
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Verify current password
-    const isValidPassword = await compare(currentPassword, user.passwordHash);
+    const isValidPassword = await compare(currentPassword, user.PasswordHash);
 
     if (!isValidPassword) {
       return NextResponse.json(
@@ -50,9 +50,9 @@ export async function POST(request: NextRequest) {
     const newPasswordHash = await hash(newPassword, 12);
 
     // Update password
-    await prisma.user.update({
-      where: { id: session.userId },
-      data: { passwordHash: newPasswordHash },
+    await prisma.users.update({
+      where: { UserID: session.userId },
+      data: { PasswordHash: newPasswordHash },
     });
 
     return NextResponse.json({ message: "Password changed successfully" });

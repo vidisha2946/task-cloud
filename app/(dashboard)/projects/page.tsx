@@ -52,11 +52,14 @@ export default function ProjectsPage() {
 
   useEffect(() => {
     fetchProjects();
-  }, []);
+  }, [searchQuery]);
 
   const fetchProjects = async () => {
     try {
-      const response = await fetch("/api/projects");
+      const params = new URLSearchParams();
+      if (searchQuery) params.append("search", searchQuery);
+
+      const response = await fetch(`/api/projects?${params.toString()}`);
       if (response.ok) {
         const data = await response.json();
         setProjects(data);
@@ -90,12 +93,6 @@ export default function ProjectsPage() {
       setCreating(false);
     }
   };
-
-  const filteredProjects = projects.filter(
-    (project) =>
-      project.projectName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.description?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
 
   if (loading) {
     return (
@@ -174,7 +171,7 @@ export default function ProjectsPage() {
       <div className="relative max-w-md">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
-          placeholder="Search projects..."
+          placeholder="Search by project name, description, or creator..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="pl-10"
@@ -182,7 +179,7 @@ export default function ProjectsPage() {
       </div>
 
       {/* Projects Grid */}
-      {filteredProjects.length === 0 ? (
+      {projects.length === 0 ? (
         <Card className="p-12">
           <div className="text-center">
             <FolderKanban className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
@@ -202,7 +199,7 @@ export default function ProjectsPage() {
         </Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project) => (
+          {projects.map((project) => (
             <Link key={project.id} href={`/projects/${project.id}`}>
               <Card className="hover:shadow-md transition-shadow cursor-pointer h-full">
                 <CardHeader>

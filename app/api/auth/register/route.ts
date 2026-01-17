@@ -24,9 +24,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Check if user already exists
-    const existingUser = await prisma.user.findFirst({
+    const existingUser = await prisma.users.findFirst({
       where: {
-        OR: [{ email }, { userName }],
+        OR: [{ Email: email }, { UserName: userName }],
       },
     });
 
@@ -41,38 +41,38 @@ export async function POST(request: NextRequest) {
     const passwordHash = await hash(password, 12);
 
     // Create user
-    const user = await prisma.user.create({
+    const user = await prisma.users.create({
       data: {
-        userName,
-        email,
-        passwordHash,
+        UserName: userName,
+        Email: email,
+        PasswordHash: passwordHash,
       },
     });
 
     // Get or create role
-    let roleRecord = await prisma.role.findUnique({
-      where: { roleName: role },
+    let roleRecord = await prisma.roles.findUnique({
+      where: { RoleName: role },
     });
 
     if (!roleRecord) {
-      roleRecord = await prisma.role.create({
-        data: { roleName: role },
+      roleRecord = await prisma.roles.create({
+        data: { RoleName: role },
       });
     }
 
     // Assign role to user
-    await prisma.userRole.create({
+    await prisma.userroles.create({
       data: {
-        userId: user.id,
-        roleId: roleRecord.id,
+        UserID: user.UserID,
+        RoleID: roleRecord.RoleID,
       },
     });
 
     // Generate token
     const token = generateToken({
-      userId: user.id,
-      email: user.email,
-      userName: user.userName,
+      userId: user.UserID,
+      email: user.Email,
+      userName: user.UserName,
       role: role,
     });
 
@@ -80,9 +80,9 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json({
       message: "Registration successful",
       user: {
-        id: user.id,
-        userName: user.userName,
-        email: user.email,
+        id: user.UserID,
+        userName: user.UserName,
+        email: user.Email,
         role: role,
       },
     });

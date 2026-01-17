@@ -2,48 +2,82 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Pastel Color Theme - Light Mode */
+    --background: 240 100% 98%;
+    --foreground: 240 10% 20%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 240 10% 20%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.5rem;
+    --popover-foreground: 240 10% 20%;
+    --primary: 262 83% 70%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 330 70% 85%;
+    --secondary-foreground: 330 50% 30%;
+    --muted: 240 30% 94%;
+    --muted-foreground: 240 10% 50%;
+    --accent: 180 60% 85%;
+    --accent-foreground: 180 40% 25%;
+    --destructive: 0 72% 70%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 20% 90%;
+    --input: 240 20% 90%;
+    --ring: 262 83% 70%;
+    --radius: 0.75rem;
+
+    /* Sidebar specific colors */
+    --sidebar: 262 50% 97%;
+    --sidebar-foreground: 262 30% 30%;
+    --sidebar-accent: 262 83% 70%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 262 30% 90%;
+    --sidebar-muted: 262 20% 92%;
+
+    /* Additional pastel accents */
+    --pastel-pink: 330 70% 85%;
+    --pastel-blue: 200 80% 85%;
+    --pastel-green: 150 60% 85%;
+    --pastel-yellow: 45 90% 88%;
+    --pastel-purple: 262 70% 88%;
+    --pastel-orange: 25 90% 85%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    /* Pastel Color Theme - Dark Mode */
+    --background: 260 30% 10%;
+    --foreground: 260 10% 95%;
+    --card: 260 25% 14%;
+    --card-foreground: 260 10% 95%;
+    --popover: 260 25% 14%;
+    --popover-foreground: 260 10% 95%;
+    --primary: 262 70% 65%;
+    --primary-foreground: 260 30% 10%;
+    --secondary: 330 40% 35%;
+    --secondary-foreground: 330 30% 90%;
+    --muted: 260 20% 20%;
+    --muted-foreground: 260 10% 65%;
+    --accent: 180 40% 30%;
+    --accent-foreground: 180 30% 90%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 20% 20%;
+    --input: 260 20% 20%;
+    --ring: 262 70% 65%;
+
+    /* Sidebar specific colors - Dark */
+    --sidebar: 260 30% 12%;
+    --sidebar-foreground: 260 10% 90%;
+    --sidebar-accent: 262 70% 55%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 260 20% 18%;
+    --sidebar-muted: 260 20% 16%;
+
+    /* Additional pastel accents - Dark */
+    --pastel-pink: 330 50% 45%;
+    --pastel-blue: 200 50% 45%;
+    --pastel-green: 150 40% 40%;
+    --pastel-yellow: 45 60% 50%;
+    --pastel-purple: 262 50% 50%;
+    --pastel-orange: 25 60% 50%;
   }
 }
 
@@ -67,6 +101,23 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+
+  /* Sidebar colors */
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-muted: hsl(var(--sidebar-muted));
+
+  /* Pastel accent colors */
+  --color-pastel-pink: hsl(var(--pastel-pink));
+  --color-pastel-blue: hsl(var(--pastel-blue));
+  --color-pastel-green: hsl(var(--pastel-green));
+  --color-pastel-yellow: hsl(var(--pastel-yellow));
+  --color-pastel-purple: hsl(var(--pastel-purple));
+  --color-pastel-orange: hsl(var(--pastel-orange));
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -76,8 +127,66 @@
   * {
     border-color: hsl(var(--border));
   }
+
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.4);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.6);
+  }
+}
+
+/* Custom utility classes for pastel gradients */
+@layer utilities {
+  .gradient-pastel {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--pastel-purple)) 0%,
+      hsl(var(--pastel-pink)) 50%,
+      hsl(var(--pastel-blue)) 100%
+    );
+  }
+
+  .gradient-pastel-subtle {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--pastel-purple) / 0.3) 0%,
+      hsl(var(--pastel-pink) / 0.3) 50%,
+      hsl(var(--pastel-blue) / 0.3) 100%
+    );
+  }
+
+  .shadow-pastel {
+    box-shadow: 0 4px 20px -4px hsl(var(--primary) / 0.15),
+                0 2px 8px -2px hsl(var(--primary) / 0.1);
+  }
+
+  .shadow-pastel-lg {
+    box-shadow: 0 8px 30px -6px hsl(var(--primary) / 0.2),
+                0 4px 12px -4px hsl(var(--primary) / 0.1);
   }
 }

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { createNotification } from "@/lib/notifications";
+import { sendPushNotification } from "@/lib/push-notifications";
 
 export async function POST(
   request: NextRequest,
@@ -24,26 +26,49 @@ export async function POST(
       );
     }
 
-    const comment = await prisma.taskComment.create({
+    // Get the task to notify the assignee
+    const task = await prisma.tasks.findUnique({
+      where: { TaskID: taskId },
+      select: { Title: true, AssignedTo: true },
+    });
+
+    const comment = await prisma.taskcomments.create({
       data: {
-        taskId,
-        userId: session.userId,
-        commentText,
+        TaskID: taskId,
+        UserID: session.userId,
+        CommentText: commentText,
       },
       include: {
-        user: { select: { id: true, userName: true } },
+        users: { select: { UserID: true, UserName: true } },
       },
     });
 
     // Log comment in history
-    await prisma.taskHistory.create({
+    await prisma.taskhistory.create({
       data: {
-        taskId,
-        changedBy: session.userId,
-        changeType: "Added Comment",
-        newValue: commentText.substring(0, 100),
+        TaskID: taskId,
+        ChangedBy: session.userId,
+        ChangeType: "Added Comment",
       },
     });
+
+    // Notify the task assignee about the new comment (if not the commenter)
+    if (task?.AssignedTo && task.AssignedTo !== session.userId) {
+      await createNotification({
+        userId: task.AssignedTo,
+        type: "TASK_COMMENTED",
+        title: "New Comment",
+        message: `${session.userName} commented on "${task.Title}"`,
+        relatedId: taskId,
+        relatedType: "task",
+      });
+      sendPushNotification(task.AssignedTo, {
+        title: "New Comment",
+        message: `${session.userName} commented on "${task.Title}"`,
+        url: `/my-tasks?taskId=${taskId}`,
+        notificationId: comment.CommentID,
+      });
+    }
 
     return NextResponse.json(comment, { status: 201 });
   } catch (error) {

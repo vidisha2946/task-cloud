@@ -36,37 +36,43 @@ import { formatDistanceToNow, format } from "date-fns";
 import Link from "next/link";
 
 interface Task {
-  id: number;
-  title: string;
-  description: string | null;
-  priority: string;
-  status: string;
-  dueDate: string | null;
-  createdAt: string;
-  assignee: { id: number; userName: string } | null;
-  taskList: { project: { id: number; projectName: string } };
-  _count?: { comments: number };
+  TaskID: number;
+  Title: string;
+  Description: string | null;
+  Priority: string;
+  Status: string;
+  DueDate: string | null;
+  CreatedAt: string;
+  users: { UserID: number; UserName: string } | null;
+  tasklists: { projects: { ProjectID: number; ProjectName: string } | null } | null;
+  _count?: { taskcomments: number };
 }
 
 interface Comment {
-  id: number;
-  commentText: string;
-  createdAt: string;
-  user: { id: number; userName: string };
+  CommentID: number;
+  CommentText: string;
+  CreatedAt: string;
+  users: { UserID: number; UserName: string } | null;
 }
 
 interface HistoryItem {
-  id: number;
-  changeType: string;
-  oldValue: string | null;
-  newValue: string | null;
-  changeTime: string;
-  user: { userName: string };
+  HistoryID: number;
+  ChangeType: string;
+  ChangeTime: string;
+  users: { UserName: string } | null;
 }
 
-interface TaskDetails extends Task {
-  comments: Comment[];
-  history: HistoryItem[];
+interface TaskDetails {
+  TaskID: number;
+  Title: string;
+  Description: string | null;
+  Priority: string;
+  Status: string;
+  DueDate: string | null;
+  users: { UserID: number; UserName: string } | null;
+  tasklists: { projects: { ProjectID: number; ProjectName: string } | null } | null;
+  taskcomments: Comment[];
+  taskhistory: HistoryItem[];
 }
 
 export default function MyTasksPage() {
@@ -124,7 +130,7 @@ export default function MyTasksPage() {
 
     setSubmittingComment(true);
     try {
-      const response = await fetch(`/api/tasks/${selectedTask.id}/comments`, {
+      const response = await fetch(`/api/tasks/${selectedTask.TaskID}/comments`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ commentText: newComment }),
@@ -132,7 +138,7 @@ export default function MyTasksPage() {
 
       if (response.ok) {
         setNewComment("");
-        fetchTaskDetails(selectedTask.id);
+        fetchTaskDetails(selectedTask.TaskID);
       }
     } catch (error) {
       console.error("Failed to add comment:", error);
@@ -146,13 +152,13 @@ export default function MyTasksPage() {
 
     setUpdatingStatus(true);
     try {
-      await fetch(`/api/tasks/${selectedTask.id}`, {
+      await fetch(`/api/tasks/${selectedTask.TaskID}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ status: newStatus }),
       });
 
-      fetchTaskDetails(selectedTask.id);
+      fetchTaskDetails(selectedTask.TaskID);
       fetchTasks();
     } catch (error) {
       console.error("Failed to update status:", error);
@@ -178,7 +184,7 @@ export default function MyTasksPage() {
     switch (status) {
       case "Completed":
         return "success";
-      case "InProgress":
+      case "In Progress":
         return "default";
       case "Pending":
         return "secondary";
@@ -227,7 +233,7 @@ export default function MyTasksPage() {
           <SelectContent>
             <SelectItem value="all">All Status</SelectItem>
             <SelectItem value="Pending">Pending</SelectItem>
-            <SelectItem value="InProgress">In Progress</SelectItem>
+            <SelectItem value="In Progress">In Progress</SelectItem>
             <SelectItem value="Completed">Completed</SelectItem>
           </SelectContent>
         </Select>
@@ -261,18 +267,18 @@ export default function MyTasksPage() {
         <div className="space-y-4">
           {tasks.map((task) => (
             <Card
-              key={task.id}
+              key={task.TaskID}
               className={`cursor-pointer hover:shadow-md transition-shadow ${
-                isOverdue(task.dueDate, task.status) ? "border-red-500" : ""
+                isOverdue(task.DueDate, task.Status) ? "border-red-500" : ""
               }`}
-              onClick={() => fetchTaskDetails(task.id)}
+              onClick={() => fetchTaskDetails(task.TaskID)}
             >
               <CardContent className="p-4">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-medium truncate">{task.title}</h3>
-                      {isOverdue(task.dueDate, task.status) && (
+                      <h3 className="font-medium truncate">{task.Title}</h3>
+                      {isOverdue(task.DueDate, task.Status) && (
                         <Badge variant="destructive" className="text-xs">
                           Overdue
                         </Badge>
@@ -280,34 +286,34 @@ export default function MyTasksPage() {
                     </div>
                     <div className="flex items-center gap-4 text-sm text-muted-foreground">
                       <Link
-                        href={`/projects/${task.taskList.project.id}`}
+                        href={`/projects/${task.tasklists?.projects?.ProjectID || ""}`}
                         className="flex items-center gap-1 hover:text-primary"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <FolderKanban className="h-4 w-4" />
-                        {task.taskList.project.projectName}
+                        {task.tasklists?.projects?.ProjectName || "No project"}
                       </Link>
-                      {task.dueDate && (
+                      {task.DueDate && (
                         <div className="flex items-center gap-1">
                           <Calendar className="h-4 w-4" />
-                          {format(new Date(task.dueDate), "MMM d, yyyy")}
+                          {format(new Date(task.DueDate), "MMM d, yyyy")}
                         </div>
                       )}
-                      {task._count?.comments !== undefined &&
-                        task._count.comments > 0 && (
+                      {task._count?.taskcomments !== undefined &&
+                        task._count.taskcomments > 0 && (
                           <div className="flex items-center gap-1">
                             <MessageSquare className="h-4 w-4" />
-                            {task._count.comments}
+                            {task._count.taskcomments}
                           </div>
                         )}
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge variant={getPriorityVariant(task.priority) as "destructive" | "warning" | "secondary" | "outline"}>
-                      {task.priority}
+                    <Badge variant={getPriorityVariant(task.Priority) as "destructive" | "warning" | "secondary" | "outline"}>
+                      {task.Priority}
                     </Badge>
-                    <Badge variant={getStatusVariant(task.status) as "success" | "default" | "secondary" | "outline"}>
-                      {task.status === "InProgress" ? "In Progress" : task.status}
+                    <Badge variant={getStatusVariant(task.Status) as "success" | "default" | "secondary" | "outline"}>
+                      {task.Status}
                     </Badge>
                   </div>
                 </div>
@@ -323,13 +329,13 @@ export default function MyTasksPage() {
           {selectedTask && (
             <>
               <SheetHeader>
-                <SheetTitle className="text-xl">{selectedTask.title}</SheetTitle>
+                <SheetTitle className="text-xl">{selectedTask.Title}</SheetTitle>
                 <SheetDescription>
                   <Link
-                    href={`/projects/${selectedTask.taskList.project.id}`}
+                    href={`/projects/${selectedTask.tasklists?.projects?.ProjectID || ""}`}
                     className="hover:text-primary"
                   >
-                    {selectedTask.taskList.project.projectName}
+                    {selectedTask.tasklists?.projects?.ProjectName || "No project"}
                   </Link>
                 </SheetDescription>
               </SheetHeader>
@@ -341,7 +347,7 @@ export default function MyTasksPage() {
                   <div className="flex gap-2">
                     <Button
                       size="sm"
-                      variant={selectedTask.status === "Pending" ? "default" : "outline"}
+                      variant={selectedTask.Status === "Pending" ? "default" : "outline"}
                       onClick={() => handleUpdateStatus("Pending")}
                       disabled={updatingStatus}
                     >
@@ -349,15 +355,15 @@ export default function MyTasksPage() {
                     </Button>
                     <Button
                       size="sm"
-                      variant={selectedTask.status === "InProgress" ? "default" : "outline"}
-                      onClick={() => handleUpdateStatus("InProgress")}
+                      variant={selectedTask.Status === "In Progress" ? "default" : "outline"}
+                      onClick={() => handleUpdateStatus("In Progress")}
                       disabled={updatingStatus}
                     >
                       In Progress
                     </Button>
                     <Button
                       size="sm"
-                      variant={selectedTask.status === "Completed" ? "default" : "outline"}
+                      variant={selectedTask.Status === "Completed" ? "default" : "outline"}
                       onClick={() => handleUpdateStatus("Completed")}
                       disabled={updatingStatus}
                     >
@@ -370,11 +376,11 @@ export default function MyTasksPage() {
 
                 {/* Task Info */}
                 <div className="space-y-4">
-                  {selectedTask.description && (
+                  {selectedTask.Description && (
                     <div>
                       <h4 className="text-sm font-medium mb-2">Description</h4>
                       <p className="text-sm text-muted-foreground">
-                        {selectedTask.description}
+                        {selectedTask.Description}
                       </p>
                     </div>
                   )}
@@ -383,17 +389,17 @@ export default function MyTasksPage() {
                     <div>
                       <h4 className="text-sm font-medium mb-2">Priority</h4>
                       <Badge
-                        variant={getPriorityVariant(selectedTask.priority) as "destructive" | "warning" | "secondary" | "outline"}
+                        variant={getPriorityVariant(selectedTask.Priority) as "destructive" | "warning" | "secondary" | "outline"}
                       >
-                        {selectedTask.priority}
+                        {selectedTask.Priority}
                       </Badge>
                     </div>
-                    {selectedTask.dueDate && (
+                    {selectedTask.DueDate && (
                       <div>
                         <h4 className="text-sm font-medium mb-2">Due Date</h4>
                         <div className="flex items-center gap-2 text-sm text-muted-foreground">
                           <Calendar className="h-4 w-4" />
-                          {format(new Date(selectedTask.dueDate), "MMMM d, yyyy")}
+                          {format(new Date(selectedTask.DueDate), "MMMM d, yyyy")}
                         </div>
                       </div>
                     )}
@@ -405,7 +411,7 @@ export default function MyTasksPage() {
                 {/* Comments */}
                 <div className="space-y-4">
                   <h4 className="text-sm font-medium">
-                    Comments ({selectedTask.comments.length})
+                    Comments ({selectedTask.taskcomments?.length || 0})
                   </h4>
 
                   <form onSubmit={handleAddComment} className="flex gap-2">
@@ -424,32 +430,32 @@ export default function MyTasksPage() {
                   </form>
 
                   <ScrollArea className="h-[200px]">
-                    {selectedTask.comments.length === 0 ? (
+                    {!selectedTask.taskcomments || selectedTask.taskcomments.length === 0 ? (
                       <p className="text-sm text-muted-foreground text-center py-4">
                         No comments yet
                       </p>
                     ) : (
                       <div className="space-y-4">
-                        {selectedTask.comments.map((comment) => (
-                          <div key={comment.id} className="flex gap-3">
+                        {selectedTask.taskcomments.map((comment) => (
+                          <div key={comment.CommentID} className="flex gap-3">
                             <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                               <span className="text-xs font-medium text-primary">
-                                {comment.user.userName.charAt(0).toUpperCase()}
+                                {comment.users?.UserName?.charAt(0).toUpperCase() || "?"}
                               </span>
                             </div>
                             <div className="flex-1">
                               <div className="flex items-center gap-2">
                                 <span className="text-sm font-medium">
-                                  {comment.user.userName}
+                                  {comment.users?.UserName || "Unknown"}
                                 </span>
                                 <span className="text-xs text-muted-foreground">
-                                  {formatDistanceToNow(new Date(comment.createdAt), {
+                                  {formatDistanceToNow(new Date(comment.CreatedAt), {
                                     addSuffix: true,
                                   })}
                                 </span>
                               </div>
                               <p className="text-sm text-muted-foreground mt-1">
-                                {comment.commentText}
+                                {comment.CommentText}
                               </p>
                             </div>
                           </div>
@@ -465,24 +471,24 @@ export default function MyTasksPage() {
                 <div className="space-y-4">
                   <h4 className="text-sm font-medium">History</h4>
                   <ScrollArea className="h-[150px]">
-                    {selectedTask.history.length === 0 ? (
+                    {!selectedTask.taskhistory || selectedTask.taskhistory.length === 0 ? (
                       <p className="text-sm text-muted-foreground text-center py-4">
                         No history yet
                       </p>
                     ) : (
                       <div className="space-y-3">
-                        {selectedTask.history.map((item) => (
-                          <div key={item.id} className="flex items-start gap-3">
+                        {selectedTask.taskhistory.map((item) => (
+                          <div key={item.HistoryID} className="flex items-start gap-3">
                             <Clock className="h-4 w-4 text-muted-foreground mt-0.5" />
                             <div className="flex-1">
                               <p className="text-sm">
                                 <span className="font-medium">
-                                  {item.user.userName}
+                                  {item.users?.UserName || "Unknown"}
                                 </span>{" "}
-                                {item.changeType.toLowerCase()}
+                                {item.ChangeType.toLowerCase()}
                               </p>
                               <p className="text-xs text-muted-foreground">
-                                {formatDistanceToNow(new Date(item.changeTime), {
+                                {formatDistanceToNow(new Date(item.ChangeTime), {
                                   addSuffix: true,
                                 })}
                               </p>

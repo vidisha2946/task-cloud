@@ -16,12 +16,12 @@ export async function POST(request: NextRequest) {
     }
 
     // Find user
-    const user = await prisma.user.findUnique({
-      where: { email },
+    const user = await prisma.users.findUnique({
+      where: { Email: email },
       include: {
-        userRoles: {
+        userroles: {
           include: {
-            role: true,
+            roles: true,
           },
         },
       },
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Verify password
-    const isValidPassword = await compare(password, user.passwordHash);
+    const isValidPassword = await compare(password, user.PasswordHash);
 
     if (!isValidPassword) {
       return NextResponse.json(
@@ -45,13 +45,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Get user's role
-    const userRole = user.userRoles[0]?.role?.roleName || "Employee";
+    const userRole = user.userroles[0]?.roles?.RoleName || "Employee";
 
     // Generate token
     const token = generateToken({
-      userId: user.id,
-      email: user.email,
-      userName: user.userName,
+      userId: user.UserID,
+      email: user.Email,
+      userName: user.UserName,
       role: userRole,
     });
 
@@ -59,9 +59,9 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json({
       message: "Login successful",
       user: {
-        id: user.id,
-        userName: user.userName,
-        email: user.email,
+        id: user.UserID,
+        userName: user.UserName,
+        email: user.Email,
         role: userRole,
       },
     });

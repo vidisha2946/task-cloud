@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { tasks_Status, tasks_Priority, users, tasks, projects, tasklists } from "@/generated/prisma/client";
 
 export async function GET() {
   try {
@@ -15,67 +16,68 @@ export async function GET() {
     }
 
     // Task completion by status
-    const tasksByStatus = await prisma.task.groupBy({
-      by: ["status"],
-      _count: { status: true },
+    const tasksByStatus = await prisma.tasks.groupBy({
+      by: ["Status"],
+      _count: { Status: true },
     });
 
     // Task completion by priority
-    const tasksByPriority = await prisma.task.groupBy({
-      by: ["priority"],
-      _count: { priority: true },
+    const tasksByPriority = await prisma.tasks.groupBy({
+      by: ["Priority"],
+      _count: { Priority: true },
     });
 
     // Tasks per user (workload)
-    const tasksByUser = await prisma.user.findMany({
+    const usersData = await prisma.users.findMany({
       select: {
-        id: true,
-        userName: true,
-        assignedTasks: {
-          select: { status: true },
-        },
-        taskAssignees: {
-          select: {
-            task: { select: { status: true } },
-          },
+        UserID: true,
+        UserName: true,
+        tasks: {
+          select: { Status: true },
         },
       },
     });
 
-    const workloadData = tasksByUser.map((user) => {
-      const allTasks = [
-        ...user.assignedTasks,
-        ...user.taskAssignees.map((ta) => ta.task),
-      ];
-      const uniqueTasks = [...new Map(allTasks.map((t) => [JSON.stringify(t), t])).values()];
+    type UserWithTasks = {
+      UserID: number;
+      UserName: string;
+      tasks: { Status: tasks_Status }[];
+    };
+
+    const workloadData = usersData.map((user: UserWithTasks) => {
+      const allTasks = user.tasks;
 
       return {
-        userName: user.userName,
-        totalTasks: uniqueTasks.length,
-        pendingTasks: uniqueTasks.filter((t) => t.status === "Pending").length,
-        inProgressTasks: uniqueTasks.filter((t) => t.status === "InProgress").length,
-        completedTasks: uniqueTasks.filter((t) => t.status === "Completed").length,
+        userName: user.UserName,
+        totalTasks: allTasks.length,
+        pendingTasks: allTasks.filter((t) => t.Status === "Pending").length,
+        inProgressTasks: allTasks.filter((t) => t.Status === "In Progress").length,
+        completedTasks: allTasks.filter((t) => t.Status === "Completed").length,
       };
-    }).filter((u) => u.totalTasks > 0);
+    }).filter((u: { totalTasks: number }) => u.totalTasks > 0);
 
     // Project progress
-    const projects = await prisma.project.findMany({
+    const projectsData = await prisma.projects.findMany({
       include: {
-        taskLists: {
+        tasklists: {
           include: {
-            tasks: { select: { status: true } },
+            tasks: { select: { Status: true } },
           },
         },
       },
     });
 
-    const projectProgress = projects.map((project) => {
-      const allTasks = project.taskLists.flatMap((list) => list.tasks);
+    type ProjectWithTasks = projects & {
+      tasklists: (tasklists & { tasks: { Status: tasks_Status }[] })[];
+    };
+
+    const projectProgress = projectsData.map((project: ProjectWithTasks) => {
+      const allTasks = project.tasklists.flatMap((list: tasklists & { tasks: { Status: tasks_Status }[] }) => list.tasks);
       const totalTasks = allTasks.length;
-      const completedTasks = allTasks.filter((t) => t.status === "Completed").length;
+      const completedTasks = allTasks.filter((t: { Status: tasks_Status }) => t.Status === "Completed").length;
 
       return {
-        projectName: project.projectName,
+        projectName: project.ProjectName,
         totalTasks,
         completedTasks,
         progress: totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0,
@@ -83,26 +85,26 @@ export async function GET() {
     });
 
     // Overdue tasks count
-    const overdueTasks = await prisma.task.count({
+    const overdueTasks = await prisma.tasks.count({
       where: {
-        dueDate: { lt: new Date() },
-        status: { not: "Completed" },
+        DueDate: { lt: new Date() },
+        Status: { not: "Completed" },
       },
     });
 
     // Total stats
-    const totalTasks = await prisma.task.count();
-    const totalProjects = await prisma.project.count();
-    const totalUsers = await prisma.user.count();
+    const totalTasks = await prisma.tasks.count();
+    const totalProjects = await prisma.projects.count();
+    const totalUsers = await prisma.users.count();
 
     return NextResponse.json({
-      tasksByStatus: tasksByStatus.map((t) => ({
-        status: t.status,
-        count: t._count.status,
+      tasksByStatus: tasksByStatus.map((t: { Status: tasks_Status; _count: { Status: number } }) => ({
+        status: t.Status,
+        count: t._count.Status,
       })),
-      tasksByPriority: tasksByPriority.map((t) => ({
-        priority: t.priority,
-        count: t._count.priority,
+      tasksByPriority: tasksByPriority.map((t: { Priority: tasks_Priority; _count: { Priority: number } }) => ({
+        priority: t.Priority,
+        count: t._count.Priority,
       })),
       workloadData,
       projectProgress,

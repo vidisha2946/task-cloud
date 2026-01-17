@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { projects, users, tasklists, tasks } from "@/generated/prisma/client";
 
-export async function GET() {
+type ProjectWithRelations = projects & {
+  users: { UserName: string } | null;
+  tasklists: (tasklists & { tasks: { Status: string }[] })[];
+};
+
+export async function GET(request: NextRequest) {
   try {
     const session = await getSession();
 
@@ -10,33 +16,47 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const projects = await prisma.project.findMany({
+    const { searchParams } = new URL(request.url);
+    const search = searchParams.get("search");
+
+    const where: Record<string, unknown> = {};
+
+    if (search) {
+      where.OR = [
+        { ProjectName: { contains: search } },
+        { Description: { contains: search } },
+        { users: { UserName: { contains: search } } },
+      ];
+    }
+
+    const projectsData = await prisma.projects.findMany({
+      where,
       include: {
-        creator: { select: { userName: true } },
-        taskLists: {
+        users: { select: { UserName: true } },
+        tasklists: {
           include: {
             tasks: {
-              select: { status: true },
+              select: { Status: true },
             },
           },
         },
       },
-      orderBy: { createdAt: "desc" },
+      orderBy: { CreatedAt: "desc" },
     });
 
     // Transform to include task counts
-    const projectsWithStats = projects.map((project) => {
-      const allTasks = project.taskLists.flatMap((list) => list.tasks);
+    const projectsWithStats = projectsData.map((project: ProjectWithRelations) => {
+      const allTasks = project.tasklists.flatMap((list: tasklists & { tasks: { Status: string }[] }) => list.tasks);
       const totalTasks = allTasks.length;
-      const completedTasks = allTasks.filter((t) => t.status === "Completed").length;
+      const completedTasks = allTasks.filter((t: { Status: string }) => t.Status === "Completed").length;
 
       return {
-        id: project.id,
-        projectName: project.projectName,
-        description: project.description,
-        createdBy: project.createdBy,
-        creatorName: project.creator.userName,
-        createdAt: project.createdAt,
+        id: project.ProjectID,
+        projectName: project.ProjectName,
+        description: project.Description,
+        createdBy: project.CreatedBy,
+        creatorName: project.users?.UserName,
+        createdAt: project.CreatedAt,
         totalTasks,
         completedTasks,
         progress: totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0,
@@ -77,20 +97,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const project = await prisma.project.create({
+    const project = await prisma.projects.create({
       data: {
-        projectName,
-        description,
-        createdBy: session.userId,
+        ProjectName: projectName,
+        Description: description,
+        CreatedBy: session.userId,
       },
     });
 
     // Create default task lists
-    await prisma.taskList.createMany({
+    await prisma.tasklists.createMany({
       data: [
-        { projectId: project.id, listName: "To Do" },
-        { projectId: project.id, listName: "In Progress" },
-        { projectId: project.id, listName: "Done" },
+        { ProjectID: project.ProjectID, ListName: "To Do" },
+        { ProjectID: project.ProjectID, ListName: "In Progress" },
+        { ProjectID: project.ProjectID, ListName: "Done" },
       ],
     });
 

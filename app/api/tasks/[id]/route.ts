@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { createNotification } from "@/lib/notifications";
+import { sendPushNotification } from "@/lib/push-notifications";
 
 export async function GET(
   request: NextRequest,
@@ -16,23 +18,20 @@ export async function GET(
     const { id } = await params;
     const taskId = parseInt(id);
 
-    const task = await prisma.task.findUnique({
-      where: { id: taskId },
+    const task = await prisma.tasks.findUnique({
+      where: { TaskID: taskId },
       include: {
-        assignee: { select: { id: true, userName: true, email: true } },
-        taskAssignees: {
-          include: { user: { select: { id: true, userName: true, email: true } } },
+        users: { select: { UserID: true, UserName: true, Email: true } },
+        tasklists: {
+          include: { projects: { select: { ProjectID: true, ProjectName: true } } },
         },
-        taskList: {
-          include: { project: { select: { id: true, projectName: true } } },
+        taskcomments: {
+          include: { users: { select: { UserID: true, UserName: true } } },
+          orderBy: { CreatedAt: "desc" },
         },
-        comments: {
-          include: { user: { select: { id: true, userName: true } } },
-          orderBy: { createdAt: "desc" },
-        },
-        history: {
-          include: { user: { select: { userName: true } } },
-          orderBy: { changeTime: "desc" },
+        taskhistory: {
+          include: { users: { select: { UserName: true } } },
+          orderBy: { ChangeTime: "desc" },
         },
       },
     });
@@ -67,9 +66,8 @@ export async function PUT(
     const updates = await request.json();
 
     // Get the current task
-    const currentTask = await prisma.task.findUnique({
-      where: { id: taskId },
-      include: { taskAssignees: true },
+    const currentTask = await prisma.tasks.findUnique({
+      where: { TaskID: taskId },
     });
 
     if (!currentTask) {
@@ -78,9 +76,7 @@ export async function PUT(
 
     // Check if employee can edit this task
     if (session.role === "Employee") {
-      const isAssigned =
-        currentTask.assignedTo === session.userId ||
-        currentTask.taskAssignees.some((a) => a.userId === session.userId);
+      const isAssigned = currentTask.AssignedTo === session.userId;
 
       if (!isAssigned) {
         return NextResponse.json(
@@ -91,57 +87,103 @@ export async function PUT(
     }
 
     // Track changes for history
-    const changes: { field: string; oldValue: string; newValue: string }[] = [];
+    const changes: string[] = [];
 
-    if (updates.title && updates.title !== currentTask.title) {
-      changes.push({ field: "Title", oldValue: currentTask.title, newValue: updates.title });
+    if (updates.title && updates.title !== currentTask.Title) {
+      changes.push("Updated Title");
     }
-    if (updates.status && updates.status !== currentTask.status) {
-      changes.push({ field: "Status", oldValue: currentTask.status, newValue: updates.status });
+    if (updates.status && updates.status !== currentTask.Status) {
+      changes.push("Updated Status");
     }
-    if (updates.priority && updates.priority !== currentTask.priority) {
-      changes.push({ field: "Priority", oldValue: currentTask.priority, newValue: updates.priority });
+    if (updates.priority && updates.priority !== currentTask.Priority) {
+      changes.push("Updated Priority");
     }
-    if (updates.listId && updates.listId !== currentTask.listId) {
-      changes.push({ field: "List", oldValue: String(currentTask.listId), newValue: String(updates.listId) });
+    if (updates.listId && updates.listId !== currentTask.ListID) {
+      changes.push("Moved Task");
     }
 
     // Update the task
-    const task = await prisma.task.update({
-      where: { id: taskId },
+    const task = await prisma.tasks.update({
+      where: { TaskID: taskId },
       data: {
-        title: updates.title,
-        description: updates.description,
-        priority: updates.priority,
-        status: updates.status,
-        dueDate: updates.dueDate ? new Date(updates.dueDate) : undefined,
-        listId: updates.listId,
-        assignedTo: updates.assignedTo,
+        Title: updates.title,
+        Description: updates.description,
+        Priority: updates.priority,
+        Status: updates.status,
+        DueDate: updates.dueDate ? new Date(updates.dueDate) : undefined,
+        ListID: updates.listId,
+        AssignedTo: updates.assignedTo,
       },
     });
 
-    // Update assignees if provided
-    if (updates.assigneeIds) {
-      await prisma.taskAssignee.deleteMany({ where: { taskId } });
-      await prisma.taskAssignee.createMany({
-        data: updates.assigneeIds.map((userId: number) => ({
-          taskId,
-          userId,
-        })),
+    // Log changes in history
+    for (const changeType of changes) {
+      await prisma.taskhistory.create({
+        data: {
+          TaskID: taskId,
+          ChangedBy: session.userId,
+          ChangeType: changeType,
+        },
       });
     }
 
-    // Log changes in history
-    for (const change of changes) {
-      await prisma.taskHistory.create({
-        data: {
-          taskId,
-          changedBy: session.userId,
-          changeType: `Updated ${change.field}`,
-          oldValue: change.oldValue,
-          newValue: change.newValue,
-        },
+    // Send notifications for task updates
+    const previousAssignee = currentTask.AssignedTo;
+    const newAssignee = updates.assignedTo;
+
+    // If task was reassigned, notify the new assignee
+    if (newAssignee && newAssignee !== previousAssignee && newAssignee !== session.userId) {
+      await createNotification({
+        userId: newAssignee,
+        type: "TASK_ASSIGNED",
+        title: "Task Assigned",
+        message: `You have been assigned to "${task.Title}"`,
+        relatedId: taskId,
+        relatedType: "task",
       });
+      sendPushNotification(newAssignee, {
+        title: "Task Assigned",
+        message: `You have been assigned to "${task.Title}"`,
+        url: `/my-tasks?taskId=${taskId}`,
+        notificationId: taskId,
+      });
+    }
+
+    // Notify assignee about task updates (if not the one making changes)
+    if (task.AssignedTo && task.AssignedTo !== session.userId && changes.length > 0) {
+      await createNotification({
+        userId: task.AssignedTo,
+        type: "TASK_UPDATED",
+        title: "Task Updated",
+        message: `"${task.Title}" has been updated: ${changes.join(", ")}`,
+        relatedId: taskId,
+        relatedType: "task",
+      });
+      sendPushNotification(task.AssignedTo, {
+        title: "Task Updated",
+        message: `"${task.Title}" has been updated`,
+        url: `/my-tasks?taskId=${taskId}`,
+        notificationId: taskId,
+      });
+    }
+
+    // Notify if task was completed
+    if (updates.status === "Completed" && currentTask.Status !== "Completed") {
+      // Notify the project creator if different from current user
+      const tasklist = await prisma.tasklists.findUnique({
+        where: { ListID: task.ListID! },
+        include: { projects: true },
+      });
+      if (tasklist?.projects?.CreatedBy && tasklist.projects.CreatedBy !== session.userId) {
+        await createNotification({
+          userId: tasklist.projects.CreatedBy,
+          type: "TASK_COMPLETED",
+          title: "Task Completed",
+          message: `"${task.Title}" has been marked as completed`,
+          relatedId: taskId,
+          relatedType: "task",
+        });
+      }
     }
 
     return NextResponse.json(task);
@@ -175,8 +217,8 @@ export async function DELETE(
     const { id } = await params;
     const taskId = parseInt(id);
 
-    await prisma.task.delete({
-      where: { id: taskId },
+    await prisma.tasks.delete({
+      where: { TaskID: taskId },
     });
 
     return NextResponse.json({ message: "Task deleted" });

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { tasks_Status } from "@/generated/prisma/client";
 
 export async function GET() {
   try {
@@ -13,74 +14,55 @@ export async function GET() {
     const isManager = session.role === "Manager";
 
     // Get task statistics
-    const taskStats = await prisma.task.groupBy({
-      by: ["status"],
+    const taskStats = await prisma.tasks.groupBy({
+      by: ["Status"],
       where: isManager
         ? {}
-        : {
-            OR: [
-              { assignedTo: session.userId },
-              { taskAssignees: { some: { userId: session.userId } } },
-            ],
-          },
-      _count: { status: true },
+        : { AssignedTo: session.userId },
+      _count: { Status: true },
     });
 
-    const pendingCount = taskStats.find((s) => s.status === "Pending")?._count.status || 0;
-    const inProgressCount = taskStats.find((s) => s.status === "InProgress")?._count.status || 0;
-    const completedCount = taskStats.find((s) => s.status === "Completed")?._count.status || 0;
+    const pendingCount = taskStats.find((s: { Status: tasks_Status }) => s.Status === "Pending")?._count.Status || 0;
+    const inProgressCount = taskStats.find((s: { Status: tasks_Status }) => s.Status === "In Progress")?._count.Status || 0;
+    const completedCount = taskStats.find((s: { Status: tasks_Status }) => s.Status === "Completed")?._count.Status || 0;
     const totalTasks = pendingCount + inProgressCount + completedCount;
 
     // Get overdue tasks
-    const overdueCount = await prisma.task.count({
+    const overdueCount = await prisma.tasks.count({
       where: {
-        ...(isManager
-          ? {}
-          : {
-              OR: [
-                { assignedTo: session.userId },
-                { taskAssignees: { some: { userId: session.userId } } },
-              ],
-            }),
-        dueDate: { lt: new Date() },
-        status: { not: "Completed" },
+        ...(isManager ? {} : { AssignedTo: session.userId }),
+        DueDate: { lt: new Date() },
+        Status: { not: "Completed" },
       },
     });
 
     // Get project count
-    const projectCount = await prisma.project.count({
-      where: isManager ? {} : { createdBy: session.userId },
+    const projectCount = await prisma.projects.count({
+      where: isManager ? {} : { CreatedBy: session.userId },
     });
 
     // Get recent tasks
-    const recentTasks = await prisma.task.findMany({
-      where: isManager
-        ? {}
-        : {
-            OR: [
-              { assignedTo: session.userId },
-              { taskAssignees: { some: { userId: session.userId } } },
-            ],
-          },
+    const recentTasks = await prisma.tasks.findMany({
+      where: isManager ? {} : { AssignedTo: session.userId },
       include: {
-        assignee: { select: { userName: true } },
-        taskList: {
+        users: { select: { UserName: true } },
+        tasklists: {
           include: {
-            project: { select: { projectName: true } },
+            projects: { select: { ProjectName: true } },
           },
         },
       },
-      orderBy: { createdAt: "desc" },
+      orderBy: { CreatedAt: "desc" },
       take: 5,
     });
 
     // Get recent activity (task history)
-    const recentActivity = await prisma.taskHistory.findMany({
+    const recentActivity = await prisma.taskhistory.findMany({
       include: {
-        user: { select: { userName: true } },
-        task: { select: { title: true } },
+        users: { select: { UserName: true } },
+        tasks: { select: { Title: true } },
       },
-      orderBy: { changeTime: "desc" },
+      orderBy: { ChangeTime: "desc" },
       take: 10,
     });
 

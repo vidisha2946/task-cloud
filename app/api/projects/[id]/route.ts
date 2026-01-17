@@ -16,23 +16,20 @@ export async function GET(
     const { id } = await params;
     const projectId = parseInt(id);
 
-    const project = await prisma.project.findUnique({
-      where: { id: projectId },
+    const project = await prisma.projects.findUnique({
+      where: { ProjectID: projectId },
       include: {
-        creator: { select: { userName: true, email: true } },
-        taskLists: {
+        users: { select: { UserName: true, Email: true } },
+        tasklists: {
           include: {
             tasks: {
               include: {
-                assignee: { select: { id: true, userName: true } },
-                taskAssignees: {
-                  include: { user: { select: { id: true, userName: true } } },
-                },
+                users: { select: { UserID: true, UserName: true } },
               },
-              orderBy: { createdAt: "asc" },
+              orderBy: { CreatedAt: "asc" },
             },
           },
-          orderBy: { id: "asc" },
+          orderBy: { ListID: "asc" },
         },
       },
     });
@@ -73,9 +70,9 @@ export async function PUT(
     const projectId = parseInt(id);
     const { projectName, description } = await request.json();
 
-    const project = await prisma.project.update({
-      where: { id: projectId },
-      data: { projectName, description },
+    const project = await prisma.projects.update({
+      where: { ProjectID: projectId },
+      data: { ProjectName: projectName, Description: description },
     });
 
     return NextResponse.json(project);
@@ -109,8 +106,8 @@ export async function DELETE(
     const { id } = await params;
     const projectId = parseInt(id);
 
-    await prisma.project.delete({
-      where: { id: projectId },
+    await prisma.projects.delete({
+      where: { ProjectID: projectId },
     });
 
     return NextResponse.json({ message: "Project deleted" });

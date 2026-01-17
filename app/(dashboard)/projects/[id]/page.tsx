@@ -54,36 +54,31 @@ import {
 import { formatDistanceToNow, format } from "date-fns";
 import Link from "next/link";
 
-interface TaskAssignee {
-  user: { id: number; userName: string };
-}
-
 interface Task {
-  id: number;
-  title: string;
-  description: string | null;
-  priority: string;
-  status: string;
-  dueDate: string | null;
-  createdAt: string;
-  assignee: { id: number; userName: string } | null;
-  taskAssignees: TaskAssignee[];
-  _count?: { comments: number };
+  TaskID: number;
+  Title: string;
+  Description: string | null;
+  Priority: string;
+  Status: string;
+  DueDate: string | null;
+  CreatedAt: string;
+  users: { UserID: number; UserName: string } | null;
+  _count?: { taskcomments: number };
 }
 
 interface TaskList {
-  id: number;
-  listName: string;
+  ListID: number;
+  ListName: string;
   tasks: Task[];
 }
 
 interface Project {
-  id: number;
-  projectName: string;
-  description: string | null;
-  creator: { userName: string; email: string };
-  createdAt: string;
-  taskLists: TaskList[];
+  ProjectID: number;
+  ProjectName: string;
+  Description: string | null;
+  users: { UserName: string; Email: string } | null;
+  CreatedAt: string;
+  tasklists: TaskList[];
 }
 
 interface UserOption {
@@ -94,36 +89,35 @@ interface UserOption {
 }
 
 interface Comment {
-  id: number;
-  commentText: string;
-  createdAt: string;
-  user: { id: number; userName: string };
+  CommentID: number;
+  CommentText: string;
+  CreatedAt: string;
+  users: { UserID: number; UserName: string } | null;
 }
 
 interface HistoryItem {
-  id: number;
-  changeType: string;
-  oldValue: string | null;
-  newValue: string | null;
-  changeTime: string;
-  user: { userName: string };
+  HistoryID: number;
+  ChangeType: string;
+  ChangeTime: string;
+  users: { UserName: string } | null;
 }
 
-interface TaskDetails extends Task {
-  comments: Comment[];
-  history: HistoryItem[];
-  taskList: { project: { id: number; projectName: string } };
+interface TaskDetails {
+  TaskID: number;
+  Title: string;
+  Description: string | null;
+  Priority: string;
+  Status: string;
+  DueDate: string | null;
+  users: { UserID: number; UserName: string; Email: string } | null;
+  taskcomments: Comment[];
+  taskhistory: HistoryItem[];
+  tasklists: { projects: { ProjectID: number; ProjectName: string } | null } | null;
 }
-
-const statusToListName: Record<string, string> = {
-  Pending: "To Do",
-  InProgress: "In Progress",
-  Completed: "Done",
-};
 
 const listNameToStatus: Record<string, string> = {
   "To Do": "Pending",
-  "In Progress": "InProgress",
+  "In Progress": "In Progress",
   Done: "Completed",
 };
 
@@ -157,8 +151,8 @@ export default function ProjectDetailsPage() {
       if (response.ok) {
         const data = await response.json();
         setProject(data);
-        if (data.taskLists[0]) {
-          setNewTask((prev) => ({ ...prev, listId: data.taskLists[0].id }));
+        if (data.tasklists && data.tasklists[0]) {
+          setNewTask((prev) => ({ ...prev, listId: data.tasklists[0].ListID }));
         }
       } else {
         router.push("/projects");
@@ -204,7 +198,7 @@ export default function ProjectDetailsPage() {
           description: "",
           priority: "Medium",
           dueDate: "",
-          listId: project?.taskLists[0]?.id || 0,
+          listId: project?.tasklists[0]?.ListID || 0,
           assigneeIds: [],
         });
         setIsTaskDialogOpen(false);
@@ -227,37 +221,37 @@ export default function ProjectDetailsPage() {
     if (sourceListId === destListId) return;
 
     // Find the destination list name to determine status
-    const destList = project.taskLists.find((list) => list.id === destListId);
+    const destList = project.tasklists.find((list) => list.ListID === destListId);
     if (!destList) return;
 
-    const newStatus = listNameToStatus[destList.listName] || "Pending";
+    const newStatus = listNameToStatus[destList.ListName] || "Pending";
 
     // Optimistic update
     setProject((prev) => {
       if (!prev) return prev;
 
-      const updatedLists = prev.taskLists.map((list) => {
-        if (list.id === sourceListId) {
+      const updatedLists = prev.tasklists.map((list) => {
+        if (list.ListID === sourceListId) {
           return {
             ...list,
-            tasks: list.tasks.filter((t) => t.id !== taskId),
+            tasks: list.tasks.filter((t) => t.TaskID !== taskId),
           };
         }
-        if (list.id === destListId) {
-          const task = prev.taskLists
-            .find((l) => l.id === sourceListId)
-            ?.tasks.find((t) => t.id === taskId);
+        if (list.ListID === destListId) {
+          const task = prev.tasklists
+            .find((l) => l.ListID === sourceListId)
+            ?.tasks.find((t) => t.TaskID === taskId);
           if (task) {
             return {
               ...list,
-              tasks: [...list.tasks, { ...task, status: newStatus }],
+              tasks: [...list.tasks, { ...task, Status: newStatus }],
             };
           }
         }
         return list;
       });
 
-      return { ...prev, taskLists: updatedLists };
+      return { ...prev, tasklists: updatedLists };
     });
 
     // Update on server
@@ -292,7 +286,7 @@ export default function ProjectDetailsPage() {
 
     setSubmittingComment(true);
     try {
-      const response = await fetch(`/api/tasks/${selectedTask.id}/comments`, {
+      const response = await fetch(`/api/tasks/${selectedTask.TaskID}/comments`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ commentText: newComment }),
@@ -300,7 +294,7 @@ export default function ProjectDetailsPage() {
 
       if (response.ok) {
         setNewComment("");
-        fetchTaskDetails(selectedTask.id);
+        fetchTaskDetails(selectedTask.TaskID);
       }
     } catch (error) {
       console.error("Failed to add comment:", error);
@@ -358,9 +352,9 @@ export default function ProjectDetailsPage() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-3xl font-bold">{project.projectName}</h1>
+            <h1 className="text-3xl font-bold">{project.ProjectName}</h1>
             <p className="text-muted-foreground">
-              {project.description || "No description"}
+              {project.Description || "No description"}
             </p>
           </div>
         </div>
@@ -434,9 +428,9 @@ export default function ProjectDetailsPage() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {project.taskLists.map((list) => (
-                          <SelectItem key={list.id} value={String(list.id)}>
-                            {list.listName}
+                        {project.tasklists.map((list) => (
+                          <SelectItem key={list.ListID} value={String(list.ListID)}>
+                            {list.ListName}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -501,13 +495,13 @@ export default function ProjectDetailsPage() {
       {/* Kanban Board */}
       <DragDropContext onDragEnd={handleDragEnd}>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {project.taskLists.map((list) => (
-            <div key={list.id} className="space-y-4">
+          {project.tasklists.map((list) => (
+            <div key={list.ListID} className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-lg">{list.listName}</h3>
+                <h3 className="font-semibold text-lg">{list.ListName}</h3>
                 <Badge variant="secondary">{list.tasks.length}</Badge>
               </div>
-              <Droppable droppableId={String(list.id)}>
+              <Droppable droppableId={String(list.ListID)}>
                 {(provided, snapshot) => (
                   <div
                     ref={provided.innerRef}
@@ -520,8 +514,8 @@ export default function ProjectDetailsPage() {
                   >
                     {list.tasks.map((task, index) => (
                       <Draggable
-                        key={task.id}
-                        draggableId={String(task.id)}
+                        key={task.TaskID}
+                        draggableId={String(task.TaskID)}
                         index={index}
                       >
                         {(provided, snapshot) => (
@@ -532,47 +526,47 @@ export default function ProjectDetailsPage() {
                             className={`mb-3 cursor-pointer hover:shadow-md transition-shadow ${
                               snapshot.isDragging ? "shadow-lg" : ""
                             }`}
-                            onClick={() => fetchTaskDetails(task.id)}
+                            onClick={() => fetchTaskDetails(task.TaskID)}
                           >
                             <CardContent className="p-4 space-y-3">
                               <div className="flex items-start justify-between gap-2">
                                 <h4 className="font-medium text-sm line-clamp-2">
-                                  {task.title}
+                                  {task.Title}
                                 </h4>
                                 <div
                                   className={`w-2 h-2 rounded-full shrink-0 ${getPriorityColor(
-                                    task.priority
+                                    task.Priority
                                   )}`}
                                 />
                               </div>
-                              {task.description && (
+                              {task.Description && (
                                 <p className="text-xs text-muted-foreground line-clamp-2">
-                                  {task.description}
+                                  {task.Description}
                                 </p>
                               )}
                               <div className="flex items-center justify-between text-xs text-muted-foreground">
                                 <div className="flex items-center gap-2">
-                                  {task.assignee && (
+                                  {task.users && (
                                     <div className="flex items-center gap-1">
                                       <User className="h-3 w-3" />
-                                      <span>{task.assignee.userName}</span>
+                                      <span>{task.users.UserName}</span>
                                     </div>
                                   )}
                                 </div>
                                 <div className="flex items-center gap-2">
-                                  {task.dueDate && (
+                                  {task.DueDate && (
                                     <div className="flex items-center gap-1">
                                       <Calendar className="h-3 w-3" />
                                       <span>
-                                        {format(new Date(task.dueDate), "MMM d")}
+                                        {format(new Date(task.DueDate), "MMM d")}
                                       </span>
                                     </div>
                                   )}
-                                  {task._count?.comments !== undefined &&
-                                    task._count.comments > 0 && (
+                                  {task._count?.taskcomments !== undefined &&
+                                    task._count.taskcomments > 0 && (
                                       <div className="flex items-center gap-1">
                                         <MessageSquare className="h-3 w-3" />
-                                        <span>{task._count.comments}</span>
+                                        <span>{task._count.taskcomments}</span>
                                       </div>
                                     )}
                                 </div>
@@ -600,10 +594,10 @@ export default function ProjectDetailsPage() {
                 <div className="flex items-start justify-between">
                   <div>
                     <SheetTitle className="text-xl">
-                      {selectedTask.title}
+                      {selectedTask.Title}
                     </SheetTitle>
                     <SheetDescription>
-                      {selectedTask.taskList.project.projectName}
+                      {selectedTask.tasklists?.projects?.ProjectName || "No project"}
                     </SheetDescription>
                   </div>
                   {isManager && (
@@ -614,7 +608,7 @@ export default function ProjectDetailsPage() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => handleDeleteTask(selectedTask.id)}
+                        onClick={() => handleDeleteTask(selectedTask.TaskID)}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>
@@ -626,11 +620,11 @@ export default function ProjectDetailsPage() {
               <div className="mt-6 space-y-6">
                 {/* Task Info */}
                 <div className="space-y-4">
-                  {selectedTask.description && (
+                  {selectedTask.Description && (
                     <div>
                       <h4 className="text-sm font-medium mb-2">Description</h4>
                       <p className="text-sm text-muted-foreground">
-                        {selectedTask.description}
+                        {selectedTask.Description}
                       </p>
                     </div>
                   )}
@@ -640,46 +634,44 @@ export default function ProjectDetailsPage() {
                       <h4 className="text-sm font-medium mb-2">Priority</h4>
                       <Badge
                         variant={
-                          selectedTask.priority === "High"
+                          selectedTask.Priority === "High"
                             ? "destructive"
-                            : selectedTask.priority === "Medium"
+                            : selectedTask.Priority === "Medium"
                             ? "warning"
                             : "secondary"
                         }
                       >
-                        {selectedTask.priority}
+                        {selectedTask.Priority}
                       </Badge>
                     </div>
                     <div>
                       <h4 className="text-sm font-medium mb-2">Status</h4>
                       <Badge>
-                        {selectedTask.status === "InProgress"
-                          ? "In Progress"
-                          : selectedTask.status}
+                        {selectedTask.Status}
                       </Badge>
                     </div>
                   </div>
 
-                  {selectedTask.dueDate && (
+                  {selectedTask.DueDate && (
                     <div>
                       <h4 className="text-sm font-medium mb-2">Due Date</h4>
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <Calendar className="h-4 w-4" />
-                        {format(new Date(selectedTask.dueDate), "MMMM d, yyyy")}
+                        {format(new Date(selectedTask.DueDate), "MMMM d, yyyy")}
                       </div>
                     </div>
                   )}
 
-                  {selectedTask.assignee && (
+                  {selectedTask.users && (
                     <div>
                       <h4 className="text-sm font-medium mb-2">Assignee</h4>
                       <div className="flex items-center gap-2 text-sm">
                         <div className="h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center">
                           <span className="text-xs font-medium text-primary">
-                            {selectedTask.assignee.userName.charAt(0).toUpperCase()}
+                            {selectedTask.users.UserName.charAt(0).toUpperCase()}
                           </span>
                         </div>
-                        {selectedTask.assignee.userName}
+                        {selectedTask.users.UserName}
                       </div>
                     </div>
                   )}
@@ -690,7 +682,7 @@ export default function ProjectDetailsPage() {
                 {/* Comments */}
                 <div className="space-y-4">
                   <h4 className="text-sm font-medium">
-                    Comments ({selectedTask.comments.length})
+                    Comments ({selectedTask.taskcomments?.length || 0})
                   </h4>
 
                   <form onSubmit={handleAddComment} className="flex gap-2">
@@ -709,32 +701,32 @@ export default function ProjectDetailsPage() {
                   </form>
 
                   <ScrollArea className="h-[200px]">
-                    {selectedTask.comments.length === 0 ? (
+                    {!selectedTask.taskcomments || selectedTask.taskcomments.length === 0 ? (
                       <p className="text-sm text-muted-foreground text-center py-4">
                         No comments yet
                       </p>
                     ) : (
                       <div className="space-y-4">
-                        {selectedTask.comments.map((comment) => (
-                          <div key={comment.id} className="flex gap-3">
+                        {selectedTask.taskcomments.map((comment) => (
+                          <div key={comment.CommentID} className="flex gap-3">
                             <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                               <span className="text-xs font-medium text-primary">
-                                {comment.user.userName.charAt(0).toUpperCase()}
+                                {comment.users?.UserName?.charAt(0).toUpperCase() || "?"}
                               </span>
                             </div>
                             <div className="flex-1">
                               <div className="flex items-center gap-2">
                                 <span className="text-sm font-medium">
-                                  {comment.user.userName}
+                                  {comment.users?.UserName || "Unknown"}
                                 </span>
                                 <span className="text-xs text-muted-foreground">
-                                  {formatDistanceToNow(new Date(comment.createdAt), {
+                                  {formatDistanceToNow(new Date(comment.CreatedAt), {
                                     addSuffix: true,
                                   })}
                                 </span>
                               </div>
                               <p className="text-sm text-muted-foreground mt-1">
-                                {comment.commentText}
+                                {comment.CommentText}
                               </p>
                             </div>
                           </div>
@@ -750,29 +742,24 @@ export default function ProjectDetailsPage() {
                 <div className="space-y-4">
                   <h4 className="text-sm font-medium">History</h4>
                   <ScrollArea className="h-[200px]">
-                    {selectedTask.history.length === 0 ? (
+                    {!selectedTask.taskhistory || selectedTask.taskhistory.length === 0 ? (
                       <p className="text-sm text-muted-foreground text-center py-4">
                         No history yet
                       </p>
                     ) : (
                       <div className="space-y-3">
-                        {selectedTask.history.map((item) => (
-                          <div key={item.id} className="flex items-start gap-3">
+                        {selectedTask.taskhistory.map((item) => (
+                          <div key={item.HistoryID} className="flex items-start gap-3">
                             <Clock className="h-4 w-4 text-muted-foreground mt-0.5" />
                             <div className="flex-1">
                               <p className="text-sm">
                                 <span className="font-medium">
-                                  {item.user.userName}
+                                  {item.users?.UserName || "Unknown"}
                                 </span>{" "}
-                                {item.changeType.toLowerCase()}
+                                {item.ChangeType.toLowerCase()}
                               </p>
-                              {item.oldValue && item.newValue && (
-                                <p className="text-xs text-muted-foreground">
-                                  {item.oldValue} → {item.newValue}
-                                </p>
-                              )}
                               <p className="text-xs text-muted-foreground">
-                                {formatDistanceToNow(new Date(item.changeTime), {
+                                {formatDistanceToNow(new Date(item.ChangeTime), {
                                   addSuffix: true,
                                 })}
                               </p>

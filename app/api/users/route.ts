@@ -10,25 +10,25 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const users = await prisma.user.findMany({
+    const usersData = await prisma.users.findMany({
       select: {
-        id: true,
-        userName: true,
-        email: true,
-        createdAt: true,
-        userRoles: {
-          include: { role: true },
+        UserID: true,
+        UserName: true,
+        Email: true,
+        CreatedAt: true,
+        userroles: {
+          include: { roles: true },
         },
       },
-      orderBy: { createdAt: "desc" },
+      orderBy: { CreatedAt: "desc" },
     });
 
-    const formattedUsers = users.map((user) => ({
-      id: user.id,
-      userName: user.userName,
-      email: user.email,
-      createdAt: user.createdAt,
-      role: user.userRoles[0]?.role?.roleName || "Employee",
+    const formattedUsers = usersData.map((user) => ({
+      id: user.UserID,
+      userName: user.UserName,
+      email: user.Email,
+      createdAt: user.CreatedAt,
+      role: user.userroles[0]?.roles?.RoleName || "Employee",
     }));
 
     return NextResponse.json(formattedUsers);

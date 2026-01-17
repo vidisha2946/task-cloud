@@ -13,10 +13,10 @@ export async function GET(request: NextRequest) {
 
   const email = role === "Manager" ? "manager@test.com" : "employee@test.com";
 
-  const user = await prisma.user.findUnique({
-    where: { email },
+  const user = await prisma.users.findUnique({
+    where: { Email: email },
     include: {
-      userRoles: { include: { role: true } },
+      userroles: { include: { roles: true } },
     },
   });
 
@@ -27,12 +27,12 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const userRole = user.userRoles[0]?.role?.roleName || "Employee";
+  const userRole = user.userroles[0]?.roles?.RoleName || "Employee";
 
   const token = generateToken({
-    userId: user.id,
-    email: user.email,
-    userName: user.userName,
+    userId: user.UserID,
+    email: user.Email,
+    userName: user.UserName,
     role: userRole,
   });
 
