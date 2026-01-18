@@ -15,10 +15,10 @@ import {
   ListTodo,
   Plus,
   ArrowRight,
-  Loader2,
   TrendingUp,
   Sparkles,
 } from "lucide-react";
+import { TaskLoader } from "@/components/ui/cute-loader";
 import { formatDistanceToNow } from "date-fns";
 
 interface DashboardStats {
@@ -104,13 +104,7 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-[60vh]">
-        <div className="text-center space-y-4">
-          <div className="relative">
-            <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl animate-pulse" />
-            <Loader2 className="relative h-12 w-12 animate-spin text-primary mx-auto" />
-          </div>
-          <p className="text-muted-foreground">Loading your dashboard...</p>
-        </div>
+        <TaskLoader text="Loading your dashboard" />
       </div>
     );
   }

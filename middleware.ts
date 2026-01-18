@@ -4,9 +4,11 @@ export function middleware(request: NextRequest) {
   const token = request.cookies.get("auth-token")?.value;
   const { pathname } = request.nextUrl;
 
-  // Public routes
-  const publicRoutes = ["/login", "/register"];
-  const isPublicRoute = publicRoutes.some((route) => pathname.startsWith(route));
+  // Public routes (landing page, login, register)
+  const publicRoutes = ["/", "/login", "/register"];
+  const isPublicRoute = publicRoutes.some((route) =>
+    route === "/" ? pathname === "/" : pathname.startsWith(route)
+  );
 
   // API routes are handled by their own auth
   if (pathname.startsWith("/api")) {
@@ -18,16 +20,17 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Root path redirects
+  // Root path: if logged in, redirect to dashboard; otherwise show landing page
   if (pathname === "/") {
     if (token) {
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }
-    return NextResponse.redirect(new URL("/login", request.url));
+    // Allow landing page to be shown for non-authenticated users
+    return NextResponse.next();
   }
 
-  // If trying to access public route while logged in, redirect to dashboard
-  if (isPublicRoute && token) {
+  // If trying to access login/register while logged in, redirect to dashboard
+  if ((pathname === "/login" || pathname === "/register") && token) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 

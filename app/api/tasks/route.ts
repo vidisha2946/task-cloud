@@ -19,13 +19,32 @@ export async function GET(request: NextRequest) {
     const assignedTo = searchParams.get("assignedTo");
     const search = searchParams.get("search");
     const myTasks = searchParams.get("myTasks") === "true";
+    const privateOnly = searchParams.get("privateOnly") === "true";
 
     const isManager = session.role === "Manager";
 
     const where: Record<string, unknown> = {};
 
-    if (projectId) {
+    // If fetching private tasks only (My Tasks page - personal tasks)
+    if (privateOnly) {
+      where.IsPrivate = true;
+      where.CreatedBy = session.userId;
+    } else if (projectId) {
       where.tasklists = { ProjectID: parseInt(projectId) };
+      where.IsPrivate = false; // Only show non-private tasks in projects
+    } else if (myTasks) {
+      // Show tasks assigned to current user (non-private) OR private tasks created by user
+      where.OR = [
+        { AssignedTo: session.userId, IsPrivate: false },
+        { CreatedBy: session.userId, IsPrivate: true },
+      ];
+    } else if (!isManager) {
+      // Employees only see their assigned tasks (non-private)
+      where.AssignedTo = session.userId;
+      where.IsPrivate = false;
+    } else {
+      // Managers see all non-private tasks
+      where.IsPrivate = false;
     }
 
     if (status) {
@@ -36,24 +55,24 @@ export async function GET(request: NextRequest) {
       where.Priority = priority;
     }
 
-    if (assignedTo) {
+    if (assignedTo && !privateOnly) {
       where.AssignedTo = parseInt(assignedTo);
     }
 
-    if (myTasks || !isManager) {
-      where.AssignedTo = session.userId;
-    }
-
     if (search) {
-      where.OR = [
-        { Title: { contains: search } },
-        { Description: { contains: search } },
-        { users: { UserName: { contains: search } } },
-        { tasklists: { projects: { ProjectName: { contains: search } } } },
-        { tasklists: { ListName: { contains: search } } },
-        { Priority: { contains: search } },
-        { Status: { contains: search } },
-      ];
+      // Wrap existing where in AND with search OR
+      const searchCondition = {
+        OR: [
+          { Title: { contains: search } },
+          { Description: { contains: search } },
+        ],
+      };
+      if (where.OR) {
+        where.AND = [{ OR: where.OR }, searchCondition];
+        delete where.OR;
+      } else {
+        where.OR = searchCondition.OR;
+      }
     }
 
     const tasksData = await prisma.tasks.findMany({
@@ -68,7 +87,25 @@ export async function GET(request: NextRequest) {
       orderBy: { CreatedAt: "desc" },
     });
 
-    return NextResponse.json(tasksData);
+    // Format response for frontend compatibility
+    const formattedTasks = tasksData.map((task) => ({
+      id: task.TaskID,
+      title: task.Title,
+      description: task.Description,
+      priority: task.Priority,
+      status: task.Status,
+      dueDate: task.DueDate,
+      assignee: task.users ? { id: task.users.UserID, userName: task.users.UserName } : null,
+      taskList: task.tasklists ? {
+        project: task.tasklists.projects ? {
+          id: task.tasklists.projects.ProjectID,
+          projectName: task.tasklists.projects.ProjectName,
+        } : null
+      } : null,
+      _count: task._count,
+    }));
+
+    return NextResponse.json(formattedTasks);
   } catch (error) {
     console.error("Get tasks error:", error);
     return NextResponse.json(
@@ -86,25 +123,35 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { listId, title, description, priority, dueDate, assigneeIds } =
+    const { listId, title, description, priority, dueDate, assigneeIds, isPrivate } =
       await request.json();
 
-    if (!listId || !title) {
+    // For private tasks, listId is not required
+    if (!isPrivate && !listId) {
       return NextResponse.json(
-        { error: "List ID and title are required" },
+        { error: "List ID is required for project tasks" },
+        { status: 400 }
+      );
+    }
+
+    if (!title) {
+      return NextResponse.json(
+        { error: "Title is required" },
         { status: 400 }
       );
     }
 
     const task = await prisma.tasks.create({
       data: {
-        ListID: listId,
+        ListID: isPrivate ? null : listId,
         Title: title,
         Description: description,
         Priority: priority || "Medium",
         Status: "Pending",
         DueDate: dueDate ? new Date(dueDate) : null,
-        AssignedTo: assigneeIds?.[0] || null,
+        AssignedTo: isPrivate ? session.userId : (assigneeIds?.[0] || null),
+        CreatedBy: session.userId,
+        IsPrivate: isPrivate || false,
       },
     });
 
@@ -117,9 +164,9 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    // Notify assignee if task is assigned to someone else
+    // Notify assignee if task is assigned to someone else (only for non-private tasks)
     const assigneeId = assigneeIds?.[0];
-    if (assigneeId && assigneeId !== session.userId) {
+    if (!isPrivate && assigneeId && assigneeId !== session.userId) {
       await createNotification({
         userId: assigneeId,
         type: "TASK_ASSIGNED",

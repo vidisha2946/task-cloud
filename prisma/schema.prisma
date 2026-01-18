@@ -65,18 +65,22 @@ model tasks {
   TaskID       Int            @id @default(autoincrement())
   ListID       Int?
   AssignedTo   Int?
+  CreatedBy    Int?
   Title        String         @db.VarChar(100)
   Description  String?        @db.VarChar(255)
   Priority     tasks_Priority @default(Medium)
   Status       tasks_Status   @default(Pending)
   DueDate      DateTime?      @db.Date
   CreatedAt    DateTime       @default(now())
+  IsPrivate    Boolean        @default(false)
   taskcomments taskcomments[]
   taskhistory  taskhistory[]
-  users        users?         @relation(fields: [AssignedTo], references: [UserID], map: "Tasks_AssignedTo_fkey")
+  users        users?         @relation("TaskAssignee", fields: [AssignedTo], references: [UserID], map: "Tasks_AssignedTo_fkey")
+  creator      users?         @relation("TaskCreator", fields: [CreatedBy], references: [UserID], map: "Tasks_CreatedBy_fkey")
   tasklists    tasklists?     @relation(fields: [ListID], references: [ListID], onDelete: Cascade, map: "Tasks_ListID_fkey")
 
   @@index([AssignedTo], map: "Tasks_AssignedTo_fkey")
+  @@index([CreatedBy], map: "Tasks_CreatedBy_fkey")
   @@index([ListID], map: "Tasks_ListID_fkey")
 }
 
@@ -100,7 +104,8 @@ model users {
   projects                projects[]
   taskcomments            taskcomments[]
   taskhistory             taskhistory[]
-  tasks                   tasks[]
+  assignedTasks           tasks[]                   @relation("TaskAssignee")
+  createdTasks            tasks[]                   @relation("TaskCreator")
   userroles               userroles[]
   notifications           notifications[]
   notificationpreferences notificationpreferences?

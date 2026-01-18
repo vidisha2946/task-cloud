@@ -3,6 +3,36 @@
 import { ProtectedRoute } from "@/components/protected-route";
 import { Sidebar } from "@/components/layout/sidebar";
 import { TopBar } from "@/components/layout/topbar";
+import { SidebarProvider, useSidebar } from "@/components/layout/sidebar-context";
+import { cn } from "@/lib/utils";
+
+function DashboardContent({ children }: { children: React.ReactNode }) {
+  const { isCollapsed } = useSidebar();
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Sidebar />
+      <div
+        className={cn(
+          "transition-all duration-300 ease-in-out",
+          isCollapsed ? "lg:pl-[72px]" : "lg:pl-64"
+        )}
+      >
+        <TopBar />
+        <main className="p-6 lg:p-8">
+          <div
+            className={cn(
+              "mx-auto transition-all duration-300",
+              isCollapsed ? "max-w-full" : "max-w-7xl"
+            )}
+          >
+            {children}
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
 
 export default function DashboardLayout({
   children,
@@ -11,17 +41,9 @@ export default function DashboardLayout({
 }) {
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-background">
-        <Sidebar />
-        <div className="lg:pl-64 transition-all duration-300">
-          <TopBar />
-          <main className="p-6 lg:p-8">
-            <div className="max-w-7xl mx-auto">
-              {children}
-            </div>
-          </main>
-        </div>
-      </div>
+      <SidebarProvider>
+        <DashboardContent>{children}</DashboardContent>
+      </SidebarProvider>
     </ProtectedRoute>
   );
 }

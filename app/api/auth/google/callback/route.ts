@@ -62,30 +62,46 @@ export async function GET(req: NextRequest) {
     // Check if user exists
     let user = await prisma.users.findUnique({
       where: { Email: googleUser.email },
+      include: {
+        userroles: {
+          include: {
+            roles: true,
+          },
+        },
+      },
     });
 
+    let isNewUser = false;
+
     if (!user) {
-      // Create new user
+      // Create new user without role
       user = await prisma.users.create({
         data: {
           Email: googleUser.email,
           UserName: googleUser.name,
           PasswordHash: null, // No password for Google users
-          // Default role assignment could happen here if needed, 
-          // generally via a separate roles table interaction if roles are mandatory
+        },
+        include: {
+          userroles: {
+            include: {
+              roles: true,
+            },
+          },
         },
       });
-
-      // Assign default role (e.g., 'User') if roles tailored that way
-      // Currently simplistic user creation based on schema
+      isNewUser = true;
     }
 
-    // Generate JWT
+    // Check if user has a role assigned
+    const userRole = user.userroles?.[0]?.roles?.RoleName;
+    const needsRoleSelection = !userRole;
+
+    // Generate JWT with role (or "Pending" if no role)
     const token = generateToken({
       userId: user.UserID,
       email: user.Email,
       userName: user.UserName,
-      role: "User", // Default role, modify if you fetch roles from DB
+      role: userRole || "Pending",
     });
 
     // Set cookie
@@ -96,6 +112,11 @@ export async function GET(req: NextRequest) {
       maxAge: 60 * 60 * 24 * 7, // 7 days
       path: "/",
     });
+
+    // Redirect to role selection if new user or no role
+    if (isNewUser || needsRoleSelection) {
+      return NextResponse.redirect(new URL("/select-role", req.url));
+    }
 
     return NextResponse.redirect(new URL("/dashboard", req.url));
 

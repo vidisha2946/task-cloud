@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
+import { useSidebar } from "@/components/layout/sidebar-context";
 import { cn } from "@/lib/utils";
 import {
   Cloud,
@@ -19,7 +20,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
 import {
   Tooltip,
   TooltipContent,
@@ -44,7 +44,8 @@ const navItems = [
     href: "/my-tasks",
     label: "My Tasks",
     icon: ListTodo,
-    description: "Your task list"
+    description: "Your task list",
+    hideForManager: true, // Hide for managers
   },
   {
     href: "/search",
@@ -91,10 +92,17 @@ interface SidebarProps {
 export function Sidebar({ className }: SidebarProps) {
   const pathname = usePathname();
   const { user } = useAuth();
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const { isCollapsed, toggleCollapse } = useSidebar();
 
   const isManager = user?.role === "Manager";
-  const allNavItems = isManager ? [...navItems, ...managerItems] : navItems;
+
+  // Filter nav items based on role - remove My Tasks for managers
+  const filteredNavItems = navItems.filter(item => {
+    if (item.hideForManager && isManager) return false;
+    return true;
+  });
+
+  const allNavItems = isManager ? [...filteredNavItems, ...managerItems] : filteredNavItems;
 
   const NavLink = ({ item }: { item: typeof navItems[0] }) => {
     const Icon = item.icon;
@@ -215,7 +223,7 @@ export function Sidebar({ className }: SidebarProps) {
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => setIsCollapsed(!isCollapsed)}
+            onClick={toggleCollapse}
             className={cn(
               "w-full justify-center text-muted-foreground hover:text-primary hover:bg-sidebar-muted",
               !isCollapsed && "justify-start gap-2"

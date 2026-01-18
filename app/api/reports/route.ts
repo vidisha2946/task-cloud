@@ -32,7 +32,7 @@ export async function GET() {
       select: {
         UserID: true,
         UserName: true,
-        tasks: {
+        assignedTasks: {
           select: { Status: true },
         },
       },
@@ -41,17 +41,17 @@ export async function GET() {
     type UserWithTasks = {
       UserID: number;
       UserName: string;
-      tasks: { Status: tasks_Status }[];
+      assignedTasks: { Status: tasks_Status }[];
     };
 
     const workloadData = usersData.map((user: UserWithTasks) => {
-      const allTasks = user.tasks;
+      const allTasks = user.assignedTasks;
 
       return {
         userName: user.UserName,
         totalTasks: allTasks.length,
         pendingTasks: allTasks.filter((t) => t.Status === "Pending").length,
-        inProgressTasks: allTasks.filter((t) => t.Status === "In Progress").length,
+        inProgressTasks: allTasks.filter((t) => t.Status === "In_Progress").length,
         completedTasks: allTasks.filter((t) => t.Status === "Completed").length,
       };
     }).filter((u: { totalTasks: number }) => u.totalTasks > 0);

@@ -77,10 +77,11 @@ export async function PUT(
     // Check if employee can edit this task
     if (session.role === "Employee") {
       const isAssigned = currentTask.AssignedTo === session.userId;
+      const isPrivateOwner = currentTask.IsPrivate && currentTask.CreatedBy === session.userId;
 
-      if (!isAssigned) {
+      if (!isAssigned && !isPrivateOwner) {
         return NextResponse.json(
-          { error: "You can only edit tasks assigned to you" },
+          { error: "You can only edit tasks assigned to you or your private tasks" },
           { status: 403 }
         );
       }
@@ -207,15 +208,28 @@ export async function DELETE(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    if (session.role !== "Manager") {
+    const { id } = await params;
+    const taskId = parseInt(id);
+
+    // Get the task to check permissions
+    const task = await prisma.tasks.findUnique({
+      where: { TaskID: taskId },
+    });
+
+    if (!task) {
+      return NextResponse.json({ error: "Task not found" }, { status: 404 });
+    }
+
+    // Check permissions: Manager can delete any task, Employee can only delete their private tasks
+    const isManager = session.role === "Manager";
+    const isPrivateOwner = task.IsPrivate && task.CreatedBy === session.userId;
+
+    if (!isManager && !isPrivateOwner) {
       return NextResponse.json(
-        { error: "Only managers can delete tasks" },
+        { error: "You can only delete your own private tasks" },
         { status: 403 }
       );
     }
-
-    const { id } = await params;
-    const taskId = parseInt(id);
 
     await prisma.tasks.delete({
       where: { TaskID: taskId },
