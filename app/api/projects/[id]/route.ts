@@ -38,6 +38,11 @@ export async function GET(
       return NextResponse.json({ error: "Project not found" }, { status: 404 });
     }
 
+    // PersonalUse users can only access their own projects
+    if (session.role === "PersonalUse" && project.CreatedBy !== session.userId) {
+      return NextResponse.json({ error: "Access denied" }, { status: 403 });
+    }
+
     return NextResponse.json(project);
   } catch (error) {
     console.error("Get project error:", error);
@@ -59,15 +64,33 @@ export async function PUT(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    if (session.role !== "Manager") {
+    const { id } = await params;
+    const projectId = parseInt(id);
+
+    // Check project ownership
+    const existingProject = await prisma.projects.findUnique({
+      where: { ProjectID: projectId },
+    });
+
+    if (!existingProject) {
+      return NextResponse.json({ error: "Project not found" }, { status: 404 });
+    }
+
+    // Managers can update any project, PersonalUse can only update their own
+    if (session.role !== "Manager" && session.role !== "PersonalUse") {
       return NextResponse.json(
-        { error: "Only managers can update projects" },
+        { error: "Permission denied" },
         { status: 403 }
       );
     }
 
-    const { id } = await params;
-    const projectId = parseInt(id);
+    if (session.role === "PersonalUse" && existingProject.CreatedBy !== session.userId) {
+      return NextResponse.json(
+        { error: "You can only update your own projects" },
+        { status: 403 }
+      );
+    }
+
     const { projectName, description } = await request.json();
 
     const project = await prisma.projects.update({
@@ -96,15 +119,32 @@ export async function DELETE(
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    if (session.role !== "Manager") {
+    const { id } = await params;
+    const projectId = parseInt(id);
+
+    // Check project ownership
+    const existingProject = await prisma.projects.findUnique({
+      where: { ProjectID: projectId },
+    });
+
+    if (!existingProject) {
+      return NextResponse.json({ error: "Project not found" }, { status: 404 });
+    }
+
+    // Managers can delete any project, PersonalUse can only delete their own
+    if (session.role !== "Manager" && session.role !== "PersonalUse") {
       return NextResponse.json(
-        { error: "Only managers can delete projects" },
+        { error: "Permission denied" },
         { status: 403 }
       );
     }
 
-    const { id } = await params;
-    const projectId = parseInt(id);
+    if (session.role === "PersonalUse" && existingProject.CreatedBy !== session.userId) {
+      return NextResponse.json(
+        { error: "You can only delete your own projects" },
+        { status: 403 }
+      );
+    }
 
     await prisma.projects.delete({
       where: { ProjectID: projectId },

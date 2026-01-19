@@ -22,6 +22,7 @@ export async function GET(request: NextRequest) {
     const privateOnly = searchParams.get("privateOnly") === "true";
 
     const isManager = session.role === "Manager";
+    const isPersonalUse = session.role === "PersonalUse";
 
     const where: Record<string, unknown> = {};
 
@@ -30,13 +31,27 @@ export async function GET(request: NextRequest) {
       where.IsPrivate = true;
       where.CreatedBy = session.userId;
     } else if (projectId) {
-      where.tasklists = { ProjectID: parseInt(projectId) };
+      // For PersonalUse, only show tasks from their own projects
+      if (isPersonalUse) {
+        where.tasklists = {
+          ProjectID: parseInt(projectId),
+          projects: { CreatedBy: session.userId }
+        };
+      } else {
+        where.tasklists = { ProjectID: parseInt(projectId) };
+      }
       where.IsPrivate = false; // Only show non-private tasks in projects
     } else if (myTasks) {
       // Show tasks assigned to current user (non-private) OR private tasks created by user
       where.OR = [
         { AssignedTo: session.userId, IsPrivate: false },
         { CreatedBy: session.userId, IsPrivate: true },
+      ];
+    } else if (isPersonalUse) {
+      // PersonalUse users see only tasks they created or are assigned to
+      where.OR = [
+        { CreatedBy: session.userId },
+        { AssignedTo: session.userId },
       ];
     } else if (!isManager) {
       // Employees only see their assigned tasks (non-private)

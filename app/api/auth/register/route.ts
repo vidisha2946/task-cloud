@@ -16,9 +16,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate role
-    if (!["Manager", "Employee"].includes(role)) {
+    if (!["Manager", "Employee", "PersonalUse"].includes(role)) {
       return NextResponse.json(
-        { error: "Invalid role. Must be Manager or Employee" },
+        { error: "Invalid role. Must be Manager, Employee, or PersonalUse" },
         { status: 400 }
       );
     }

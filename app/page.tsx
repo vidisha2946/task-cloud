@@ -10,6 +10,7 @@ import {
   Cloud,
   CheckCircle2,
   Users,
+  User,
   FolderKanban,
   BarChart3,
   Search,
@@ -106,7 +107,7 @@ export default function LandingPage() {
     {
       step: 1,
       title: "Create an Account",
-      description: "Sign up as a Manager or Employee to get started",
+      description: "Sign up as a Manager, Employee, or Personal Use",
       icon: Users,
     },
     {
@@ -522,11 +523,11 @@ export default function LandingPage() {
               </span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Whether you&apos;re managing a team or completing tasks, TaskCloud has you covered.
+              Whether you&apos;re managing a team, completing tasks, or organizing your personal life, TaskCloud has you covered.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-3 gap-8">
             {/* Manager Card */}
             <Card className="overflow-hidden border-2 hover:border-primary/30 transition-all duration-300 hover:shadow-xl">
               <div className="h-2 bg-gradient-to-r from-purple-500 to-pink-500" />
@@ -567,6 +568,31 @@ export default function LandingPage() {
                     "Add comments and feedback",
                     "Track due dates",
                     "Search and filter tasks",
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-center gap-3">
+                      <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0" />
+                      <span className="text-muted-foreground">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+
+            {/* Personal Use Card */}
+            <Card className="overflow-hidden border-2 hover:border-green-500/30 transition-all duration-300 hover:shadow-xl">
+              <div className="h-2 bg-gradient-to-r from-green-500 to-emerald-500" />
+              <CardContent className="p-8">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mb-6">
+                  <User className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4">For Personal Use</h3>
+                <ul className="space-y-3">
+                  {[
+                    "Create personal categories",
+                    "Manage your to-do lists",
+                    "Set reminders and notes",
+                    "Track personal goals",
+                    "Organize your daily life",
                   ].map((item, index) => (
                     <li key={index} className="flex items-center gap-3">
                       <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0" />

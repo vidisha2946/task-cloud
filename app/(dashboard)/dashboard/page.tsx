@@ -17,9 +17,12 @@ import {
   ArrowRight,
   TrendingUp,
   Sparkles,
+  Calendar,
+  Target,
+  Star,
 } from "lucide-react";
 import { TaskLoader } from "@/components/ui/cute-loader";
-import { formatDistanceToNow } from "date-fns";
+import { formatDistanceToNow, format } from "date-fns";
 
 interface DashboardStats {
   totalTasks: number;
@@ -48,22 +51,64 @@ interface RecentActivity {
   tasks: { Title: string } | null;
 }
 
+interface PersonalTask {
+  TaskID: number;
+  Title: string;
+  Status: string;
+  Priority: string;
+  DueDate: string | null;
+  category: { CategoryName: string; Color: string | null } | null;
+}
+
+interface PersonalStats {
+  totalTasks: number;
+  pendingCount: number;
+  inProgressCount: number;
+  completedCount: number;
+  overdueCount: number;
+  projectCount: number;
+  upcomingTasks: PersonalTask[];
+}
+
 export default function DashboardPage() {
   const { user } = useAuth();
   const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [personalStats, setPersonalStats] = useState<PersonalStats | null>(null);
   const [recentTasks, setRecentTasks] = useState<RecentTask[]>([]);
   const [recentActivity, setRecentActivity] = useState<RecentActivity[]>([]);
+  const [personalTasks, setPersonalTasks] = useState<PersonalTask[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const isPersonalUse = user?.role === "PersonalUse";
 
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const response = await fetch("/api/dashboard");
-        if (response.ok) {
-          const data = await response.json();
-          setStats(data.stats);
-          setRecentTasks(data.recentTasks);
-          setRecentActivity(data.recentActivity);
+        if (isPersonalUse) {
+          // Fetch personal dashboard data
+          const [tasksRes, statsRes] = await Promise.all([
+            fetch("/api/personal-tasks?limit=5"),
+            fetch("/api/personal-tasks/stats"),
+          ]);
+
+          if (tasksRes.ok) {
+            const tasksData = await tasksRes.json();
+            setPersonalTasks(tasksData.tasks || tasksData);
+          }
+
+          if (statsRes.ok) {
+            const statsData = await statsRes.json();
+            setPersonalStats(statsData);
+          }
+        } else {
+          // Fetch regular dashboard data
+          const response = await fetch("/api/dashboard");
+          if (response.ok) {
+            const data = await response.json();
+            setStats(data.stats);
+            setRecentTasks(data.recentTasks);
+            setRecentActivity(data.recentActivity);
+          }
         }
       } catch (error) {
         console.error("Failed to fetch dashboard:", error);
@@ -72,8 +117,10 @@ export default function DashboardPage() {
       }
     };
 
-    fetchDashboard();
-  }, []);
+    if (user) {
+      fetchDashboard();
+    }
+  }, [user, isPersonalUse]);
 
   const getPriorityVariant = (priority: string) => {
     switch (priority) {
@@ -105,6 +152,274 @@ export default function DashboardPage() {
     return (
       <div className="flex items-center justify-center h-[60vh]">
         <TaskLoader text="Loading your dashboard" />
+      </div>
+    );
+  }
+
+  // Personal Use Dashboard
+  if (isPersonalUse) {
+    const displayStats = personalStats || { totalTasks: 0, pendingCount: 0, inProgressCount: 0, completedCount: 0, overdueCount: 0, projectCount: 0 };
+
+    return (
+      <div className="space-y-8">
+        {/* Welcome Header - Personal Use */}
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 p-8 border border-border/50">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+          <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <Star className="h-5 w-5 text-primary" />
+                <span className="text-sm font-medium text-primary">Personal Space</span>
+              </div>
+              <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+                Welcome back, {user?.userName}
+              </h1>
+              <p className="text-muted-foreground max-w-md">
+                Your personal productivity hub. Organize your life, achieve your goals!
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <Link href="/personal-tasks">
+                <Button size="lg" className="shadow-lg gap-2">
+                  <Plus className="h-5 w-5" />
+                  New Task
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Personal Stats Cards */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Card className="relative overflow-hidden group border-border hover:border-primary/50 transition-colors">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">My Tasks</CardTitle>
+              <div className="h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center">
+                <ListTodo className="h-5 w-5 text-primary" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-primary">{displayStats.totalTasks}</div>
+              <p className="text-xs text-muted-foreground mt-1">
+                Total personal tasks
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="relative overflow-hidden group border-blue-100 hover:border-blue-200 transition-colors">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">In Progress</CardTitle>
+              <div className="h-10 w-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
+                <Clock className="h-5 w-5 text-blue-600" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-blue-600">{displayStats.inProgressCount}</div>
+              <p className="text-xs text-muted-foreground mt-1">
+                Tasks you&apos;re working on
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="relative overflow-hidden group border-green-100 hover:border-green-200 transition-colors">
+            <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Completed</CardTitle>
+              <div className="h-10 w-10 rounded-xl bg-green-500/20 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-green-600" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-green-600">{displayStats.completedCount}</div>
+              <div className="flex items-center gap-1 mt-1">
+                <TrendingUp className="h-3 w-3 text-green-500" />
+                <p className="text-xs text-green-600">Great progress!</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="relative overflow-hidden group border-orange-100 hover:border-orange-200 transition-colors">
+            <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Due Soon</CardTitle>
+              <div className="h-10 w-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
+                <AlertCircle className="h-5 w-5 text-orange-600" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-orange-600">{displayStats.overdueCount}</div>
+              <p className="text-xs text-muted-foreground mt-1">Needs attention</p>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Quick Tasks */}
+          <Card className="border-border">
+            <CardHeader className="flex flex-row items-center justify-between pb-4">
+              <div className="space-y-1">
+                <CardTitle className="flex items-center gap-2">
+                  <Target className="h-5 w-5 text-primary" />
+                  Quick Tasks
+                </CardTitle>
+                <CardDescription>Your personal to-do list</CardDescription>
+              </div>
+              <Link href="/personal-tasks">
+                <Button variant="ghost" size="sm" className="gap-2 text-primary hover:text-primary hover:bg-muted">
+                  View all
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </CardHeader>
+            <CardContent>
+              <ScrollArea className="h-[320px] pr-4">
+                {personalTasks.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center py-12 text-center">
+                    <div className="h-16 w-16 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
+                      <ListTodo className="h-8 w-8 text-primary" />
+                    </div>
+                    <p className="text-sm text-muted-foreground mb-4">No tasks yet</p>
+                    <Link href="/personal-tasks">
+                      <Button size="sm" className="gap-2">
+                        <Plus className="h-4 w-4" />
+                        Create your first task
+                      </Button>
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {personalTasks.map((task) => (
+                      <div
+                        key={task.TaskID}
+                        className="flex items-center justify-between p-4 rounded-xl border border-border bg-card/50 hover:bg-muted/50 transition-colors"
+                      >
+                        <div className="space-y-1 min-w-0 flex-1">
+                          <p className="font-medium text-sm truncate">{task.Title}</p>
+                          <div className="flex items-center gap-2">
+                            {task.category && (
+                              <span
+                                className="text-xs px-2 py-0.5 rounded-full"
+                                style={{
+                                  backgroundColor: task.category.Color ? `${task.category.Color}20` : '#e5e7eb',
+                                  color: task.category.Color || '#6b7280'
+                                }}
+                              >
+                                {task.category.CategoryName}
+                              </span>
+                            )}
+                            {task.DueDate && (
+                              <span className="text-xs text-muted-foreground flex items-center gap-1">
+                                <Calendar className="h-3 w-3" />
+                                {format(new Date(task.DueDate), "MMM d")}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 ml-4 flex-shrink-0">
+                          <Badge variant={getPriorityVariant(task.Priority) as "destructive" | "warning" | "secondary" | "outline"}>
+                            {task.Priority}
+                          </Badge>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </ScrollArea>
+            </CardContent>
+          </Card>
+
+          {/* Calendar Preview / Upcoming */}
+          <Card className="border-border">
+            <CardHeader className="flex flex-row items-center justify-between pb-4">
+              <div className="space-y-1">
+                <CardTitle className="flex items-center gap-2">
+                  <Calendar className="h-5 w-5 text-primary" />
+                  Upcoming
+                </CardTitle>
+                <CardDescription>Your schedule at a glance</CardDescription>
+              </div>
+              <Link href="/calendar">
+                <Button variant="ghost" size="sm" className="gap-2 text-primary hover:text-primary hover:bg-muted">
+                  Open Calendar
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+            </CardHeader>
+            <CardContent>
+              <ScrollArea className="h-[320px] pr-4">
+                {personalTasks.filter(t => t.DueDate).length === 0 ? (
+                  <div className="flex flex-col items-center justify-center py-12 text-center">
+                    <div className="h-16 w-16 rounded-2xl bg-muted flex items-center justify-center mb-4">
+                      <Calendar className="h-8 w-8 text-primary" />
+                    </div>
+                    <p className="text-sm text-muted-foreground">No upcoming deadlines</p>
+                    <p className="text-xs text-muted-foreground mt-1">Add due dates to your tasks to see them here</p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {personalTasks
+                      .filter(t => t.DueDate)
+                      .sort((a, b) => new Date(a.DueDate!).getTime() - new Date(b.DueDate!).getTime())
+                      .slice(0, 5)
+                      .map((task) => (
+                        <div
+                          key={task.TaskID}
+                          className="flex items-center gap-4 p-4 rounded-xl border border-border bg-card/50"
+                        >
+                          <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex flex-col items-center justify-center text-white flex-shrink-0">
+                            <span className="text-xs font-medium">{format(new Date(task.DueDate!), "MMM")}</span>
+                            <span className="text-lg font-bold leading-none">{format(new Date(task.DueDate!), "d")}</span>
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium text-sm truncate">{task.Title}</p>
+                            <p className="text-xs text-muted-foreground">
+                              {formatDistanceToNow(new Date(task.DueDate!), { addSuffix: true })}
+                            </p>
+                          </div>
+                          <Badge variant={getPriorityVariant(task.Priority) as "destructive" | "warning" | "secondary" | "outline"}>
+                            {task.Priority}
+                          </Badge>
+                        </div>
+                      ))}
+                  </div>
+                )}
+              </ScrollArea>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Quick Actions for Personal Use */}
+        <Card className="relative overflow-hidden border-border">
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/5 via-secondary/5 to-accent/5" />
+          <CardHeader className="relative">
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-primary" />
+              Quick Actions
+            </CardTitle>
+            <CardDescription>
+              Manage your personal productivity
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="relative">
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/categories">
+                <Button variant="outline" className="gap-2 shadow-lg border-border hover:bg-muted hover:border-primary/50">
+                  <Target className="h-4 w-4 text-primary" />
+                  Categories
+                </Button>
+              </Link>
+              <Link href="/calendar">
+                <Button variant="outline" className="gap-2 shadow-lg border-border hover:bg-muted hover:border-primary/50">
+                  <Calendar className="h-4 w-4 text-primary" />
+                  Calendar
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     );
   }

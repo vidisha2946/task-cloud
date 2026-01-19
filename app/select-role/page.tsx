@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader2, Users, UserCog } from "lucide-react";
+import { Loader2, Users, UserCog, User } from "lucide-react";
 
 export default function SelectRolePage() {
   const router = useRouter();
@@ -40,7 +40,7 @@ export default function SelectRolePage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-muted p-4">
-      <div className="w-full max-w-2xl">
+      <div className="w-full max-w-4xl">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold mb-2">Welcome to TaskCloud</h1>
           <p className="text-muted-foreground">
@@ -48,7 +48,7 @@ export default function SelectRolePage() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-3 gap-6">
           {/* Manager Card */}
           <Card
             className={`cursor-pointer transition-all hover:shadow-lg hover:border-primary ${
@@ -131,6 +131,49 @@ export default function SelectRolePage() {
                   </>
                 ) : (
                   "Continue as Employee"
+                )}
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Personal Use Card */}
+          <Card
+            className={`cursor-pointer transition-all hover:shadow-lg hover:border-green-500 ${
+              selectedRole === "PersonalUse" ? "border-green-500 ring-2 ring-green-500" : ""
+            }`}
+            onClick={() => !loading && handleSelectRole("PersonalUse")}
+          >
+            <CardHeader className="text-center pb-2">
+              <div className="mx-auto w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mb-4">
+                <User className="h-8 w-8 text-green-500" />
+              </div>
+              <CardTitle className="text-xl">Personal Use</CardTitle>
+              <CardDescription>
+                Manage your own tasks
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="text-center">
+              <ul className="text-sm text-muted-foreground space-y-2 text-left">
+                <li>• Create personal task categories</li>
+                <li>• Manage your own to-do lists</li>
+                <li>• Set reminders and due dates</li>
+                <li>• Track personal goals and habits</li>
+              </ul>
+              <Button
+                className="w-full mt-6 bg-green-500 hover:bg-green-600"
+                disabled={loading}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleSelectRole("PersonalUse");
+                }}
+              >
+                {loading && selectedRole === "PersonalUse" ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    Setting up...
+                  </>
+                ) : (
+                  "Continue for Personal Use"
                 )}
               </Button>
             </CardContent>

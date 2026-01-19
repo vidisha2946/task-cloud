@@ -18,6 +18,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Sparkles,
+  Tag,
+  Calendar,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,20 +40,23 @@ const navItems = [
     href: "/projects",
     label: "Projects",
     icon: FolderKanban,
-    description: "Manage projects"
+    description: "Manage projects",
+    hideForPersonalUse: true, // Hide for personal use - they use their own projects
   },
   {
     href: "/my-tasks",
     label: "My Tasks",
     icon: ListTodo,
     description: "Your task list",
-    hideForManager: true, // Hide for managers
+    hideForManager: true,
+    hideForPersonalUse: true, // Hide for personal use - they use Quick Tasks
   },
   {
     href: "/search",
     label: "Search",
     icon: Search,
-    description: "Find anything"
+    description: "Find anything",
+    hideForPersonalUse: true, // Hide for personal use
   },
 ];
 
@@ -67,6 +72,29 @@ const managerItems = [
     label: "Reports",
     icon: BarChart3,
     description: "Analytics & insights"
+  },
+];
+
+// Personal Use specific navigation items
+const personalUseItems = [
+
+  {
+    href: "/personal-tasks",
+    label: "Quick Tasks",
+    icon: ListTodo,
+    description: "Personal to-do list"
+  },
+  {
+    href: "/categories",
+    label: "Categories",
+    icon: Tag,
+    description: "Organize tasks"
+  },
+  {
+    href: "/calendar",
+    label: "Calendar",
+    icon: Calendar,
+    description: "Schedule & reminders"
   },
 ];
 
@@ -95,14 +123,25 @@ export function Sidebar({ className }: SidebarProps) {
   const { isCollapsed, toggleCollapse } = useSidebar();
 
   const isManager = user?.role === "Manager";
+  const isPersonalUse = user?.role === "PersonalUse";
 
-  // Filter nav items based on role - remove My Tasks for managers
+  // Filter nav items based on role
   const filteredNavItems = navItems.filter(item => {
     if (item.hideForManager && isManager) return false;
+    if (item.hideForPersonalUse && isPersonalUse) return false;
     return true;
   });
 
-  const allNavItems = isManager ? [...filteredNavItems, ...managerItems] : filteredNavItems;
+  // Build navigation based on role
+  let allNavItems;
+  if (isPersonalUse) {
+    // Personal Use: show all nav items + personal use items
+    allNavItems = [...filteredNavItems, ...personalUseItems];
+  } else if (isManager) {
+    allNavItems = [...filteredNavItems, ...managerItems];
+  } else {
+    allNavItems = filteredNavItems;
+  }
 
   const NavLink = ({ item }: { item: typeof navItems[0] }) => {
     const Icon = item.icon;

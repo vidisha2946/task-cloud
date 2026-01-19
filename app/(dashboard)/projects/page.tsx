@@ -49,6 +49,8 @@ export default function ProjectsPage() {
   const [newProject, setNewProject] = useState({ projectName: "", description: "" });
 
   const isManager = user?.role === "Manager";
+  const isPersonalUse = user?.role === "PersonalUse";
+  const canCreateProject = isManager || isPersonalUse;
 
   useEffect(() => {
     fetchProjects();
@@ -111,7 +113,7 @@ export default function ProjectsPage() {
             Manage and track all your projects
           </p>
         </div>
-        {isManager && (
+        {canCreateProject && (
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
               <Button>
@@ -189,7 +191,7 @@ export default function ProjectsPage() {
                 ? "Try adjusting your search"
                 : "Get started by creating your first project"}
             </p>
-            {isManager && !searchQuery && (
+            {canCreateProject && !searchQuery && (
               <Button onClick={() => setIsDialogOpen(true)}>
                 <Plus className="mr-2 h-4 w-4" />
                 Create Project

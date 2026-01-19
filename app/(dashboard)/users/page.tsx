@@ -13,7 +13,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
@@ -345,7 +344,7 @@ function UsersContent() {
                   </Avatar>
                   <div>
                     <SheetTitle className="text-2xl">{selectedUser.userName}</SheetTitle>
-                    <SheetDescription className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <Badge
                         variant={selectedUser.role === "Manager" ? "default" : "secondary"}
                         className={`${selectedUser.role === "Manager" ? "bg-gradient-to-r from-amber-500 to-orange-500" : ""}`}
@@ -353,7 +352,7 @@ function UsersContent() {
                         {selectedUser.role}
                       </Badge>
                       <span>{selectedUser.email}</span>
-                    </SheetDescription>
+                    </div>
                   </div>
                 </div>
               </SheetHeader>

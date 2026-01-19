@@ -3,8 +3,25 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { generateToken } from "@/lib/auth";
 import { cookies } from "next/headers";
+import { sendLoginNotificationEmail } from "@/lib/email";
 
-async function getGoogleUser(code: string) {
+interface GoogleTokenData {
+  access_token: string;
+  refresh_token?: string;
+  expires_in: number;
+  scope: string;
+  token_type: string;
+  id_token?: string;
+}
+
+interface GoogleUserData {
+  id: string;
+  email: string;
+  name: string;
+  picture?: string;
+}
+
+async function getGoogleTokensAndUser(code: string): Promise<{ tokenData: GoogleTokenData; userData: GoogleUserData }> {
   const tokenEndpoint = "https://oauth2.googleapis.com/token";
 
   const params = new URLSearchParams({
@@ -46,7 +63,7 @@ async function getGoogleUser(code: string) {
     throw new Error("Failed to get google user info");
   }
 
-  return userData;
+  return { tokenData, userData };
 }
 
 export async function GET(req: NextRequest) {
@@ -57,7 +74,7 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const googleUser = await getGoogleUser(code);
+    const { tokenData, userData: googleUser } = await getGoogleTokensAndUser(code);
 
     // Check if user exists
     let user = await prisma.users.findUnique({
@@ -74,11 +91,23 @@ export async function GET(req: NextRequest) {
     let isNewUser = false;
 
     if (!user) {
+      // Generate unique username from Google name
+      let userName = googleUser.name;
+      const existingUser = await prisma.users.findUnique({
+        where: { UserName: userName },
+      });
+
+      // If username exists, append email prefix to make it unique
+      if (existingUser) {
+        const emailPrefix = googleUser.email.split("@")[0];
+        userName = `${googleUser.name}_${emailPrefix}`;
+      }
+
       // Create new user without role
       user = await prisma.users.create({
         data: {
           Email: googleUser.email,
-          UserName: googleUser.name,
+          UserName: userName,
           PasswordHash: null, // No password for Google users
         },
         include: {
@@ -91,6 +120,39 @@ export async function GET(req: NextRequest) {
       });
       isNewUser = true;
     }
+
+    // Save or update OAuth account data
+    const expiresAt = tokenData.expires_in
+      ? Math.floor(Date.now() / 1000) + tokenData.expires_in
+      : null;
+
+    await prisma.accounts.upsert({
+      where: {
+        Provider_ProviderAccountID: {
+          Provider: "google",
+          ProviderAccountID: googleUser.id,
+        },
+      },
+      update: {
+        AccessToken: tokenData.access_token,
+        RefreshToken: tokenData.refresh_token || null,
+        TokenType: tokenData.token_type,
+        ExpiresAt: expiresAt,
+        Scope: tokenData.scope,
+        IDToken: tokenData.id_token || null,
+      },
+      create: {
+        UserID: user.UserID,
+        Provider: "google",
+        ProviderAccountID: googleUser.id,
+        AccessToken: tokenData.access_token,
+        RefreshToken: tokenData.refresh_token || null,
+        TokenType: tokenData.token_type,
+        ExpiresAt: expiresAt,
+        Scope: tokenData.scope,
+        IDToken: tokenData.id_token || null,
+      },
+    });
 
     // Check if user has a role assigned
     const userRole = user.userroles?.[0]?.roles?.RoleName;
@@ -111,6 +173,11 @@ export async function GET(req: NextRequest) {
       secure: process.env.NODE_ENV === "production",
       maxAge: 60 * 60 * 24 * 7, // 7 days
       path: "/",
+    });
+
+    // Send login notification email (don't await to avoid blocking redirect)
+    sendLoginNotificationEmail(user.Email, user.UserName).catch((err) => {
+      console.error("Failed to send login notification:", err);
     });
 
     // Redirect to role selection if new user or no role

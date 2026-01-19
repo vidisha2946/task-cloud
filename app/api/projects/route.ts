@@ -21,12 +21,26 @@ export async function GET(request: NextRequest) {
 
     const where: Record<string, unknown> = {};
 
+    // For PersonalUse users, only show their own projects
+    if (session.role === "PersonalUse") {
+      where.CreatedBy = session.userId;
+    }
+
     if (search) {
-      where.OR = [
-        { ProjectName: { contains: search } },
-        { Description: { contains: search } },
-        { users: { UserName: { contains: search } } },
+      where.AND = [
+        session.role === "PersonalUse" ? { CreatedBy: session.userId } : {},
+        {
+          OR: [
+            { ProjectName: { contains: search } },
+            { Description: { contains: search } },
+            { users: { UserName: { contains: search } } },
+          ],
+        },
       ];
+      // Remove the CreatedBy from top level if we're using AND
+      if (session.role === "PersonalUse") {
+        delete where.CreatedBy;
+      }
     }
 
     const projectsData = await prisma.projects.findMany({
@@ -81,9 +95,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    if (session.role !== "Manager") {
+    // Allow Managers and PersonalUse users to create projects
+    if (session.role !== "Manager" && session.role !== "PersonalUse") {
       return NextResponse.json(
-        { error: "Only managers can create projects" },
+        { error: "Only managers and personal use accounts can create projects" },
         { status: 403 }
       );
     }

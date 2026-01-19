@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Cloud, Loader2, Sparkles, Star, Heart, Users } from "lucide-react";
+import { Cloud, Loader2, Sparkles, Star, Heart, Users, UserCog, User } from "lucide-react";
 
 export default function RegisterPage() {
   const [userName, setUserName] = useState("");
@@ -228,12 +228,28 @@ export default function RegisterPage() {
                   <SelectValue placeholder="Select your role" />
                 </SelectTrigger>
                 <SelectContent className="rounded-xl">
-                  <SelectItem value="Manager" className="rounded-lg">Manager</SelectItem>
-                  <SelectItem value="Employee" className="rounded-lg">Employee</SelectItem>
+                  <SelectItem value="Manager" className="rounded-lg">
+                    <div className="flex items-center gap-2">
+                      <UserCog className="h-4 w-4" />
+                      <span>Manager</span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="Employee" className="rounded-lg">
+                    <div className="flex items-center gap-2">
+                      <Users className="h-4 w-4" />
+                      <span>Employee</span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="PersonalUse" className="rounded-lg">
+                    <div className="flex items-center gap-2">
+                      <User className="h-4 w-4" />
+                      <span>Personal Use</span>
+                    </div>
+                  </SelectItem>
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground px-1">
-                Managers can create projects and assign tasks. Employees can view and complete assigned tasks.
+                Managers can create projects and assign tasks. Employees can view and complete assigned tasks. Personal Use is for individual task management.
               </p>
             </div>
             <div

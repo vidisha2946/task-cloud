@@ -13,9 +13,9 @@ export async function POST(request: NextRequest) {
 
     const { role } = await request.json();
 
-    if (!role || !["Manager", "Employee"].includes(role)) {
+    if (!role || !["Manager", "Employee", "PersonalUse"].includes(role)) {
       return NextResponse.json(
-        { error: "Invalid role. Must be 'Manager' or 'Employee'" },
+        { error: "Invalid role. Must be 'Manager', 'Employee', or 'PersonalUse'" },
         { status: 400 }
       );
     }

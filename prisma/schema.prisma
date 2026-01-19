@@ -110,19 +110,92 @@ model users {
   notifications           notifications[]
   notificationpreferences notificationpreferences?
   pushsubscriptions       pushsubscriptions[]
+  personaltasks           personaltasks[]
+  personalcategories      personalcategories[]
+  accounts                accounts[]
+}
+
+// Google OAuth / Social Login Support
+model accounts {
+  AccountID         Int      @id @default(autoincrement())
+  UserID            Int
+  Provider          String   @db.VarChar(50)  // e.g., "google", "github"
+  ProviderAccountID String   @db.VarChar(255) // ID from the OAuth provider
+  AccessToken       String?  @db.Text
+  RefreshToken      String?  @db.Text
+  TokenType         String?  @db.VarChar(50)
+  ExpiresAt         Int?
+  Scope             String?  @db.VarChar(255)
+  IDToken           String?  @db.Text
+  CreatedAt         DateTime @default(now())
+  UpdatedAt         DateTime @updatedAt
+  users             users    @relation(fields: [UserID], references: [UserID], onDelete: Cascade)
+
+  @@unique([Provider, ProviderAccountID])
+  @@index([UserID])
+}
+
+// Personal Use Models - Separate tables for personal task management
+model personalcategories {
+  CategoryID    Int             @id @default(autoincrement())
+  UserID        Int
+  CategoryName  String          @db.VarChar(100)
+  Color         String?         @db.VarChar(20)
+  Icon          String?         @db.VarChar(50)
+  CreatedAt     DateTime        @default(now())
+  users         users           @relation(fields: [UserID], references: [UserID], onDelete: Cascade)
+  personaltasks personaltasks[]
+
+  @@index([UserID])
+}
+
+model personaltasks {
+  TaskID      Int                   @id @default(autoincrement())
+  UserID      Int
+  CategoryID  Int?
+  Title       String                @db.VarChar(100)
+  Description String?               @db.VarChar(500)
+  Priority    personaltask_Priority @default(Medium)
+  Status      personaltask_Status   @default(Pending)
+  DueDate     DateTime?             @db.Date
+  ReminderAt  DateTime?
+  Notes       String?               @db.Text
+  CreatedAt   DateTime              @default(now())
+  UpdatedAt   DateTime              @updatedAt
+  users       users                 @relation(fields: [UserID], references: [UserID], onDelete: Cascade)
+  category    personalcategories?   @relation(fields: [CategoryID], references: [CategoryID], onDelete: SetNull)
+
+  @@index([UserID])
+  @@index([CategoryID])
+  @@index([Status])
+  @@index([DueDate])
+}
+
+enum personaltask_Priority {
+  Low
+  Medium
+  High
+  Urgent
+}
+
+enum personaltask_Status {
+  Pending
+  In_Progress @map("In Progress")
+  Completed
+  Archived
 }
 
 model notifications {
-  NotificationID Int                    @id @default(autoincrement())
+  NotificationID Int               @id @default(autoincrement())
   UserID         Int
   Type           notification_Type
-  Title          String                 @db.VarChar(100)
-  Message        String                 @db.VarChar(255)
-  IsRead         Boolean                @default(false)
-  CreatedAt      DateTime               @default(now())
+  Title          String            @db.VarChar(100)
+  Message        String            @db.VarChar(255)
+  IsRead         Boolean           @default(false)
+  CreatedAt      DateTime          @default(now())
   RelatedID      Int?
-  RelatedType    String?                @db.VarChar(50)
-  users          users                  @relation(fields: [UserID], references: [UserID], onDelete: Cascade)
+  RelatedType    String?           @db.VarChar(50)
+  users          users             @relation(fields: [UserID], references: [UserID], onDelete: Cascade)
 
   @@index([UserID])
   @@index([IsRead])
@@ -130,15 +203,15 @@ model notifications {
 }
 
 model notificationpreferences {
-  PrefID             Int      @id @default(autoincrement())
-  UserID             Int      @unique
-  EmailNotifications Boolean  @default(true)
-  PushNotifications  Boolean  @default(true)
-  TaskAssigned       Boolean  @default(true)
-  TaskUpdated        Boolean  @default(true)
-  TaskCommented      Boolean  @default(true)
-  ProjectUpdated     Boolean  @default(true)
-  users              users    @relation(fields: [UserID], references: [UserID], onDelete: Cascade)
+  PrefID             Int     @id @default(autoincrement())
+  UserID             Int     @unique
+  EmailNotifications Boolean @default(true)
+  PushNotifications  Boolean @default(true)
+  TaskAssigned       Boolean @default(true)
+  TaskUpdated        Boolean @default(true)
+  TaskCommented      Boolean @default(true)
+  ProjectUpdated     Boolean @default(true)
+  users              users   @relation(fields: [UserID], references: [UserID], onDelete: Cascade)
 }
 
 model pushsubscriptions {
