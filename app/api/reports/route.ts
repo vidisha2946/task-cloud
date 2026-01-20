@@ -50,9 +50,9 @@ export async function GET() {
       return {
         userName: user.UserName,
         totalTasks: allTasks.length,
-        pendingTasks: allTasks.filter((t) => t.Status === "Pending").length,
-        inProgressTasks: allTasks.filter((t) => t.Status === "In_Progress").length,
-        completedTasks: allTasks.filter((t) => t.Status === "Completed").length,
+        pendingTasks: allTasks.filter((t) => t.Status === tasks_Status.Pending).length,
+        inProgressTasks: allTasks.filter((t) => t.Status === tasks_Status.In_Progress).length,
+        completedTasks: allTasks.filter((t) => t.Status === tasks_Status.Completed).length,
       };
     }).filter((u: { totalTasks: number }) => u.totalTasks > 0);
 

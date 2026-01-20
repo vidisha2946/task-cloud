@@ -20,6 +20,7 @@ import {
   Sparkles,
   Tag,
   Calendar,
+  Layers,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -61,6 +62,12 @@ const navItems = [
 ];
 
 const managerItems = [
+  {
+    href: "/project-categories",
+    label: "Categories",
+    icon: Layers,
+    description: "Project categories"
+  },
   {
     href: "/users",
     label: "Users",

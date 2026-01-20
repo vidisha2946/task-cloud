@@ -55,7 +55,7 @@ export async function GET(
     const stats = {
       totalTasks: tasks.length,
       pendingTasks: tasks.filter((t) => t.Status === "Pending").length,
-      inProgressTasks: tasks.filter((t) => t.Status === "In_Progress").length,
+      inProgressTasks: tasks.filter((t) => t.Status === ("In_Progress" as const)).length,
       completedTasks: tasks.filter((t) => t.Status === "Completed").length,
     };
 

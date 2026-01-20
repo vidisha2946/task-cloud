@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
-import { projects, users, tasklists, tasks } from "@/generated/prisma/client";
+import { projects, tasklists, projectcategories } from "@/generated/prisma/client";
 
 type ProjectWithRelations = projects & {
   users: { UserName: string } | null;
+  category: projectcategories | null;
   tasklists: (tasklists & { tasks: { Status: string }[] })[];
 };
 
@@ -47,6 +48,7 @@ export async function GET(request: NextRequest) {
       where,
       include: {
         users: { select: { UserName: true } },
+        category: true,
         tasklists: {
           include: {
             tasks: {
@@ -71,6 +73,12 @@ export async function GET(request: NextRequest) {
         createdBy: project.CreatedBy,
         creatorName: project.users?.UserName,
         createdAt: project.CreatedAt,
+        categoryId: project.CategoryID,
+        category: project.category ? {
+          id: project.category.CategoryID,
+          name: project.category.CategoryName,
+          color: project.category.Color,
+        } : null,
         totalTasks,
         completedTasks,
         progress: totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0,
@@ -103,7 +111,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { projectName, description } = await request.json();
+    const { projectName, description, categoryId } = await request.json();
 
     if (!projectName) {
       return NextResponse.json(
@@ -117,6 +125,7 @@ export async function POST(request: NextRequest) {
         ProjectName: projectName,
         Description: description,
         CreatedBy: session.userId,
+        CategoryID: categoryId || null,
       },
     });
 

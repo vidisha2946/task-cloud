@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
       where: { UserID: session.userId },
     });
 
-    if (!user) {
+    if (!user || !user.PasswordHash) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 

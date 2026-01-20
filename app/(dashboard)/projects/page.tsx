@@ -17,7 +17,15 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
 import {
   Plus,
   Search,
@@ -28,6 +36,12 @@ import {
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 
+interface Category {
+  id: number;
+  name: string;
+  color: string;
+}
+
 interface Project {
   id: number;
   projectName: string;
@@ -37,16 +51,19 @@ interface Project {
   totalTasks: number;
   completedTasks: number;
   progress: number;
+  categoryId: number | null;
+  category: Category | null;
 }
 
 export default function ProjectsPage() {
   const { user } = useAuth();
   const [projects, setProjects] = useState<Project[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [creating, setCreating] = useState(false);
-  const [newProject, setNewProject] = useState({ projectName: "", description: "" });
+  const [newProject, setNewProject] = useState({ projectName: "", description: "", categoryId: "" });
 
   const isManager = user?.role === "Manager";
   const isPersonalUse = user?.role === "PersonalUse";
@@ -54,7 +71,22 @@ export default function ProjectsPage() {
 
   useEffect(() => {
     fetchProjects();
-  }, [searchQuery]);
+    if (isManager) {
+      fetchCategories();
+    }
+  }, [searchQuery, isManager]);
+
+  const fetchCategories = async () => {
+    try {
+      const response = await fetch("/api/project-categories");
+      if (response.ok) {
+        const data = await response.json();
+        setCategories(data);
+      }
+    } catch (error) {
+      console.error("Failed to fetch categories:", error);
+    }
+  };
 
   const fetchProjects = async () => {
     try {
@@ -81,11 +113,15 @@ export default function ProjectsPage() {
       const response = await fetch("/api/projects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newProject),
+        body: JSON.stringify({
+          projectName: newProject.projectName,
+          description: newProject.description,
+          categoryId: newProject.categoryId ? parseInt(newProject.categoryId) : null,
+        }),
       });
 
       if (response.ok) {
-        setNewProject({ projectName: "", description: "" });
+        setNewProject({ projectName: "", description: "", categoryId: "" });
         setIsDialogOpen(false);
         fetchProjects();
       }
@@ -153,6 +189,34 @@ export default function ProjectsPage() {
                       }
                     />
                   </div>
+                  {isManager && categories.length > 0 && (
+                    <div className="space-y-2">
+                      <Label htmlFor="category">Category</Label>
+                      <Select
+                        value={newProject.categoryId}
+                        onValueChange={(value) =>
+                          setNewProject({ ...newProject, categoryId: value })
+                        }
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select a category (optional)" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {categories.map((category) => (
+                            <SelectItem key={category.id} value={category.id.toString()}>
+                              <div className="flex items-center gap-2">
+                                <div
+                                  className="w-3 h-3 rounded-full"
+                                  style={{ backgroundColor: category.color }}
+                                />
+                                {category.name}
+                              </div>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
                 </div>
                 <DialogFooter>
                   <Button type="button" variant="outline" onClick={() => setIsDialogOpen(false)}>
@@ -211,6 +275,18 @@ export default function ProjectsPage() {
                       <CardDescription className="line-clamp-2">
                         {project.description || "No description"}
                       </CardDescription>
+                      {project.category && (
+                        <Badge
+                          variant="outline"
+                          className="mt-1"
+                          style={{
+                            borderColor: project.category.color,
+                            color: project.category.color,
+                          }}
+                        >
+                          {project.category.name}
+                        </Badge>
+                      )}
                     </div>
                     <FolderKanban className="h-5 w-5 text-primary" />
                   </div>

@@ -20,6 +20,7 @@ export async function GET(
       where: { ProjectID: projectId },
       include: {
         users: { select: { UserName: true, Email: true } },
+        category: true,
         tasklists: {
           include: {
             tasks: {
@@ -91,11 +92,15 @@ export async function PUT(
       );
     }
 
-    const { projectName, description } = await request.json();
+    const { projectName, description, categoryId } = await request.json();
 
     const project = await prisma.projects.update({
       where: { ProjectID: projectId },
-      data: { ProjectName: projectName, Description: description },
+      data: {
+        ProjectName: projectName,
+        Description: description,
+        CategoryID: categoryId !== undefined ? categoryId : undefined,
+      },
     });
 
     return NextResponse.json(project);

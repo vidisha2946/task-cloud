@@ -194,7 +194,7 @@ export default function RegisterPage() {
               <Input
                 id="userName"
                 type="text"
-                placeholder="johndoe"
+                placeholder="vidu2946"
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
                 required
@@ -210,7 +210,7 @@ export default function RegisterPage() {
               <Input
                 id="email"
                 type="email"
-                placeholder="name@example.com"
+                placeholder="vidu2946@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { personaltask_Status } from "@/generated/prisma/client";
 
 export async function GET() {
   try {
@@ -18,13 +19,13 @@ export async function GET() {
         where: { UserID: userId },
       }),
       prisma.personaltasks.count({
-        where: { UserID: userId, Status: "Pending" },
+        where: { UserID: userId, Status: personaltask_Status.Pending },
       }),
       prisma.personaltasks.count({
-        where: { UserID: userId, Status: "In_Progress" },
+        where: { UserID: userId, Status: personaltask_Status.In_Progress },
       }),
       prisma.personaltasks.count({
-        where: { UserID: userId, Status: "Completed" },
+        where: { UserID: userId, Status: personaltask_Status.Completed },
       }),
     ]);
 
@@ -36,7 +37,7 @@ export async function GET() {
           lt: new Date(),
         },
         Status: {
-          not: "Completed",
+          not: personaltask_Status.Completed,
         },
       },
     });

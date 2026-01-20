@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    if (!user) {
+    if (!user || !user.PasswordHash) {
       return NextResponse.json(
         { error: "Invalid credentials" },
         { status: 401 }

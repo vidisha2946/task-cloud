@@ -437,6 +437,7 @@ export default function ProjectDetailsPage() {
             </p>
           </div>
         </div>
+        {isManager && (
         <Dialog open={isTaskDialogOpen} onOpenChange={setIsTaskDialogOpen}>
           <DialogTrigger asChild>
             <Button>
@@ -569,6 +570,7 @@ export default function ProjectDetailsPage() {
             </form>
           </DialogContent>
         </Dialog>
+        )}
       </div>
 
       {/* Kanban Board */}

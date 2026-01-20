@@ -37,7 +37,12 @@ export async function GET(request: NextRequest) {
           ProjectID: parseInt(projectId),
           projects: { CreatedBy: session.userId }
         };
+      } else if (!isManager) {
+        // Employees only see tasks assigned to them within a project
+        where.tasklists = { ProjectID: parseInt(projectId) };
+        where.AssignedTo = session.userId;
       } else {
+        // Managers see all tasks in a project
         where.tasklists = { ProjectID: parseInt(projectId) };
       }
       where.IsPrivate = false; // Only show non-private tasks in projects
@@ -136,6 +141,14 @@ export async function POST(request: NextRequest) {
 
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    // Employees cannot create tasks
+    if (session.role === "Employee") {
+      return NextResponse.json(
+        { error: "Employees are not allowed to create tasks" },
+        { status: 403 }
+      );
     }
 
     const { listId, title, description, priority, dueDate, assigneeIds, isPrivate } =

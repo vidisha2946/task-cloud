@@ -8,15 +8,31 @@ datasource db {
 }
 
 model projects {
-  ProjectID   Int         @id @default(autoincrement())
-  ProjectName String      @db.VarChar(100)
-  Description String?     @db.VarChar(255)
+  ProjectID   Int                @id @default(autoincrement())
+  ProjectName String             @db.VarChar(100)
+  Description String?            @db.VarChar(255)
   CreatedBy   Int?
-  CreatedAt   DateTime    @default(now())
-  users       users?      @relation(fields: [CreatedBy], references: [UserID], map: "Projects_CreatedBy_fkey")
+  CategoryID  Int?
+  CreatedAt   DateTime           @default(now())
+  users       users?             @relation(fields: [CreatedBy], references: [UserID], map: "Projects_CreatedBy_fkey")
+  category    projectcategories? @relation(fields: [CategoryID], references: [CategoryID], onDelete: SetNull)
   tasklists   tasklists[]
 
   @@index([CreatedBy], map: "Projects_CreatedBy_fkey")
+  @@index([CategoryID])
+}
+
+model projectcategories {
+  CategoryID   Int        @id @default(autoincrement())
+  CategoryName String     @db.VarChar(100)
+  Color        String?    @db.VarChar(20)
+  Icon         String?    @db.VarChar(50)
+  CreatedBy    Int?
+  CreatedAt    DateTime   @default(now())
+  users        users?     @relation(fields: [CreatedBy], references: [UserID], onDelete: SetNull)
+  projects     projects[]
+
+  @@index([CreatedBy])
 }
 
 model roles {
@@ -102,6 +118,7 @@ model users {
   PasswordHash            String?                   @db.VarChar(255)
   CreatedAt               DateTime                  @default(now())
   projects                projects[]
+  projectcategories       projectcategories[]
   taskcomments            taskcomments[]
   taskhistory             taskhistory[]
   assignedTasks           tasks[]                   @relation("TaskAssignee")
