@@ -400,9 +400,9 @@ export default function ProjectDetailsPage() {
       case "High":
         return "bg-red-500";
       case "Medium":
-        return "bg-yellow-500";
+        return "bg-amber-500";
       case "Low":
-        return "bg-green-500";
+        return "bg-emerald-500";
       default:
         return "bg-gray-500";
     }
@@ -782,13 +782,13 @@ export default function ProjectDetailsPage() {
                           <SelectContent>
                             <SelectItem value="Low">
                               <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 rounded-full bg-green-500" />
+                                <div className="w-2 h-2 rounded-full bg-emerald-500" />
                                 Low
                               </div>
                             </SelectItem>
                             <SelectItem value="Medium">
                               <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 rounded-full bg-yellow-500" />
+                                <div className="w-2 h-2 rounded-full bg-amber-500" />
                                 Medium
                               </div>
                             </SelectItem>
@@ -1043,27 +1043,29 @@ export default function ProjectDetailsPage() {
             <AlertDialogTitle className="text-center text-xl">
               Delete Task
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-center space-y-3">
-              <p>
-                Are you sure you want to delete{" "}
-                <span className="font-semibold text-foreground">
-                  &ldquo;{selectedTask?.Title}&rdquo;
-                </span>
-                ?
-              </p>
-              <p className="text-destructive font-medium">
-                This action cannot be undone.
-              </p>
-              <div className="pt-2">
-                <p className="text-sm mb-2">
-                  Type <span className="font-mono font-bold bg-muted px-2 py-1 rounded">DELETE</span> to confirm:
+            <AlertDialogDescription className="text-center space-y-3" asChild>
+              <div className="text-sm text-muted-foreground">
+                <p>
+                  Are you sure you want to delete{" "}
+                  <span className="font-semibold text-foreground">
+                    &ldquo;{selectedTask?.Title}&rdquo;
+                  </span>
+                  ?
                 </p>
-                <Input
-                  value={deleteConfirmText}
-                  onChange={(e) => setDeleteConfirmText(e.target.value.toUpperCase())}
-                  placeholder="Type DELETE"
-                  className="text-center font-mono border-2 focus:border-destructive"
-                />
+                <p className="text-destructive font-medium">
+                  This action cannot be undone.
+                </p>
+                <div className="pt-2">
+                  <p className="text-sm mb-2">
+                    Type <span className="font-mono font-bold bg-muted px-2 py-1 rounded">DELETE</span> to confirm:
+                  </p>
+                  <Input
+                    value={deleteConfirmText}
+                    onChange={(e) => setDeleteConfirmText(e.target.value.toUpperCase())}
+                    placeholder="Type DELETE"
+                    className="text-center font-mono border-2 focus:border-destructive"
+                  />
+                </div>
               </div>
             </AlertDialogDescription>
           </AlertDialogHeader>

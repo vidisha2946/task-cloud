@@ -107,13 +107,13 @@ function ReportsContent() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "Completed":
-        return "bg-green-500";
+        return "bg-emerald-500";
       case "InProgress":
         return "bg-blue-500";
       case "Pending":
-        return "bg-gray-400";
+        return "bg-slate-400";
       default:
-        return "bg-gray-300";
+        return "bg-gray-400";
     }
   };
 
@@ -122,11 +122,11 @@ function ReportsContent() {
       case "High":
         return "bg-red-500";
       case "Medium":
-        return "bg-yellow-500";
+        return "bg-amber-500";
       case "Low":
-        return "bg-green-500";
+        return "bg-emerald-500";
       default:
-        return "bg-gray-300";
+        return "bg-gray-400";
     }
   };
 
@@ -302,7 +302,7 @@ function ReportsContent() {
                           }}
                         />
                         <div
-                          className="bg-green-500"
+                          className="bg-emerald-500"
                           style={{
                             width: `${(user.completedTasks / user.totalTasks) * 100}%`,
                           }}

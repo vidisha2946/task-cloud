@@ -224,19 +224,19 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
 
-          <Card className="relative overflow-hidden group border-green-100 hover:border-green-200 transition-colors">
-            <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+          <Card className="relative overflow-hidden group border-emerald-100 hover:border-emerald-200 transition-colors">
+            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
               <CardTitle className="text-sm font-medium text-muted-foreground">Completed</CardTitle>
-              <div className="h-10 w-10 rounded-xl bg-green-500/20 flex items-center justify-center">
-                <CheckCircle2 className="h-5 w-5 text-green-600" />
+              <div className="h-10 w-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-green-600">{displayStats.completedCount}</div>
+              <div className="text-3xl font-bold text-emerald-600">{displayStats.completedCount}</div>
               <div className="flex items-center gap-1 mt-1">
-                <TrendingUp className="h-3 w-3 text-green-500" />
-                <p className="text-xs text-green-600">Great progress!</p>
+                <TrendingUp className="h-3 w-3 text-emerald-500" />
+                <p className="text-xs text-emerald-600">Great progress!</p>
               </div>
             </CardContent>
           </Card>

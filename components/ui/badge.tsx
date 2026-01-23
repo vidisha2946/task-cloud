@@ -4,21 +4,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-lg border px-2.5 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 hover:scale-105",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-primary/15 text-primary hover:bg-primary/25",
+          "border-primary/20 bg-gradient-to-r from-primary/15 to-pastel-purple/20 text-primary hover:from-primary/25 hover:to-pastel-purple/30 shadow-sm",
         secondary:
-          "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "border-secondary/30 bg-gradient-to-r from-secondary to-pastel-pink/50 text-secondary-foreground hover:from-secondary/80 shadow-sm",
         destructive:
-          "border-transparent bg-destructive/15 text-destructive hover:bg-destructive/25",
-        outline: "text-foreground border-border",
+          "border-destructive/20 bg-gradient-to-r from-destructive/15 to-pastel-coral/20 text-destructive hover:from-destructive/25 shadow-sm",
+        outline: "text-foreground border-2 border-primary/30 hover:border-primary/50 hover:bg-primary/5",
         success:
-          "border-transparent bg-pastel-green text-green-700 dark:text-green-300 hover:bg-pastel-green/80",
+          "border-green-200 bg-gradient-to-r from-pastel-green to-pastel-mint/50 text-green-700 dark:text-green-300 hover:from-pastel-green/80 shadow-sm",
         warning:
-          "border-transparent bg-pastel-yellow text-yellow-700 dark:text-yellow-300 hover:bg-pastel-yellow/80",
+          "border-yellow-200 bg-gradient-to-r from-pastel-yellow to-pastel-orange/30 text-yellow-700 dark:text-yellow-300 hover:from-pastel-yellow/80 shadow-sm",
+        info:
+          "border-blue-200 bg-gradient-to-r from-pastel-blue to-pastel-lavender/50 text-blue-700 dark:text-blue-300 hover:from-pastel-blue/80 shadow-sm",
+        cute:
+          "border-transparent bg-gradient-to-r from-pastel-pink via-pastel-purple to-pastel-blue text-white shadow-cute hover:shadow-cute-lg",
       },
     },
     defaultVariants: {

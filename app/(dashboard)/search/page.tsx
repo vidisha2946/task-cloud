@@ -249,7 +249,7 @@ export default function SearchPage() {
                 <Card className="h-full cursor-pointer hover:shadow-xl hover:scale-[1.02] transition-all duration-200 border-2 hover:border-primary/30 overflow-hidden group">
                   <div className={`h-1 w-full ${
                     task.priority === "High" ? "bg-red-500" :
-                    task.priority === "Medium" ? "bg-yellow-500" : "bg-green-500"
+                    task.priority === "Medium" ? "bg-amber-500" : "bg-emerald-500"
                   }`} />
                   <CardContent className="p-4 space-y-3">
                     <div className="flex items-start justify-between gap-2">

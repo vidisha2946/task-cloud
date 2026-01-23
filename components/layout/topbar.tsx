@@ -36,19 +36,19 @@ export function TopBar() {
   };
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-background/80 backdrop-blur-md border-b border-border">
+    <header className="sticky top-0 z-30 h-16 bg-background/90 backdrop-blur-lg border-b-2 border-primary/10 shadow-sm">
       <div className="flex h-full items-center justify-between px-6 lg:px-8">
         {/* Left side - Page title */}
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" className="lg:hidden">
+          <Button variant="ghost" size="icon" className="lg:hidden rounded-xl hover:bg-primary/10">
             <Menu className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-xl font-semibold text-foreground">
+            <h1 className="text-xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
               {getPageTitle()}
             </h1>
             <p className="text-sm text-muted-foreground hidden sm:block">
-              Welcome back, {user?.userName || "User"}
+              Welcome back, <span className="font-medium text-primary">{user?.userName || "User"}</span>
             </p>
           </div>
         </div>
@@ -63,10 +63,10 @@ export function TopBar() {
             variant="ghost"
             size="icon"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="text-muted-foreground hover:text-primary"
+            className="text-muted-foreground hover:text-primary rounded-xl hover:bg-gradient-to-r hover:from-pastel-yellow/30 hover:to-pastel-orange/20 transition-all duration-300"
           >
-            <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            <Sun className="h-5 w-5 rotate-0 scale-100 transition-all duration-500 dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-all duration-500 dark:rotate-0 dark:scale-100" />
             <span className="sr-only">Toggle theme</span>
           </Button>
 
@@ -75,54 +75,55 @@ export function TopBar() {
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
-                className="relative h-10 w-10 rounded-xl hover:bg-primary/10"
+                className="relative h-10 w-10 rounded-xl hover:bg-gradient-to-r hover:from-primary/10 hover:to-pastel-purple/10 transition-all duration-300 hover:scale-105"
               >
-                <Avatar className="h-9 w-9 rounded-xl">
-                  <AvatarFallback className="rounded-xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground font-semibold">
+                <Avatar className="h-9 w-9 rounded-xl shadow-cute">
+                  <AvatarFallback className="rounded-xl bg-gradient-to-br from-primary via-primary to-pastel-purple text-primary-foreground font-bold">
                     {user?.userName?.charAt(0).toUpperCase() || "U"}
                   </AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent
-              className="w-60 p-2"
+              className="w-64 p-2 rounded-2xl border-2 border-primary/10 shadow-cute-lg"
               align="end"
               forceMount
             >
-              <DropdownMenuLabel className="font-normal p-3 bg-muted rounded-lg mb-2">
+              <DropdownMenuLabel className="font-normal p-3 bg-gradient-to-r from-primary/5 via-pastel-pink/5 to-pastel-purple/5 rounded-xl mb-2">
                 <div className="flex items-center gap-3">
-                  <Avatar className="h-10 w-10 rounded-xl">
-                    <AvatarFallback className="rounded-xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground font-semibold">
+                  <Avatar className="h-11 w-11 rounded-xl shadow-cute">
+                    <AvatarFallback className="rounded-xl bg-gradient-to-br from-primary via-primary to-pastel-purple text-primary-foreground font-bold text-lg">
                       {user?.userName?.charAt(0).toUpperCase() || "U"}
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col space-y-0.5">
-                    <p className="text-sm font-medium">{user?.userName}</p>
+                    <p className="text-sm font-semibold">{user?.userName}</p>
                     <p className="text-xs text-muted-foreground">{user?.email}</p>
-                    <span className="text-xs font-medium text-primary">
+                    <span className="text-xs font-semibold text-primary flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
                       {user?.role}
                     </span>
                   </div>
                 </div>
               </DropdownMenuLabel>
-              <DropdownMenuItem asChild className="cursor-pointer rounded-lg">
-                <Link href="/profile" className="flex items-center gap-2 p-2">
-                  <User className="h-4 w-4" />
+              <DropdownMenuItem asChild className="cursor-pointer rounded-xl transition-all duration-200 hover:bg-gradient-to-r hover:from-primary/10 hover:to-pastel-purple/10">
+                <Link href="/profile" className="flex items-center gap-2 p-2.5">
+                  <User className="h-4 w-4 text-primary" />
                   Profile
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="cursor-pointer rounded-lg">
-                <Link href="/settings" className="flex items-center gap-2 p-2">
-                  <Settings className="h-4 w-4" />
+              <DropdownMenuItem asChild className="cursor-pointer rounded-xl transition-all duration-200 hover:bg-gradient-to-r hover:from-primary/10 hover:to-pastel-purple/10">
+                <Link href="/settings" className="flex items-center gap-2 p-2.5">
+                  <Settings className="h-4 w-4 text-primary" />
                   Settings
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuSeparator className="my-2" />
+              <DropdownMenuSeparator className="my-2 bg-primary/10" />
               <DropdownMenuItem
                 onClick={logout}
-                className="cursor-pointer rounded-lg text-destructive focus:text-destructive focus:bg-destructive/10"
+                className="cursor-pointer rounded-xl text-destructive focus:text-destructive focus:bg-gradient-to-r focus:from-destructive/10 focus:to-pastel-coral/10 transition-all duration-200"
               >
-                <div className="flex items-center gap-2 p-2">
+                <div className="flex items-center gap-2 p-2.5">
                   <LogOut className="h-4 w-4" />
                   Log out
                 </div>

@@ -4,6 +4,18 @@ import { getSession } from "@/lib/auth";
 import { createNotification } from "@/lib/notifications";
 import { sendPushNotification } from "@/lib/push-notifications";
 
+// Helper to convert status string to Prisma enum value
+const statusToPrisma = (status: string): string => {
+  if (status === "In Progress") return "In_Progress";
+  return status;
+};
+
+// Helper to convert Prisma enum value to display string
+const statusToDisplay = (status: string): string => {
+  if (status === "In_Progress") return "In Progress";
+  return status;
+};
+
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -40,7 +52,13 @@ export async function GET(
       return NextResponse.json({ error: "Task not found" }, { status: 404 });
     }
 
-    return NextResponse.json(task);
+    // Convert status to display format
+    const formattedTask = {
+      ...task,
+      Status: statusToDisplay(task.Status),
+    };
+
+    return NextResponse.json(formattedTask);
   } catch (error) {
     console.error("Get task error:", error);
     return NextResponse.json(
@@ -64,6 +82,11 @@ export async function PUT(
     const { id } = await params;
     const taskId = parseInt(id);
     const updates = await request.json();
+
+    // Convert status to Prisma enum format if provided
+    if (updates.status) {
+      updates.status = statusToPrisma(updates.status);
+    }
 
     // Get the current task
     const currentTask = await prisma.tasks.findUnique({

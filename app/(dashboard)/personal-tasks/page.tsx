@@ -454,11 +454,11 @@ export default function PersonalTasksPage() {
         <Card className="border-border hover:border-primary/50 transition-colors">
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="p-2 bg-yellow-500/20 rounded-lg">
-                <Circle className="h-6 w-6 text-yellow-600" />
+              <div className="p-2 bg-amber-500/20 rounded-lg">
+                <Circle className="h-6 w-6 text-amber-600" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-yellow-600">{taskStats.pending}</p>
+                <p className="text-2xl font-bold text-amber-600">{taskStats.pending}</p>
                 <p className="text-sm text-muted-foreground">Pending</p>
               </div>
             </div>
@@ -480,11 +480,11 @@ export default function PersonalTasksPage() {
         <Card className="border-border hover:border-primary/50 transition-colors">
           <CardContent className="pt-6">
             <div className="flex items-center gap-4">
-              <div className="p-2 bg-green-500/20 rounded-lg">
-                <CheckCircle2 className="h-6 w-6 text-green-600" />
+              <div className="p-2 bg-emerald-500/20 rounded-lg">
+                <CheckCircle2 className="h-6 w-6 text-emerald-600" />
               </div>
               <div>
-                <p className="text-2xl font-bold text-green-600">{taskStats.completed}</p>
+                <p className="text-2xl font-bold text-emerald-600">{taskStats.completed}</p>
                 <p className="text-sm text-muted-foreground">Completed</p>
               </div>
             </div>

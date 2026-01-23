@@ -8,18 +8,52 @@ datasource db {
 }
 
 model projects {
-  ProjectID   Int                @id @default(autoincrement())
-  ProjectName String             @db.VarChar(100)
-  Description String?            @db.VarChar(255)
-  CreatedBy   Int?
-  CategoryID  Int?
-  CreatedAt   DateTime           @default(now())
-  users       users?             @relation(fields: [CreatedBy], references: [UserID], map: "Projects_CreatedBy_fkey")
-  category    projectcategories? @relation(fields: [CategoryID], references: [CategoryID], onDelete: SetNull)
-  tasklists   tasklists[]
+  ProjectID     Int                @id @default(autoincrement())
+  ProjectName   String             @db.VarChar(100)
+  Description   String?            @db.VarChar(255)
+  CreatedBy     Int?
+  CategoryID    Int?
+  GroupID       Int?
+  CreatedAt     DateTime           @default(now())
+  users         users?             @relation(fields: [CreatedBy], references: [UserID], map: "Projects_CreatedBy_fkey")
+  category      projectcategories? @relation(fields: [CategoryID], references: [CategoryID], onDelete: SetNull)
+  projectgroup  projectgroups?     @relation(fields: [GroupID], references: [GroupID], onDelete: SetNull)
+  tasklists     tasklists[]
 
   @@index([CreatedBy], map: "Projects_CreatedBy_fkey")
   @@index([CategoryID])
+  @@index([GroupID])
+}
+
+// Project Groups - for organizing projects
+model projectgroups {
+  GroupID     Int        @id @default(autoincrement())
+  GroupName   String     @db.VarChar(100)
+  Description String?    @db.VarChar(255)
+  Color       String?    @db.VarChar(20)
+  Icon        String?    @db.VarChar(50)
+  CreatedBy   Int?
+  CreatedAt   DateTime   @default(now())
+  users       users?     @relation(fields: [CreatedBy], references: [UserID], onDelete: SetNull)
+  projects    projects[]
+  members     projectgroupmembers[]
+
+  @@index([CreatedBy])
+}
+
+// Project Group Members - employees assigned to groups
+model projectgroupmembers {
+  MemberID    Int           @id @default(autoincrement())
+  GroupID     Int
+  UserID      Int
+  Role        String?       @db.VarChar(50) // e.g., "Lead", "Member"
+  AddedAt     DateTime      @default(now())
+  projectgroup projectgroups @relation(fields: [GroupID], references: [GroupID], onDelete: Cascade)
+  users       users         @relation(fields: [UserID], references: [UserID], onDelete: Cascade)
+
+  @@unique([GroupID, UserID])
+  @@index([GroupID])
+  @@index([UserID])
 }
 
 model projectcategories {
@@ -119,6 +153,8 @@ model users {
   CreatedAt               DateTime                  @default(now())
   projects                projects[]
   projectcategories       projectcategories[]
+  projectgroups           projectgroups[]
+  projectgroupmembers     projectgroupmembers[]
   taskcomments            taskcomments[]
   taskhistory             taskhistory[]
   assignedTasks           tasks[]                   @relation("TaskAssignee")

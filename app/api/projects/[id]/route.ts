@@ -2,6 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 
+// Helper to convert Prisma enum value to display string
+const statusToDisplay = (status: string): string => {
+  if (status === "In_Progress") return "In Progress";
+  return status;
+};
+
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
@@ -44,7 +50,19 @@ export async function GET(
       return NextResponse.json({ error: "Access denied" }, { status: 403 });
     }
 
-    return NextResponse.json(project);
+    // Convert task status to display format
+    const formattedProject = {
+      ...project,
+      tasklists: project.tasklists.map((list) => ({
+        ...list,
+        tasks: list.tasks.map((task) => ({
+          ...task,
+          Status: statusToDisplay(task.Status),
+        })),
+      })),
+    };
+
+    return NextResponse.json(formattedProject);
   } catch (error) {
     console.error("Get project error:", error);
     return NextResponse.json(

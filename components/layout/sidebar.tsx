@@ -20,7 +20,7 @@ import {
   Sparkles,
   Tag,
   Calendar,
-  Layers,
+  Network,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -63,10 +63,10 @@ const navItems = [
 
 const managerItems = [
   {
-    href: "/project-categories",
-    label: "Categories",
-    icon: Layers,
-    description: "Project categories"
+    href: "/project-groups",
+    label: "Groups",
+    icon: Network,
+    description: "Team groups"
   },
   {
     href: "/users",
@@ -158,30 +158,34 @@ export function Sidebar({ className }: SidebarProps) {
       <Link
         href={item.href}
         className={cn(
-          "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group relative",
+          "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 group relative overflow-hidden",
           isActive
-            ? "bg-primary text-primary-foreground shadow-pastel"
-            : "text-sidebar-foreground hover:bg-sidebar-muted hover:text-primary"
+            ? "bg-gradient-to-r from-primary to-primary/90 text-primary-foreground shadow-cute"
+            : "text-sidebar-foreground hover:bg-gradient-to-r hover:from-sidebar-muted hover:to-sidebar-muted/80 hover:text-primary hover:shadow-sm"
         )}
       >
+        {/* Cute shimmer effect on hover */}
+        <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
         <Icon
           className={cn(
-            "h-5 w-5 flex-shrink-0 transition-transform duration-200",
-            !isActive && "group-hover:scale-110"
+            "h-5 w-5 flex-shrink-0 transition-all duration-300 relative z-10",
+            !isActive && "group-hover:scale-110 group-hover:rotate-3",
+            isActive && "animate-bounce-cute"
           )}
         />
         {!isCollapsed && (
-          <div className="flex flex-col min-w-0">
-            <span className="font-medium text-sm truncate">{item.label}</span>
+          <div className="flex flex-col min-w-0 relative z-10">
+            <span className="font-semibold text-sm truncate">{item.label}</span>
             {!isActive && (
-              <span className="text-xs text-muted-foreground truncate opacity-0 group-hover:opacity-100 transition-opacity">
+              <span className="text-xs text-muted-foreground truncate opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0">
                 {item.description}
               </span>
             )}
           </div>
         )}
         {isActive && !isCollapsed && (
-          <Sparkles className="h-4 w-4 ml-auto opacity-75" />
+          <Sparkles className="h-4 w-4 ml-auto opacity-75 animate-pulse relative z-10" />
         )}
       </Link>
     );
@@ -190,8 +194,8 @@ export function Sidebar({ className }: SidebarProps) {
       return (
         <Tooltip delayDuration={0}>
           <TooltipTrigger asChild>{linkContent}</TooltipTrigger>
-          <TooltipContent side="right" className="flex flex-col">
-            <span className="font-medium">{item.label}</span>
+          <TooltipContent side="right" className="flex flex-col rounded-xl shadow-cute border-2 border-primary/10">
+            <span className="font-semibold">{item.label}</span>
             <span className="text-xs text-muted-foreground">{item.description}</span>
           </TooltipContent>
         </Tooltip>
@@ -205,13 +209,13 @@ export function Sidebar({ className }: SidebarProps) {
     <TooltipProvider>
       <aside
         className={cn(
-          "fixed left-0 top-0 z-40 h-screen bg-sidebar border-r border-sidebar-border transition-all duration-300 ease-in-out flex flex-col",
+          "fixed left-0 top-0 z-40 h-screen bg-gradient-to-b from-sidebar via-sidebar to-pastel-lavender/20 border-r-2 border-sidebar-border/50 transition-all duration-500 ease-out flex flex-col shadow-cute",
           isCollapsed ? "w-[72px]" : "w-64",
           className
         )}
       >
         {/* Logo Section */}
-        <div className="flex items-center h-16 px-4 border-b border-sidebar-border">
+        <div className="flex items-center h-16 px-4 border-b border-sidebar-border/50">
           <Link
             href="/dashboard"
             className={cn(
@@ -220,14 +224,14 @@ export function Sidebar({ className }: SidebarProps) {
             )}
           >
             <div className="relative">
-              <div className="absolute inset-0 bg-primary/20 rounded-xl blur-lg group-hover:blur-xl transition-all" />
-              <div className="relative bg-gradient-to-br from-primary to-primary/80 p-2 rounded-xl shadow-pastel">
-                <Cloud className="h-5 w-5 text-primary-foreground" />
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-pastel-pink/30 rounded-xl blur-lg group-hover:blur-xl group-hover:scale-110 transition-all duration-300" />
+              <div className="relative bg-gradient-to-br from-primary via-primary to-pastel-purple p-2.5 rounded-xl shadow-cute group-hover:shadow-cute-lg transition-all duration-300 group-hover:scale-105">
+                <Cloud className="h-5 w-5 text-primary-foreground group-hover:animate-bounce-cute" />
               </div>
             </div>
             {!isCollapsed && (
               <div className="flex flex-col">
-                <span className="font-bold text-lg text-sidebar-foreground">
+                <span className="font-bold text-lg bg-gradient-to-r from-primary to-pastel-purple bg-clip-text text-transparent">
                   TaskCloud
                 </span>
                 <span className="text-xs text-muted-foreground -mt-0.5">
@@ -253,9 +257,10 @@ export function Sidebar({ className }: SidebarProps) {
         </nav>
 
         {/* Bottom Section */}
-        <div className="px-3 py-4 border-t border-sidebar-border space-y-1.5">
+        <div className="px-3 py-4 border-t border-sidebar-border/50 space-y-1.5">
           {!isCollapsed && (
-            <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+            <p className="px-3 mb-2 text-xs font-bold text-primary/60 uppercase tracking-wider flex items-center gap-1">
+              <User className="h-3 w-3" />
               Account
             </p>
           )}
@@ -265,22 +270,22 @@ export function Sidebar({ className }: SidebarProps) {
         </div>
 
         {/* Collapse Button */}
-        <div className="px-3 py-3 border-t border-sidebar-border">
+        <div className="px-3 py-3 border-t border-sidebar-border/50">
           <Button
             variant="ghost"
             size="sm"
             onClick={toggleCollapse}
             className={cn(
-              "w-full justify-center text-muted-foreground hover:text-primary hover:bg-sidebar-muted",
+              "w-full justify-center text-muted-foreground hover:text-primary hover:bg-gradient-to-r hover:from-sidebar-muted hover:to-pastel-lavender/30 transition-all duration-300 rounded-xl",
               !isCollapsed && "justify-start gap-2"
             )}
           >
             {isCollapsed ? (
-              <ChevronRight className="h-4 w-4" />
+              <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             ) : (
               <>
                 <ChevronLeft className="h-4 w-4" />
-                <span className="text-sm">Collapse</span>
+                <span className="text-sm font-medium">Collapse</span>
               </>
             )}
           </Button>
@@ -289,16 +294,17 @@ export function Sidebar({ className }: SidebarProps) {
         {/* User Card */}
         {!isCollapsed && user && (
           <div className="px-3 pb-4">
-            <div className="bg-gradient-to-br from-primary/10 to-secondary/10 rounded-xl p-3 border border-sidebar-border">
+            <div className="bg-gradient-to-br from-primary/10 via-pastel-pink/10 to-pastel-purple/10 rounded-2xl p-3 border-2 border-primary/10 shadow-sm hover:shadow-cute transition-all duration-300 group">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground font-semibold shadow-pastel">
+                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-pastel-purple flex items-center justify-center text-primary-foreground font-bold shadow-cute group-hover:scale-105 transition-transform duration-300">
                   {user.userName?.charAt(0).toUpperCase() || "U"}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-sm text-sidebar-foreground truncate">
+                  <p className="font-semibold text-sm text-sidebar-foreground truncate">
                     {user.userName}
                   </p>
-                  <p className="text-xs text-muted-foreground truncate">
+                  <p className="text-xs text-muted-foreground truncate flex items-center gap-1">
+                    <Sparkles className="h-3 w-3 text-pastel-purple" />
                     {user.role}
                   </p>
                 </div>

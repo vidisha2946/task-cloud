@@ -4,6 +4,18 @@ import { getSession } from "@/lib/auth";
 import { createNotification } from "@/lib/notifications";
 import { sendPushNotification } from "@/lib/push-notifications";
 
+// Helper to convert status string to Prisma enum value
+const statusToPrisma = (status: string): string => {
+  if (status === "In Progress") return "In_Progress";
+  return status;
+};
+
+// Helper to convert Prisma enum value to display string
+const statusToDisplay = (status: string): string => {
+  if (status === "In_Progress") return "In Progress";
+  return status;
+};
+
 export async function GET(request: NextRequest) {
   try {
     const session = await getSession();
@@ -68,7 +80,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (status) {
-      where.Status = status;
+      where.Status = statusToPrisma(status);
     }
 
     if (priority) {
@@ -113,7 +125,7 @@ export async function GET(request: NextRequest) {
       title: task.Title,
       description: task.Description,
       priority: task.Priority,
-      status: task.Status,
+      status: statusToDisplay(task.Status),
       dueDate: task.DueDate,
       assignee: task.users ? { id: task.users.UserID, userName: task.users.UserName } : null,
       taskList: task.tasklists ? {

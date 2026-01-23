@@ -42,6 +42,7 @@ const managerItems = [
   { href: "/reports", label: "Reports", icon: BarChart3 },
 ];
 
+
 export function Navbar() {
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
@@ -58,7 +59,7 @@ export function Navbar() {
           <Cloud className="h-6 w-6 text-primary" />
           <span className="font-bold text-xl">TaskCloud</span>
         </Link>
-
+      
         <nav className="flex items-center gap-1 flex-1">
           {allNavItems.map((item) => {
             const Icon = item.icon;

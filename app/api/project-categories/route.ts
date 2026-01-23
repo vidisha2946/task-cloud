@@ -9,6 +9,7 @@ export async function GET() {
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    
 
     const categories = await prisma.projectcategories.findMany({
       include: {
@@ -19,6 +20,7 @@ export async function GET() {
           },
         },
         _count: {
+          
           select: { projects: true },
         },
       },

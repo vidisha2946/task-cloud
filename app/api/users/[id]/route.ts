@@ -54,9 +54,9 @@ export async function GET(
     const tasks = user.assignedTasks;
     const stats = {
       totalTasks: tasks.length,
-      pendingTasks: tasks.filter((t) => t.Status === "Pending").length,
-      inProgressTasks: tasks.filter((t) => t.Status === ("In_Progress" as const)).length,
-      completedTasks: tasks.filter((t) => t.Status === "Completed").length,
+      pendingTasks: tasks.filter((t) => t.Status === tasks_Status.Pending).length,
+      inProgressTasks: tasks.filter((t) => t.Status === tasks_Status.In_Progress).length,
+      completedTasks: tasks.filter((t) => t.Status === tasks_Status.Completed).length,
     };
 
     // Get unique projects with task counts
