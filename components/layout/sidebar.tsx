@@ -12,7 +12,6 @@ import {
   ListTodo,
   Users,
   BarChart3,
-  Search,
   Settings,
   User,
   ChevronLeft,
@@ -21,6 +20,8 @@ import {
   Tag,
   Calendar,
   Network,
+  UserPlus,
+  Crown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -42,7 +43,7 @@ const navItems = [
     label: "Projects",
     icon: FolderKanban,
     description: "Manage projects",
-    hideForPersonalUse: true, // Hide for personal use - they use their own projects
+    hideForPersonalUse: true,
   },
   {
     href: "/my-tasks",
@@ -50,14 +51,7 @@ const navItems = [
     icon: ListTodo,
     description: "Your task list",
     hideForManager: true,
-    hideForPersonalUse: true, // Hide for personal use - they use Quick Tasks
-  },
-  {
-    href: "/search",
-    label: "Search",
-    icon: Search,
-    description: "Find anything",
-    hideForPersonalUse: true, // Hide for personal use
+    hideForPersonalUse: true,
   },
 ];
 
@@ -72,7 +66,7 @@ const managerItems = [
     href: "/users",
     label: "Users",
     icon: Users,
-    description: "Team management"
+    description: "Manage & add employees"
   },
   {
     href: "/reports",
@@ -243,17 +237,65 @@ export function Sidebar({ className }: SidebarProps) {
         </div>
 
         {/* Navigation Section */}
-        <nav className="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto">
+        <nav className="flex-1 px-3 py-4 space-y-4 overflow-y-auto">
+          {/* General section */}
           <div className="space-y-1">
             {!isCollapsed && (
               <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                Menu
+                General
               </p>
             )}
-            {allNavItems.map((item) => (
+            {filteredNavItems.map((item) => (
               <NavLink key={item.href} item={item} />
             ))}
           </div>
+
+          {/* Manager-only section */}
+          {isManager && (
+            <div className="space-y-1">
+              {!isCollapsed && (
+                <div className="px-3 mb-2 flex items-center gap-2">
+                  <div className="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent" />
+                  <p className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
+                    <Crown className="h-3 w-3" />
+                    Manager
+                  </p>
+                  <div className="h-px flex-1 bg-gradient-to-l from-primary/30 to-transparent" />
+                </div>
+              )}
+              {isCollapsed && (
+                <div className="mx-2 border-t border-primary/20 pt-2" />
+              )}
+              {managerItems.map((item) => (
+                <NavLink key={item.href + item.label} item={item} />
+              ))}
+            </div>
+          )}
+
+          {/* PersonalUse section */}
+          {isPersonalUse && (
+            <div className="space-y-1">
+              {!isCollapsed && (
+                <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                  Personal
+                </p>
+              )}
+              {personalUseItems.map((item) => (
+                <NavLink key={item.href} item={item} />
+              ))}
+            </div>
+          )}
+
+          {/* Employee section (neither manager nor personalUse) */}
+          {!isManager && !isPersonalUse && (
+            <div className="space-y-1">
+              {!isCollapsed && (
+                <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                  Workspace
+                </p>
+              )}
+            </div>
+          )}
         </nav>
 
         {/* Bottom Section */}

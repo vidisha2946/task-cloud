@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useState, useCallback } from "react";
 import { useAuth } from "@/components/auth-provider";
 import { ProtectedRoute } from "@/components/protected-route";
@@ -620,108 +619,128 @@ function UsersContent() {
         )}
       </div>
 
-      {/* Add Employee Dialog - Enhanced UI with Pastel Theme */}
+      {/* Add Employee Dialog - Premium UI with Beautiful Light/Dark Mode */}
       <Dialog open={isAddEmployeeOpen} onOpenChange={setIsAddEmployeeOpen}>
-        <DialogContent className="sm:max-w-lg p-0 overflow-hidden border border-purple-50 dark:border-purple-800 shadow-2xl bg-white dark:from-gray-900 dark:to-purple-950/30">
-          {/* Light Pastel Gradient Header */}
-          <div className="relative bg-gradient-to-r from-purple-50 via-pink-50 to-indigo-50 dark:from-purple-900/60 dark:via-pink-900/40 dark:to-indigo-900/60 p-6 border-b border-purple-50 dark:border-purple-800">
-            <div className="absolute -bottom-10 -right-10 w-36 h-36 bg-gradient-to-br from-purple-100/50 to-pink-100/50 dark:from-purple-500/20 dark:to-pink-500/20 rounded-full blur-2xl" />
-            <div className="absolute -top-10 -left-10 w-28 h-28 bg-gradient-to-br from-pink-100/50 to-indigo-100/50 dark:from-pink-500/20 dark:to-indigo-500/20 rounded-full blur-2xl" />
-            <div className="absolute top-2 right-12 w-20 h-20 bg-indigo-100/40 dark:bg-indigo-500/10 rounded-full blur-xl" />
-            <div className="relative flex items-center gap-4">
-              <div className="h-14 w-14 rounded-2xl bg-white dark:bg-white/10 backdrop-blur-sm flex items-center justify-center shadow-sm border border-purple-100 dark:border-purple-500/30">
-                <UserPlus className="h-7 w-7 text-purple-400 dark:text-purple-300" />
+        <DialogContent className="w-[95vw] sm:max-w-xl p-0 overflow-hidden border-0 shadow-2xl bg-background rounded-2xl sm:rounded-3xl backdrop-blur-xl max-h-[95vh] flex flex-col">
+          {/* Beautiful Gradient Header with Glass Effect */}
+          <div className="relative overflow-hidden bg-gradient-to-br from-violet-500 via-purple-500 to-fuchsia-500 dark:from-violet-600 dark:via-purple-600 dark:to-fuchsia-600 p-5 sm:p-8 flex-shrink-0">
+            {/* Animated Decorative elements */}
+            <div className="absolute -top-16 -right-16 w-40 h-40 bg-white/15 rounded-full blur-3xl animate-pulse" />
+            <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-pink-300/25 rounded-full blur-2xl" />
+            <div className="absolute top-6 right-24 w-20 h-20 bg-indigo-300/25 rounded-full blur-xl animate-bounce-cute-infinite" />
+            <div className="absolute bottom-8 right-10 w-4 h-4 bg-white/50 rounded-full animate-pulse" />
+            <div className="absolute top-10 left-1/4 w-3 h-3 bg-white/40 rounded-full animate-bounce-cute-infinite" />
+            <div className="absolute top-1/2 right-1/3 w-2 h-2 bg-yellow-200/40 rounded-full animate-ping" />
+
+            {/* Subtle Grid pattern overlay */}
+            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAwIDEwIEwgNDAgMTAgTSAxMCAwIEwgMTAgNDAgTSAwIDIwIEwgNDAgMjAgTSAyMCAwIEwgMjAgNDAgTSAwIDMwIEwgNDAgMzAgTSAzMCAwIEwgMzAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-60" />
+
+            <div className="relative flex items-center gap-3 sm:gap-5">
+              <div className="h-14 w-14 sm:h-18 sm:w-18 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-xl border border-white/30 group hover:scale-110 hover:rotate-3 transition-all duration-300 cursor-pointer flex-shrink-0">
+                <UserPlus className="h-7 w-7 sm:h-9 sm:w-9 text-white drop-shadow-lg group-hover:scale-110 transition-transform" />
               </div>
               <div>
-                <DialogTitle className="text-2xl font-bold text-purple-600 dark:text-purple-100">Add New Employee</DialogTitle>
-                <DialogDescription className="text-purple-400 dark:text-purple-300/80 mt-1">
+                <DialogTitle className="text-xl sm:text-2xl font-bold text-white drop-shadow-md tracking-tight">
+                  Add New Employee
+                </DialogTitle>
+                <DialogDescription className="text-white/90 mt-1.5 text-sm font-medium">
                   Welcome a new team member to your organization
                 </DialogDescription>
               </div>
             </div>
           </div>
 
-          {/* Form Content */}
-          <div className="p-6 space-y-5 bg-gradient-to-b from-white to-purple-50/20 dark:from-gray-900 dark:to-purple-950/20">
-            {/* Preview Card */}
+          {/* Form Content with Enhanced Styling */}
+          <div className="p-4 sm:p-7 space-y-5 sm:space-y-6 bg-background overflow-y-auto flex-1">
+            {/* Live Preview Card - Enhanced */}
             {newEmployee.userName && (
-              <div className="p-4 rounded-xl bg-gradient-to-r from-purple-50/60 via-pink-50/40 to-indigo-50/60 dark:from-purple-900/20 dark:via-pink-900/10 dark:to-indigo-900/20 border border-purple-100/50 dark:border-purple-500/20 shadow-sm">
-                <p className="text-xs text-purple-300 dark:text-purple-400 mb-2 flex items-center gap-1 font-medium">
-                  <Sparkles className="h-3 w-3" /> Preview
-                </p>
-                <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-full bg-gradient-to-br from-purple-200 via-pink-200 to-indigo-200 dark:from-purple-500 dark:to-pink-500 flex items-center justify-center shadow-sm ring-2 ring-white dark:ring-purple-900">
-                    <span className="text-lg font-bold text-purple-600 dark:text-white">
+              <div className="p-4 sm:p-5 rounded-2xl bg-primary/5 border border-primary/20 shadow-lg animate-fade-in-up backdrop-blur-sm">
+                <div className="text-xs text-primary mb-4 flex items-center gap-2 font-bold uppercase tracking-wider">
+                  <span className="p-1 rounded-md bg-primary/20 inline-flex">
+                    <Sparkles className="h-3.5 w-3.5" />
+                  </span>
+                  Live Preview
+                </div>
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                  <div className="h-12 w-12 sm:h-16 sm:w-16 rounded-2xl bg-gradient-to-br from-violet-400 via-purple-500 to-fuchsia-500 dark:from-violet-500 dark:via-purple-500 dark:to-fuchsia-500 flex items-center justify-center shadow-xl shadow-purple-500/30 dark:shadow-purple-800/40 ring-4 ring-white/80 dark:ring-slate-800/80 transform hover:scale-105 transition-transform flex-shrink-0">
+                    <span className="text-xl sm:text-2xl font-bold text-white drop-shadow-md">
                       {newEmployee.userName.charAt(0).toUpperCase()}
                     </span>
                   </div>
-                  <div>
-                    <p className="font-semibold text-purple-600 dark:text-purple-100">{newEmployee.userName || "Username"}</p>
-                    <p className="text-sm text-purple-400/70 dark:text-purple-400/70">{newEmployee.email || "email@example.com"}</p>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-bold text-foreground truncate text-lg tracking-tight">
+                      {newEmployee.userName || "Username"}
+                    </p>
+                    <p className="text-sm text-muted-foreground truncate mt-0.5">
+                      {newEmployee.email || "email@example.com"}
+                    </p>
                   </div>
-                  <Badge className="ml-auto bg-gradient-to-r from-purple-200 to-pink-200 dark:from-purple-500 dark:to-pink-500 text-purple-600 dark:text-white border-0 shadow-sm font-medium">
+                  <Badge className="bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 text-white border-0 shadow-lg shadow-purple-500/25 px-4 py-1.5 font-bold text-xs uppercase tracking-wide">
                     Employee
                   </Badge>
                 </div>
               </div>
             )}
 
-            {/* Username Field */}
-            <div className="space-y-2">
-              <Label htmlFor="userName" className="text-sm font-medium flex items-center gap-2 text-purple-500 dark:text-purple-200">
-                <div className="p-1 rounded-md bg-purple-50 dark:bg-purple-800/50">
-                  <UserCircle className="h-3.5 w-3.5 text-purple-400 dark:text-purple-400" />
+            {/* Username Field - Enhanced */}
+            <div className="space-y-3">
+              <Label htmlFor="userName" className="text-sm font-bold flex items-center gap-2.5 text-foreground">
+                <div className="p-2 rounded-xl bg-primary/10 shadow-sm">
+                  <UserCircle className="h-4 w-4 text-primary" />
                 </div>
                 Username
+                <span className="text-destructive text-xs">*</span>
               </Label>
-              <div className="relative">
+              <div className="relative group">
                 <Input
                   id="userName"
                   placeholder="Enter username"
                   value={newEmployee.userName}
                   onChange={(e) => setNewEmployee({ ...newEmployee, userName: e.target.value })}
-                  className="h-12 pl-4 pr-10 border border-purple-100 dark:border-purple-700 focus:border-purple-200 dark:focus:border-purple-500 bg-white dark:bg-gray-900/50 transition-all rounded-xl shadow-sm focus:shadow-md focus:shadow-purple-50 dark:focus:shadow-purple-900/30"
+                  className="h-11 sm:h-14 pl-5 pr-14 border-2 border-border focus:border-primary bg-card text-foreground placeholder:text-muted-foreground transition-all duration-300 rounded-2xl shadow-sm hover:shadow-md focus:shadow-xl focus:shadow-primary/20 focus:ring-4 focus:ring-primary/10 font-medium"
                 />
                 {newEmployee.userName && (
-                  <div className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  <div className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-success/10 shadow-sm animate-pop-in">
+                    <CheckCircle2 className="h-4 w-4 text-success" />
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Email Field */}
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-sm font-medium flex items-center gap-2 text-purple-500 dark:text-purple-200">
-                <div className="p-1 rounded-md bg-purple-50 dark:bg-purple-800/50">
-                  <Mail className="h-3.5 w-3.5 text-purple-400 dark:text-purple-400" />
+            {/* Email Field - Enhanced */}
+            <div className="space-y-3">
+              <Label htmlFor="email" className="text-sm font-bold flex items-center gap-2.5 text-foreground">
+                <div className="p-2 rounded-xl bg-secondary/30 shadow-sm">
+                  <Mail className="h-4 w-4 text-primary" />
                 </div>
                 Email Address
+                <span className="text-destructive text-xs">*</span>
               </Label>
-              <div className="relative">
+              <div className="relative group">
                 <Input
                   id="email"
                   type="email"
                   placeholder="employee@company.com"
                   value={newEmployee.email}
                   onChange={(e) => setNewEmployee({ ...newEmployee, email: e.target.value })}
-                  className="h-12 pl-4 pr-10 border border-purple-100 dark:border-purple-700 focus:border-purple-200 dark:focus:border-purple-500 bg-white dark:bg-gray-900/50 transition-all rounded-xl shadow-sm focus:shadow-md focus:shadow-purple-50 dark:focus:shadow-purple-900/30"
+                  className="h-11 sm:h-14 pl-5 pr-14 border-2 border-border focus:border-primary bg-card text-foreground placeholder:text-muted-foreground transition-all duration-300 rounded-2xl shadow-sm hover:shadow-md focus:shadow-xl focus:shadow-primary/20 focus:ring-4 focus:ring-primary/10 font-medium"
                 />
                 {newEmployee.email && newEmployee.email.includes("@") && (
-                  <div className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  <div className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-gradient-to-br from-emerald-100 to-emerald-200/60 dark:from-emerald-900/60 dark:to-emerald-800/40 shadow-sm animate-pop-in">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Password Field */}
-            <div className="space-y-2">
-              <Label htmlFor="password" className="text-sm font-medium flex items-center gap-2 text-purple-500 dark:text-purple-200">
-                <div className="p-1 rounded-md bg-purple-50 dark:bg-purple-800/50">
-                  <Shield className="h-3.5 w-3.5 text-purple-400 dark:text-purple-400" />
+            {/* Password Field - Enhanced */}
+            <div className="space-y-3">
+              <Label htmlFor="password" className="text-sm font-bold flex items-center gap-2.5 text-foreground">
+                <div className="p-2 rounded-xl bg-accent/30 shadow-sm">
+                  <Shield className="h-4 w-4 text-primary" />
                 </div>
                 Password
+                <span className="text-destructive text-xs">*</span>
               </Label>
               <div className="relative">
                 <Input
@@ -730,57 +749,71 @@ function UsersContent() {
                   placeholder="Create a strong password"
                   value={newEmployee.password}
                   onChange={(e) => setNewEmployee({ ...newEmployee, password: e.target.value })}
-                  className="h-12 pl-4 pr-12 border border-purple-100 dark:border-purple-700 focus:border-purple-200 dark:focus:border-purple-500 bg-white dark:bg-gray-900/50 transition-all rounded-xl shadow-sm focus:shadow-md focus:shadow-purple-50 dark:focus:shadow-purple-900/30"
+                  className="h-11 sm:h-14 pl-5 pr-16 border-2 border-border focus:border-primary bg-card text-foreground placeholder:text-muted-foreground transition-all duration-300 rounded-2xl shadow-sm hover:shadow-md focus:shadow-xl focus:shadow-primary/20 focus:ring-4 focus:ring-primary/10 font-medium"
                 />
-                <Button
+                <button
                   type="button"
-                  variant="ghost"
-                  size="sm"
-                  className="absolute right-1 top-1/2 -translate-y-1/2 h-10 w-10 p-0 hover:bg-purple-50 dark:hover:bg-purple-900/30 rounded-lg"
+                  title={showPassword ? "Hide password" : "Show password"}
                   onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 h-8 w-8 flex items-center justify-center rounded-xl bg-primary/10 hover:bg-primary/20 border border-primary/20 hover:border-primary/40 transition-all duration-200 hover:scale-110 active:scale-95 cursor-pointer"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4 text-purple-300" /> : <Eye className="h-4 w-4 text-purple-300" />}
-                </Button>
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4 text-primary" />
+                  ) : (
+                    <Eye className="h-4 w-4 text-primary" />
+                  )}
+                </button>
               </div>
-              {/* Password Strength Indicator */}
+              {/* Enhanced Password Strength Indicator */}
               {newEmployee.password && (
-                <div className="space-y-2 pt-1">
-                  <div className="flex gap-1.5">
-                    <div className={`h-2 flex-1 rounded-full transition-all duration-300 ${newEmployee.password.length >= 1 ? "bg-pink-200 dark:bg-pink-400" : "bg-purple-50 dark:bg-purple-900"}`} />
-                    <div className={`h-2 flex-1 rounded-full transition-all duration-300 ${newEmployee.password.length >= 4 ? "bg-purple-200 dark:bg-purple-400" : "bg-purple-50 dark:bg-purple-900"}`} />
-                    <div className={`h-2 flex-1 rounded-full transition-all duration-300 ${newEmployee.password.length >= 6 ? "bg-indigo-200 dark:bg-indigo-400" : "bg-purple-50 dark:bg-purple-900"}`} />
-                    <div className={`h-2 flex-1 rounded-full transition-all duration-300 ${newEmployee.password.length >= 8 ? "bg-emerald-300 dark:bg-emerald-400" : "bg-purple-50 dark:bg-purple-900"}`} />
+                <div className="space-y-3 pt-3 animate-fade-in-up">
+                  <div className="flex gap-2">
+                    <div className={`h-2 flex-1 rounded-full transition-all duration-500 ${newEmployee.password.length >= 1 ? "bg-gradient-to-r from-red-400 to-orange-400 shadow-sm shadow-red-300/50" : "bg-muted"}`} />
+                    <div className={`h-2 flex-1 rounded-full transition-all duration-500 ${newEmployee.password.length >= 4 ? "bg-gradient-to-r from-orange-400 to-amber-400 shadow-sm shadow-orange-300/50" : "bg-muted"}`} />
+                    <div className={`h-2 flex-1 rounded-full transition-all duration-500 ${newEmployee.password.length >= 6 ? "bg-gradient-to-r from-amber-400 to-lime-400 shadow-sm shadow-amber-300/50" : "bg-muted"}`} />
+                    <div className={`h-2 flex-1 rounded-full transition-all duration-500 ${newEmployee.password.length >= 8 ? "bg-gradient-to-r from-lime-400 to-emerald-500 shadow-sm shadow-emerald-300/50" : "bg-muted"}`} />
                   </div>
-                  <p className="text-xs font-medium text-purple-400 dark:text-purple-400">
-                    {newEmployee.password.length < 4 && "Weak password"}
-                    {newEmployee.password.length >= 4 && newEmployee.password.length < 6 && "Fair password"}
-                    {newEmployee.password.length >= 6 && newEmployee.password.length < 8 && "Good password"}
-                    {newEmployee.password.length >= 8 && "Strong password"}
-                  </p>
+                  <div className="flex items-center gap-2.5 px-1">
+                    <div className={`w-2.5 h-2.5 rounded-full shadow-sm ${
+                      newEmployee.password.length < 4 ? "bg-red-500 shadow-red-400/50" :
+                      newEmployee.password.length < 6 ? "bg-orange-500 shadow-orange-400/50" :
+                      newEmployee.password.length < 8 ? "bg-amber-500 shadow-amber-400/50" : "bg-emerald-500 shadow-emerald-400/50"
+                    } animate-pulse`} />
+                    <p className={`text-xs font-bold tracking-wide ${
+                      newEmployee.password.length < 4 ? "text-red-500 dark:text-red-400" :
+                      newEmployee.password.length < 6 ? "text-orange-500 dark:text-orange-400" :
+                      newEmployee.password.length < 8 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400"
+                    }`}>
+                      {newEmployee.password.length < 4 && "Weak - Add more characters"}
+                      {newEmployee.password.length >= 4 && newEmployee.password.length < 6 && "Fair - Keep going"}
+                      {newEmployee.password.length >= 6 && newEmployee.password.length < 8 && "Good - Almost there"}
+                      {newEmployee.password.length >= 8 && "Strong - Excellent!"}
+                    </p>
+                  </div>
                 </div>
               )}
             </div>
           </div>
 
-          {/* Footer */}
-          <div className="px-6 pb-6 flex gap-3 bg-white dark:bg-transparent">
+          {/* Footer with Premium Buttons - Enhanced */}
+          <div className="px-4 sm:px-7 pb-4 sm:pb-7 pt-3 flex gap-3 sm:gap-4 bg-background border-t border-border flex-shrink-0">
             <Button
               variant="outline"
               onClick={() => setIsAddEmployeeOpen(false)}
-              className="flex-1 h-12 rounded-xl border border-purple-100 dark:border-purple-700 hover:bg-purple-50 dark:hover:bg-purple-900/30 text-purple-400 dark:text-purple-300 hover:border-purple-200 transition-all"
+              className="flex-1 h-11 sm:h-14 rounded-2xl border-2 border-border hover:bg-muted text-muted-foreground font-bold hover:border-border/80 transition-all duration-300 hover:shadow-md"
             >
               Cancel
             </Button>
             <Button
               onClick={handleAddEmployee}
               disabled={addingEmployee || !newEmployee.userName || !newEmployee.email || !newEmployee.password}
-              className="flex-1 h-12 rounded-xl bg-gradient-to-r from-purple-300 via-pink-300 to-indigo-300 hover:from-purple-400 hover:via-pink-400 hover:to-indigo-400 dark:from-purple-500 dark:via-pink-500 dark:to-indigo-500 text-white shadow-md shadow-purple-100 dark:shadow-purple-900/30 hover:shadow-lg hover:shadow-purple-200 transition-all duration-300 disabled:opacity-50 disabled:shadow-none"
+              className="flex-1 h-11 sm:h-14 rounded-2xl bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-600 hover:via-purple-600 hover:to-fuchsia-600 text-white font-bold shadow-xl shadow-purple-500/30 dark:shadow-purple-900/50 hover:shadow-2xl hover:shadow-purple-500/40 transition-all duration-300 disabled:opacity-50 disabled:shadow-none disabled:cursor-not-allowed hover:scale-[1.02] active:scale-[0.98] text-sm uppercase tracking-wide"
             >
               {addingEmployee ? (
                 <CuteLoader size="sm" />
               ) : (
                 <>
-                  <Sparkles className="h-4 w-4 mr-2" />
+                  <Sparkles className="h-5 w-5 mr-2" />
                   Add to Team
                 </>
               )}

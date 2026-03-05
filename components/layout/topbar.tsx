@@ -38,6 +38,7 @@ export function TopBar() {
   return (
     <header className="sticky top-0 z-30 h-16 bg-background/90 backdrop-blur-lg border-b-2 border-primary/10 shadow-sm">
       <div className="flex h-full items-center justify-between px-6 lg:px-8">
+
         {/* Left side - Page title */}
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" className="lg:hidden rounded-xl hover:bg-primary/10">
@@ -75,10 +76,10 @@ export function TopBar() {
             <DropdownMenuTrigger asChild>
               <Button
                 variant="ghost"
-                className="relative h-10 w-10 rounded-xl hover:bg-gradient-to-r hover:from-primary/10 hover:to-pastel-purple/10 transition-all duration-300 hover:scale-105"
+                className="relative h-9 w-9 rounded-xl hover:bg-gradient-to-r hover:from-primary/10 hover:to-pastel-purple/10 transition-all duration-300 hover:scale-105 p-0"
               >
-                <Avatar className="h-9 w-9 rounded-xl shadow-cute">
-                  <AvatarFallback className="rounded-xl bg-gradient-to-br from-primary via-primary to-pastel-purple text-primary-foreground font-bold">
+                <Avatar className="h-8 w-8 rounded-xl shadow-cute">
+                  <AvatarFallback className="rounded-xl bg-gradient-to-br from-primary via-primary to-pastel-purple text-primary-foreground font-bold text-sm">
                     {user?.userName?.charAt(0).toUpperCase() || "U"}
                   </AvatarFallback>
                 </Avatar>
