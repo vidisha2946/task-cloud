@@ -430,19 +430,19 @@ function UsersContent() {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case "High": return "text-red-700 bg-red-100 dark:text-red-300 dark:bg-red-500/20 border border-red-200 dark:border-red-500/30";
-      case "Medium": return "text-amber-700 bg-amber-100 dark:text-amber-300 dark:bg-amber-500/20 border border-amber-200 dark:border-amber-500/30";
-      case "Low": return "text-emerald-700 bg-emerald-100 dark:text-emerald-300 dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/30";
-      default: return "text-gray-700 bg-gray-100 dark:text-gray-300 dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/30";
+      case "High": return "text-black bg-red-100 dark:text-white dark:bg-red-500/20 border border-red-200 dark:border-red-500/30";
+      case "Medium": return "text-black bg-amber-100 dark:text-white dark:bg-amber-500/20 border border-amber-200 dark:border-amber-500/30";
+      case "Low": return "text-black bg-emerald-100 dark:text-white dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/30";
+      default: return "text-black bg-gray-100 dark:text-white dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/30";
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "Completed": return "text-emerald-700 bg-emerald-100 dark:text-emerald-300 dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/30";
-      case "In_Progress": return "text-blue-700 bg-blue-100 dark:text-blue-300 dark:bg-blue-500/20 border border-blue-200 dark:border-blue-500/30";
-      case "Pending": return "text-slate-700 bg-slate-100 dark:text-slate-300 dark:bg-slate-500/20 border border-slate-200 dark:border-slate-500/30";
-      default: return "text-gray-700 bg-gray-100 dark:text-gray-300 dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/30";
+      case "Completed": return "text-black bg-emerald-100 dark:text-white dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/30";
+      case "In_Progress": return "text-black bg-blue-100 dark:text-white dark:bg-blue-500/20 border border-blue-200 dark:border-blue-500/30";
+      case "Pending": return "text-black bg-slate-100 dark:text-white dark:bg-slate-500/20 border border-slate-200 dark:border-slate-500/30";
+      default: return "text-black bg-gray-100 dark:text-white dark:bg-gray-500/20 border border-gray-200 dark:border-gray-500/30";
     }
   };
 

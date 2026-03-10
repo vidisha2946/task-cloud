@@ -20,7 +20,7 @@ import {
   Tag,
   Calendar,
   Network,
-  UserPlus,
+  X,
   Crown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -76,9 +76,7 @@ const managerItems = [
   },
 ];
 
-// Personal Use specific navigation items
 const personalUseItems = [
-
   {
     href: "/personal-tasks",
     label: "Quick Tasks",
@@ -121,28 +119,16 @@ interface SidebarProps {
 export function Sidebar({ className }: SidebarProps) {
   const pathname = usePathname();
   const { user } = useAuth();
-  const { isCollapsed, toggleCollapse } = useSidebar();
+  const { isCollapsed, toggleCollapse, isMobileOpen, setIsMobileOpen } = useSidebar();
 
   const isManager = user?.role === "Manager";
   const isPersonalUse = user?.role === "PersonalUse";
 
-  // Filter nav items based on role
   const filteredNavItems = navItems.filter(item => {
     if (item.hideForManager && isManager) return false;
     if (item.hideForPersonalUse && isPersonalUse) return false;
     return true;
   });
-
-  // Build navigation based on role
-  let allNavItems;
-  if (isPersonalUse) {
-    // Personal Use: show all nav items + personal use items
-    allNavItems = [...filteredNavItems, ...personalUseItems];
-  } else if (isManager) {
-    allNavItems = [...filteredNavItems, ...managerItems];
-  } else {
-    allNavItems = filteredNavItems;
-  }
 
   const NavLink = ({ item }: { item: typeof navItems[0] }) => {
     const Icon = item.icon;
@@ -151,6 +137,7 @@ export function Sidebar({ className }: SidebarProps) {
     const linkContent = (
       <Link
         href={item.href}
+        onClick={() => setIsMobileOpen(false)}
         className={cn(
           "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 group relative overflow-hidden",
           isActive
@@ -158,9 +145,7 @@ export function Sidebar({ className }: SidebarProps) {
             : "text-sidebar-foreground hover:bg-gradient-to-r hover:from-sidebar-muted hover:to-sidebar-muted/80 hover:text-primary hover:shadow-sm"
         )}
       >
-        {/* Cute shimmer effect on hover */}
         <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-
         <Icon
           className={cn(
             "h-5 w-5 flex-shrink-0 transition-all duration-300 relative z-10",
@@ -199,162 +184,200 @@ export function Sidebar({ className }: SidebarProps) {
     return linkContent;
   };
 
-  return (
-    <TooltipProvider>
-      <aside
-        className={cn(
-          "fixed left-0 top-0 z-40 h-screen bg-gradient-to-b from-sidebar via-sidebar to-pastel-lavender/20 border-r-2 border-sidebar-border/50 transition-all duration-500 ease-out flex flex-col shadow-cute",
-          isCollapsed ? "w-[72px]" : "w-64",
-          className
-        )}
-      >
-        {/* Logo Section */}
-        <div className="flex items-center h-16 px-4 border-b border-sidebar-border/50">
-          <Link
-            href="/dashboard"
-            className={cn(
-              "flex items-center gap-3 group",
-              isCollapsed && "justify-center"
-            )}
-          >
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-pastel-pink/30 rounded-xl blur-lg group-hover:blur-xl group-hover:scale-110 transition-all duration-300" />
-              <div className="relative bg-gradient-to-br from-primary via-primary to-pastel-purple p-2.5 rounded-xl shadow-cute group-hover:shadow-cute-lg transition-all duration-300 group-hover:scale-105">
-                <Cloud className="h-5 w-5 text-primary-foreground group-hover:animate-bounce-cute" />
-              </div>
+  const sidebarContent = (
+    <aside
+      className={cn(
+        "h-full bg-gradient-to-b from-sidebar via-sidebar to-pastel-lavender/20 border-r-2 border-sidebar-border/50 flex flex-col shadow-cute",
+        isCollapsed ? "w-[72px]" : "w-64",
+        className
+      )}
+    >
+      {/* Logo Section */}
+      <div className="flex items-center justify-between h-16 px-4 border-b border-sidebar-border/50">
+        <Link
+          href="/dashboard"
+          onClick={() => setIsMobileOpen(false)}
+          className={cn(
+            "flex items-center gap-3 group",
+            isCollapsed && "justify-center"
+          )}
+        >
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-pastel-pink/30 rounded-xl blur-lg group-hover:blur-xl group-hover:scale-110 transition-all duration-300" />
+            <div className="relative bg-gradient-to-br from-primary via-primary to-pastel-purple p-2.5 rounded-xl shadow-cute group-hover:shadow-cute-lg transition-all duration-300 group-hover:scale-105">
+              <Cloud className="h-5 w-5 text-primary-foreground group-hover:animate-bounce-cute" />
             </div>
-            {!isCollapsed && (
-              <div className="flex flex-col">
-                <span className="font-bold text-lg bg-gradient-to-r from-primary to-pastel-purple bg-clip-text text-transparent">
-                  TaskCloud
-                </span>
-                <span className="text-xs text-muted-foreground -mt-0.5">
-                  Project Manager
-                </span>
-              </div>
-            )}
-          </Link>
-        </div>
-
-        {/* Navigation Section */}
-        <nav className="flex-1 px-3 py-4 space-y-4 overflow-y-auto">
-          {/* General section */}
-          <div className="space-y-1">
-            {!isCollapsed && (
-              <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                General
-              </p>
-            )}
-            {filteredNavItems.map((item) => (
-              <NavLink key={item.href} item={item} />
-            ))}
           </div>
-
-          {/* Manager-only section */}
-          {isManager && (
-            <div className="space-y-1">
-              {!isCollapsed && (
-                <div className="px-3 mb-2 flex items-center gap-2">
-                  <div className="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent" />
-                  <p className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
-                    <Crown className="h-3 w-3" />
-                    Manager
-                  </p>
-                  <div className="h-px flex-1 bg-gradient-to-l from-primary/30 to-transparent" />
-                </div>
-              )}
-              {isCollapsed && (
-                <div className="mx-2 border-t border-primary/20 pt-2" />
-              )}
-              {managerItems.map((item) => (
-                <NavLink key={item.href + item.label} item={item} />
-              ))}
-            </div>
-          )}
-
-          {/* PersonalUse section */}
-          {isPersonalUse && (
-            <div className="space-y-1">
-              {!isCollapsed && (
-                <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  Personal
-                </p>
-              )}
-              {personalUseItems.map((item) => (
-                <NavLink key={item.href} item={item} />
-              ))}
-            </div>
-          )}
-
-          {/* Employee section (neither manager nor personalUse) */}
-          {!isManager && !isPersonalUse && (
-            <div className="space-y-1">
-              {!isCollapsed && (
-                <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  Workspace
-                </p>
-              )}
-            </div>
-          )}
-        </nav>
-
-        {/* Bottom Section */}
-        <div className="px-3 py-4 border-t border-sidebar-border/50 space-y-1.5">
           {!isCollapsed && (
-            <p className="px-3 mb-2 text-xs font-bold text-primary/60 uppercase tracking-wider flex items-center gap-1">
-              <User className="h-3 w-3" />
-              Account
+            <div className="flex flex-col">
+              <span className="font-bold text-lg bg-gradient-to-r from-primary to-pastel-purple bg-clip-text text-transparent">
+                TaskCloud
+              </span>
+              <span className="text-xs text-muted-foreground -mt-0.5">
+                Project Manager
+              </span>
+            </div>
+          )}
+        </Link>
+        {/* Close button — mobile only */}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setIsMobileOpen(false)}
+          className="lg:hidden rounded-xl hover:bg-primary/10 text-muted-foreground"
+        >
+          <X className="h-4 w-4" />
+        </Button>
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 px-3 py-4 space-y-4 overflow-y-auto">
+        <div className="space-y-1">
+          {!isCollapsed && (
+            <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+              General
             </p>
           )}
-          {bottomItems.map((item) => (
+          {filteredNavItems.map((item) => (
             <NavLink key={item.href} item={item} />
           ))}
         </div>
 
-        {/* Collapse Button */}
-        <div className="px-3 py-3 border-t border-sidebar-border/50">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={toggleCollapse}
-            className={cn(
-              "w-full justify-center text-muted-foreground hover:text-primary hover:bg-gradient-to-r hover:from-sidebar-muted hover:to-pastel-lavender/30 transition-all duration-300 rounded-xl",
-              !isCollapsed && "justify-start gap-2"
+        {isManager && (
+          <div className="space-y-1">
+            {!isCollapsed && (
+              <div className="px-3 mb-2 flex items-center gap-2">
+                <div className="h-px flex-1 bg-gradient-to-r from-primary/30 to-transparent" />
+                <p className="text-xs font-bold text-primary uppercase tracking-wider flex items-center gap-1.5">
+                  <Crown className="h-3 w-3" />
+                  Manager
+                </p>
+                <div className="h-px flex-1 bg-gradient-to-l from-primary/30 to-transparent" />
+              </div>
             )}
-          >
-            {isCollapsed ? (
-              <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            ) : (
-              <>
-                <ChevronLeft className="h-4 w-4" />
-                <span className="text-sm font-medium">Collapse</span>
-              </>
+            {isCollapsed && (
+              <div className="mx-2 border-t border-primary/20 pt-2" />
             )}
-          </Button>
-        </div>
+            {managerItems.map((item) => (
+              <NavLink key={item.href + item.label} item={item} />
+            ))}
+          </div>
+        )}
 
-        {/* User Card */}
-        {!isCollapsed && user && (
-          <div className="px-3 pb-4">
-            <div className="bg-gradient-to-br from-primary/10 via-pastel-pink/10 to-pastel-purple/10 rounded-2xl p-3 border-2 border-primary/10 shadow-sm hover:shadow-cute transition-all duration-300 group">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-pastel-purple flex items-center justify-center text-primary-foreground font-bold shadow-cute group-hover:scale-105 transition-transform duration-300">
-                  {user.userName?.charAt(0).toUpperCase() || "U"}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-sm text-sidebar-foreground truncate">
-                    {user.userName}
-                  </p>
-                  <p className="text-xs text-muted-foreground truncate flex items-center gap-1">
-                    <Sparkles className="h-3 w-3 text-pastel-purple" />
-                    {user.role}
-                  </p>
-                </div>
+        {isPersonalUse && (
+          <div className="space-y-1">
+            {!isCollapsed && (
+              <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                Personal
+              </p>
+            )}
+            {personalUseItems.map((item) => (
+              <NavLink key={item.href} item={item} />
+            ))}
+          </div>
+        )}
+
+        {!isManager && !isPersonalUse && (
+          <div className="space-y-1">
+            {!isCollapsed && (
+              <p className="px-3 mb-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                Workspace
+              </p>
+            )}
+          </div>
+        )}
+      </nav>
+
+      {/* Bottom Section */}
+      <div className="px-3 py-4 border-t border-sidebar-border/50 space-y-1.5">
+        {!isCollapsed && (
+          <p className="px-3 mb-2 text-xs font-bold text-primary/60 uppercase tracking-wider flex items-center gap-1">
+            <User className="h-3 w-3" />
+            Account
+          </p>
+        )}
+        {bottomItems.map((item) => (
+          <NavLink key={item.href} item={item} />
+        ))}
+      </div>
+
+      {/* Collapse Button — desktop only */}
+      <div className="hidden lg:block px-3 py-3 border-t border-sidebar-border/50">
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={toggleCollapse}
+          className={cn(
+            "w-full justify-center text-muted-foreground hover:text-primary hover:bg-gradient-to-r hover:from-sidebar-muted hover:to-pastel-lavender/30 transition-all duration-300 rounded-xl",
+            !isCollapsed && "justify-start gap-2"
+          )}
+        >
+          {isCollapsed ? (
+            <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          ) : (
+            <>
+              <ChevronLeft className="h-4 w-4" />
+              <span className="text-sm font-medium">Collapse</span>
+            </>
+          )}
+        </Button>
+      </div>
+
+      {/* User Card */}
+      {!isCollapsed && user && (
+        <div className="px-3 pb-4">
+          <div className="bg-gradient-to-br from-primary/10 via-pastel-pink/10 to-pastel-purple/10 rounded-2xl p-3 border-2 border-primary/10 shadow-sm hover:shadow-cute transition-all duration-300 group">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-primary to-pastel-purple flex items-center justify-center text-primary-foreground font-bold shadow-cute group-hover:scale-105 transition-transform duration-300">
+                {user.userName?.charAt(0).toUpperCase() || "U"}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-sm text-sidebar-foreground truncate">
+                  {user.userName}
+                </p>
+                <p className="text-xs text-muted-foreground truncate flex items-center gap-1">
+                  <Sparkles className="h-3 w-3 text-pastel-purple" />
+                  {user.role}
+                </p>
               </div>
             </div>
           </div>
+        </div>
+      )}
+    </aside>
+  );
+
+  return (
+    <TooltipProvider>
+      {/* Desktop sidebar — fixed, always visible */}
+      <div
+        className={cn(
+          "hidden lg:flex fixed left-0 top-0 z-40 h-screen transition-all duration-500 ease-out",
+          isCollapsed ? "w-[72px]" : "w-64"
         )}
-      </aside>
+      >
+        {sidebarContent}
+      </div>
+
+      {/* Mobile sidebar — slide-in drawer */}
+      <>
+        {/* Backdrop */}
+        {isMobileOpen && (
+          <div
+            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+            onClick={() => setIsMobileOpen(false)}
+          />
+        )}
+        {/* Drawer */}
+        <div
+          className={cn(
+            "fixed left-0 top-0 z-50 h-screen w-64 transition-transform duration-300 ease-out lg:hidden",
+            isMobileOpen ? "translate-x-0" : "-translate-x-full"
+          )}
+        >
+          {sidebarContent}
+        </div>
+      </>
     </TooltipProvider>
   );
 }

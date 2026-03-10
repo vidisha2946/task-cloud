@@ -6,13 +6,18 @@ interface SidebarContextType {
   isCollapsed: boolean;
   setIsCollapsed: (collapsed: boolean) => void;
   toggleCollapse: () => void;
+  isMobileOpen: boolean;
+  setIsMobileOpen: (open: boolean) => void;
+  toggleMobile: () => void;
 }
 const SidebarContext = createContext<SidebarContextType | undefined>(undefined);
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
   const toggleCollapse = () => setIsCollapsed((prev) => !prev);
+  const toggleMobile = () => setIsMobileOpen((prev) => !prev);
   return (
-    <SidebarContext.Provider value={{ isCollapsed, setIsCollapsed, toggleCollapse }}>
+    <SidebarContext.Provider value={{ isCollapsed, setIsCollapsed, toggleCollapse, isMobileOpen, setIsMobileOpen, toggleMobile }}>
       {children}
     </SidebarContext.Provider>
   );

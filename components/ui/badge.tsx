@@ -18,7 +18,7 @@ const badgeVariants = cva(
         success:
           "border-green-200 bg-gradient-to-r from-pastel-green to-pastel-mint/50 text-green-700 dark:text-green-300 hover:from-pastel-green/80 shadow-sm",
         warning:
-          "border-yellow-200 bg-gradient-to-r from-pastel-yellow to-pastel-orange/30 text-yellow-700 dark:text-yellow-300 hover:from-pastel-yellow/80 shadow-sm",
+          "border-yellow-200 bg-gradient-to-r from-pastel-yellow to-pastel-orange/30 text-black dark:text-white hover:from-pastel-yellow/80 shadow-sm",
         info:
           "border-blue-200 bg-gradient-to-r from-pastel-blue to-pastel-lavender/50 text-blue-700 dark:text-blue-300 hover:from-pastel-blue/80 shadow-sm",
         cute:

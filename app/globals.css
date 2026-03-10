@@ -2,7 +2,7 @@
 
 @layer base {
   :root {
-    /* Purple-Based Pastel Theme - Light Mode */
+    /* ══ Purple Pastel Theme — Light Mode ══ */
     --background: 270 100% 99%;
     --foreground: 270 30% 15%;
     --card: 0 0% 100%;
@@ -24,7 +24,7 @@
     --ring: 270 75% 55%;
     --radius: 1rem;
 
-    /* Sidebar specific colors - Deep Purple Theme */
+    /* Sidebar — Deep Purple */
     --sidebar: 270 50% 98%;
     --sidebar-foreground: 270 45% 25%;
     --sidebar-accent: 270 75% 55%;
@@ -32,7 +32,7 @@
     --sidebar-border: 270 35% 90%;
     --sidebar-muted: 270 30% 94%;
 
-    /* Vibrant Pastel Accents - Purple-Based with Colorful Variety */
+    /* Pastel Accents — Purple / Floral palette */
     --pastel-purple: 270 80% 82%;
     --pastel-violet: 280 75% 80%;
     --pastel-lavender: 255 80% 88%;
@@ -44,7 +44,7 @@
     --pastel-mint: 165 70% 78%;
     --pastel-indigo: 240 70% 82%;
 
-    /* Card accent colors for variety */
+    /* Card accent colours */
     --card-green: 145 65% 72%;
     --card-red: 0 75% 75%;
     --card-yellow: 50 90% 75%;
@@ -52,69 +52,67 @@
     --card-purple: 270 75% 78%;
     --card-blue: 210 80% 78%;
 
-    /* Success color for positive actions */
+    /* Success & Warning */
     --success: 145 70% 45%;
     --success-foreground: 0 0% 100%;
-
-    /* Warning color */
     --warning: 45 95% 55%;
     --warning-foreground: 45 90% 15%;
   }
 
   .dark {
-    /* Purple-Based Dark Mode Theme */
-    --background: 270 35% 8%;
-    --foreground: 270 15% 95%;
-    --card: 270 30% 12%;
-    --card-foreground: 270 15% 95%;
-    --popover: 270 30% 12%;
-    --popover-foreground: 270 15% 95%;
-    --primary: 270 70% 60%;
+    /* ══ Purple Pastel Theme — Dark Mode (bright readable text) ══ */
+    --background: 270 35% 7%;
+    --foreground: 0 0% 97%;
+    --card: 270 30% 11%;
+    --card-foreground: 0 0% 97%;
+    --popover: 270 30% 11%;
+    --popover-foreground: 0 0% 97%;
+    --primary: 270 75% 68%;
     --primary-foreground: 270 30% 8%;
-    --secondary: 280 45% 40%;
-    --secondary-foreground: 280 30% 92%;
-    --muted: 270 25% 18%;
-    --muted-foreground: 270 15% 70%;
-    --accent: 255 50% 40%;
-    --accent-foreground: 255 30% 92%;
-    --destructive: 0 65% 50%;
+    --secondary: 280 45% 42%;
+    --secondary-foreground: 0 0% 97%;
+    --muted: 270 25% 17%;
+    --muted-foreground: 270 10% 82%;
+    --accent: 255 55% 48%;
+    --accent-foreground: 0 0% 97%;
+    --destructive: 0 65% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 270 25% 18%;
-    --input: 270 25% 18%;
-    --ring: 270 70% 60%;
+    --border: 270 20% 22%;
+    --input: 270 20% 19%;
+    --ring: 270 75% 68%;
 
-    /* Sidebar specific colors - Dark Purple */
-    --sidebar: 270 35% 10%;
-    --sidebar-foreground: 270 15% 92%;
-    --sidebar-accent: 270 70% 55%;
+    /* Sidebar — Dark Purple */
+    --sidebar: 270 35% 9%;
+    --sidebar-foreground: 0 0% 97%;
+    --sidebar-accent: 270 72% 62%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 270 25% 16%;
-    --sidebar-muted: 270 25% 14%;
+    --sidebar-border: 270 20% 18%;
+    --sidebar-muted: 270 22% 13%;
 
-    /* Pastel Accents - Dark Mode Purple-Based */
-    --pastel-purple: 270 55% 50%;
-    --pastel-violet: 280 50% 48%;
-    --pastel-lavender: 255 50% 52%;
-    --pastel-blue: 210 55% 50%;
-    --pastel-green: 145 50% 45%;
-    --pastel-yellow: 50 70% 55%;
-    --pastel-orange: 28 70% 52%;
-    --pastel-red: 0 60% 52%;
-    --pastel-mint: 165 50% 45%;
-    --pastel-indigo: 240 50% 50%;
+    /* Pastel Accents — Dark (vivid & readable) */
+    --pastel-purple: 270 80% 75%;
+    --pastel-violet: 280 75% 72%;
+    --pastel-lavender: 255 75% 78%;
+    --pastel-blue: 210 80% 72%;
+    --pastel-green: 145 65% 62%;
+    --pastel-yellow: 50 90% 72%;
+    --pastel-orange: 28 90% 68%;
+    --pastel-red: 0 75% 68%;
+    --pastel-mint: 165 65% 62%;
+    --pastel-indigo: 240 72% 72%;
 
-    /* Card accent colors - Dark Mode */
-    --card-green: 145 50% 40%;
-    --card-red: 0 55% 48%;
-    --card-yellow: 50 65% 50%;
-    --card-orange: 28 65% 48%;
-    --card-purple: 270 55% 48%;
-    --card-blue: 210 55% 48%;
+    /* Card accent colours — Dark (vivid) */
+    --card-green: 145 60% 55%;
+    --card-red: 0 65% 60%;
+    --card-yellow: 50 78% 62%;
+    --card-orange: 28 78% 58%;
+    --card-purple: 270 70% 62%;
+    --card-blue: 210 70% 60%;
 
-    /* Success & Warning - Dark */
-    --success: 145 55% 40%;
+    /* Success & Warning — Dark */
+    --success: 145 60% 52%;
     --success-foreground: 0 0% 100%;
-    --warning: 45 70% 50%;
+    --warning: 45 75% 60%;
     --warning-foreground: 45 90% 10%;
   }
 }
@@ -216,46 +214,38 @@
   }
 }
 
-/* Custom utility classes for pastel gradients - Purple-Based */
+/* ══ Purple Pastel Gradient & Shadow Utilities ══ */
 @layer utilities {
   .gradient-pastel {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--pastel-purple)) 0%,
-      hsl(var(--pastel-violet)) 50%,
-      hsl(var(--pastel-lavender)) 100%
-    );
+    background: linear-gradient(135deg,
+        hsl(var(--pastel-purple)) 0%,
+        hsl(var(--pastel-violet)) 50%,
+        hsl(var(--pastel-lavender)) 100%);
   }
 
   .gradient-pastel-subtle {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--pastel-purple) / 0.3) 0%,
-      hsl(var(--pastel-violet) / 0.3) 50%,
-      hsl(var(--pastel-lavender) / 0.3) 100%
-    );
+    background: linear-gradient(135deg,
+        hsl(var(--pastel-purple) / 0.3) 0%,
+        hsl(var(--pastel-violet) / 0.3) 50%,
+        hsl(var(--pastel-lavender) / 0.3) 100%);
   }
 
   .gradient-cute {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--pastel-purple)) 0%,
-      hsl(var(--pastel-lavender)) 35%,
-      hsl(var(--pastel-indigo)) 65%,
-      hsl(var(--pastel-violet)) 100%
-    );
+    background: linear-gradient(135deg,
+        hsl(var(--pastel-purple)) 0%,
+        hsl(var(--pastel-lavender)) 35%,
+        hsl(var(--pastel-indigo)) 65%,
+        hsl(var(--pastel-violet)) 100%);
   }
 
   .gradient-rainbow-cute {
-    background: linear-gradient(
-      90deg,
-      hsl(var(--pastel-purple)) 0%,
-      hsl(var(--pastel-blue)) 20%,
-      hsl(var(--pastel-green)) 40%,
-      hsl(var(--pastel-yellow)) 60%,
-      hsl(var(--pastel-orange)) 80%,
-      hsl(var(--pastel-red)) 100%
-    );
+    background: linear-gradient(90deg,
+        hsl(var(--pastel-purple)) 0%,
+        hsl(var(--pastel-blue)) 20%,
+        hsl(var(--pastel-green)) 40%,
+        hsl(var(--pastel-yellow)) 60%,
+        hsl(var(--pastel-orange)) 80%,
+        hsl(var(--pastel-red)) 100%);
     background-size: 200% 100%;
   }
 
@@ -292,165 +282,396 @@
 
   .shadow-pastel {
     box-shadow: 0 4px 20px -4px hsl(var(--primary) / 0.2),
-                0 2px 8px -2px hsl(var(--primary) / 0.15);
+      0 2px 8px -2px hsl(var(--primary) / 0.15);
   }
 
   .shadow-pastel-lg {
     box-shadow: 0 8px 30px -6px hsl(var(--primary) / 0.25),
-                0 4px 12px -4px hsl(var(--primary) / 0.15);
+      0 4px 12px -4px hsl(var(--primary) / 0.15);
   }
 
   .shadow-cute {
     box-shadow: 0 4px 14px -3px hsl(var(--pastel-purple) / 0.35),
-                0 2px 6px -1px hsl(var(--pastel-violet) / 0.2);
+      0 2px 6px -1px hsl(var(--pastel-violet) / 0.2);
   }
 
   .shadow-cute-lg {
     box-shadow: 0 8px 25px -5px hsl(var(--pastel-purple) / 0.4),
-                0 4px 10px -3px hsl(var(--pastel-violet) / 0.25);
+      0 4px 10px -3px hsl(var(--pastel-violet) / 0.25);
   }
 
   .shadow-glow {
     box-shadow: 0 0 20px hsl(var(--primary) / 0.3),
-                0 0 40px hsl(var(--primary) / 0.15);
+      0 0 40px hsl(var(--primary) / 0.15);
   }
 
   .shadow-glow-purple {
     box-shadow: 0 0 20px hsl(var(--pastel-purple) / 0.4),
-                0 0 40px hsl(var(--pastel-purple) / 0.2);
+      0 0 40px hsl(var(--pastel-purple) / 0.2);
   }
 }
 
 /* Cute Animation Keyframes */
 @keyframes wiggle {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
+
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
 }
 
 @keyframes bounce-cute {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 @keyframes pop-in {
-  0% { transform: scale(0.5); opacity: 0; }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 @keyframes pop-out {
-  0% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(0.5); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
-  20%, 40%, 60%, 80% { transform: translateX(4px); }
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-4px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(4px);
+  }
 }
 
 @keyframes jelly {
-  0%, 100% { transform: scale(1, 1); }
-  25% { transform: scale(0.95, 1.05); }
-  50% { transform: scale(1.05, 0.95); }
-  75% { transform: scale(0.95, 1.05); }
+
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+
+  25% {
+    transform: scale(0.95, 1.05);
+  }
+
+  50% {
+    transform: scale(1.05, 0.95);
+  }
+
+  75% {
+    transform: scale(0.95, 1.05);
+  }
 }
 
 @keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  14% { transform: scale(1.15); }
-  28% { transform: scale(1); }
-  42% { transform: scale(1.15); }
-  70% { transform: scale(1); }
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.15);
+  }
+
+  28% {
+    transform: scale(1);
+  }
+
+  42% {
+    transform: scale(1.15);
+  }
+
+  70% {
+    transform: scale(1);
+  }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes sparkle {
-  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
 }
 
 @keyframes confetti {
-  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100px) rotate(720deg);
+    opacity: 0;
+  }
 }
 
 @keyframes slide-up-bounce {
-  0% { transform: translateY(20px); opacity: 0; }
-  60% { transform: translateY(-5px); opacity: 1; }
-  100% { transform: translateY(0); }
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+  }
 }
 
 @keyframes slide-down-bounce {
-  0% { transform: translateY(-20px); opacity: 0; }
-  60% { transform: translateY(5px); opacity: 1; }
-  100% { transform: translateY(0); }
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+  }
 }
 
 @keyframes scale-in-bounce {
-  0% { transform: scale(0.8); opacity: 0; }
-  60% { transform: scale(1.05); opacity: 1; }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 @keyframes fade-in-up {
-  0% { opacity: 0; transform: translateY(10px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes swing {
-  0%, 100% { transform: rotate(0deg); transform-origin: top center; }
-  20% { transform: rotate(15deg); }
-  40% { transform: rotate(-10deg); }
-  60% { transform: rotate(5deg); }
-  80% { transform: rotate(-5deg); }
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+    transform-origin: top center;
+  }
+
+  20% {
+    transform: rotate(15deg);
+  }
+
+  40% {
+    transform: rotate(-10deg);
+  }
+
+  60% {
+    transform: rotate(5deg);
+  }
+
+  80% {
+    transform: rotate(-5deg);
+  }
 }
 
 @keyframes tada {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  10%, 20% { transform: scale(0.9) rotate(-3deg); }
-  30%, 50%, 70%, 90% { transform: scale(1.1) rotate(3deg); }
-  40%, 60%, 80% { transform: scale(1.1) rotate(-3deg); }
+
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  10%,
+  20% {
+    transform: scale(0.9) rotate(-3deg);
+  }
+
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: scale(1.1) rotate(3deg);
+  }
+
+  40%,
+  60%,
+  80% {
+    transform: scale(1.1) rotate(-3deg);
+  }
 }
 
 @keyframes rainbow-shift {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
 }
 
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4); }
-  70% { box-shadow: 0 0 0 10px hsl(var(--primary) / 0); }
-  100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px hsl(var(--primary) / 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
+  }
 }
 
 @keyframes delete-wobble {
-  0% { transform: scale(1) rotate(0deg); }
-  25% { transform: scale(1.1) rotate(-5deg); }
-  50% { transform: scale(0.9) rotate(5deg); opacity: 0.7; }
-  75% { transform: scale(0.5) rotate(-3deg); opacity: 0.4; }
-  100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  25% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+
+  50% {
+    transform: scale(0.9) rotate(5deg);
+    opacity: 0.7;
+  }
+
+  75% {
+    transform: scale(0.5) rotate(-3deg);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
 }
 
 @keyframes edit-glow {
-  0%, 100% { box-shadow: 0 0 5px hsl(var(--pastel-yellow) / 0.5); }
-  50% { box-shadow: 0 0 20px hsl(var(--pastel-yellow) / 0.8), 0 0 30px hsl(var(--pastel-orange) / 0.4); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px hsl(var(--pastel-yellow) / 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 20px hsl(var(--pastel-yellow) / 0.8), 0 0 30px hsl(var(--pastel-orange) / 0.4);
+  }
 }
 
 @keyframes success-check {
-  0% { transform: scale(0) rotate(-45deg); opacity: 0; }
-  50% { transform: scale(1.2) rotate(0deg); opacity: 1; }
-  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  0% {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.2) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
 }
 
 @keyframes ripple {
-  0% { transform: scale(0); opacity: 1; }
-  100% { transform: scale(4); opacity: 0; }
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
 }
 
 /* Cute Animation Utility Classes */
@@ -557,6 +778,7 @@
   .hover-lift {
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
   }
+
   .hover-lift:hover {
     transform: translateY(-4px);
   }
@@ -564,6 +786,7 @@
   .hover-grow {
     transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
+
   .hover-grow:hover {
     transform: scale(1.05);
   }
@@ -571,6 +794,7 @@
   .hover-shrink {
     transition: transform 0.2s ease;
   }
+
   .hover-shrink:hover {
     transform: scale(0.95);
   }
@@ -586,6 +810,7 @@
   .hover-glow {
     transition: box-shadow 0.3s ease;
   }
+
   .hover-glow:hover {
     box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
   }
@@ -644,7 +869,7 @@
     transform: translateY(-4px);
     border-color: hsl(var(--primary) / 0.2);
     box-shadow: 0 12px 40px -10px hsl(var(--primary) / 0.2),
-                0 4px 15px -5px hsl(var(--pastel-purple) / 0.15);
+      0 4px 15px -5px hsl(var(--pastel-purple) / 0.15);
   }
 
   .card-rainbow {
@@ -655,14 +880,12 @@
     content: '';
     position: absolute;
     inset: -2px;
-    background: linear-gradient(
-      90deg,
-      hsl(var(--pastel-purple)),
-      hsl(var(--pastel-blue)),
-      hsl(var(--pastel-green)),
-      hsl(var(--pastel-yellow)),
-      hsl(var(--pastel-purple))
-    );
+    background: linear-gradient(90deg,
+        hsl(var(--pastel-purple)),
+        hsl(var(--pastel-blue)),
+        hsl(var(--pastel-green)),
+        hsl(var(--pastel-yellow)),
+        hsl(var(--pastel-purple)));
     background-size: 200% 100%;
     border-radius: inherit;
     z-index: -1;
@@ -686,7 +909,7 @@
     transform: scale(1.01);
     border-color: hsl(var(--primary));
     box-shadow: 0 0 0 4px hsl(var(--primary) / 0.15),
-                0 4px 12px -2px hsl(var(--primary) / 0.1);
+      0 4px 12px -2px hsl(var(--primary) / 0.1);
   }
 }
 
@@ -714,9 +937,20 @@
 }
 
 @keyframes loading-dots {
-  0%, 20% { content: '.'; }
-  40% { content: '..'; }
-  60%, 100% { content: '...'; }
+
+  0%,
+  20% {
+    content: '.';
+  }
+
+  40% {
+    content: '..';
+  }
+
+  60%,
+  100% {
+    content: '...';
+  }
 }
 
 /* Cute Tooltip Arrow */
@@ -769,32 +1003,66 @@
 
 /* Shimmer Animation for Progress Bars */
 @keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(200%); }
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(200%);
+  }
 }
 
 /* Stagger Animation for Lists */
-.stagger-children > * {
+.stagger-children>* {
   animation: fade-in-up 0.4s ease-out forwards;
   opacity: 0;
 }
 
-.stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
-.stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
-.stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
-.stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
-.stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
-.stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
-.stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
-.stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
-.stagger-children > *:nth-child(9) { animation-delay: 0.45s; }
-.stagger-children > *:nth-child(10) { animation-delay: 0.5s; }
+.stagger-children>*:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.stagger-children>*:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.stagger-children>*:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.stagger-children>*:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.stagger-children>*:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.stagger-children>*:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+.stagger-children>*:nth-child(7) {
+  animation-delay: 0.35s;
+}
+
+.stagger-children>*:nth-child(8) {
+  animation-delay: 0.4s;
+}
+
+.stagger-children>*:nth-child(9) {
+  animation-delay: 0.45s;
+}
+
+.stagger-children>*:nth-child(10) {
+  animation-delay: 0.5s;
+}
 
 /* Cute Focus Ring - Purple-Based */
 .focus-ring-cute:focus {
   outline: none;
   box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2),
-              0 0 0 6px hsl(var(--pastel-purple) / 0.1);
+    0 0 0 6px hsl(var(--pastel-purple) / 0.1);
 }
 
 /* Glassmorphism Effect */
@@ -815,12 +1083,12 @@
 
 .text-gradient-rainbow {
   background: linear-gradient(90deg,
-    hsl(var(--pastel-purple)),
-    hsl(var(--pastel-blue)),
-    hsl(var(--pastel-green)),
-    hsl(var(--pastel-yellow)),
-    hsl(var(--pastel-orange)),
-    hsl(var(--pastel-red)));
+      hsl(var(--pastel-purple)),
+      hsl(var(--pastel-blue)),
+      hsl(var(--pastel-green)),
+      hsl(var(--pastel-yellow)),
+      hsl(var(--pastel-orange)),
+      hsl(var(--pastel-red)));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -832,4 +1100,487 @@
 ::selection {
   background: hsl(var(--primary) / 0.3);
   color: hsl(var(--foreground));
+}
+
+/* ─── Global Responsive Helpers ─────────────────────────────── */
+
+/* Fluid images & media */
+img,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Horizontal scroll for wide tables on mobile */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent long words from overflowing containers */
+* {
+  word-break: break-word;
+}
+
+/* Touch-friendly min tap target */
+@media (max-width: 1023px) {
+
+  button,
+  [role="button"],
+  a {
+    min-height: 36px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PROTECTED TEXT COLOURS
+   These rules ensure certain text colours are NEVER overridden
+   regardless of other global rules or theme overrides.
+══════════════════════════════════════════════════════════════ */
+
+/* text-black must always be truly black in light mode */
+:root:not(.dark) .text-black {
+  color: rgb(0 0 0) !important;
+}
+
+/* text-white must always be truly white in dark mode */
+.dark .text-white {
+  color: rgb(255 255 255) !important;
+}
+
+/* Medium priority badge (warning variant) — always dark text in light mode */
+:root:not(.dark) .border-yellow-200 {
+  color: rgb(0 0 0) !important;
+}
+
+/* Success badge — always readable dark green in light mode */
+:root:not(.dark) .text-green-700 {
+  color: hsl(142 72% 22%) !important;
+}
+
+/* Info badge / blue text — always readable dark blue in light mode */
+:root:not(.dark) .text-blue-700 {
+  color: hsl(213 72% 22%) !important;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   DARK MODE — Global White-shade text override
+   Forces ALL hardcoded Tailwind text colours to be
+   near-white so every element is readable in dark mode.
+══════════════════════════════════════════════════════════════ */
+
+/* Base: all text inherits white-shade foreground */
+.dark body,
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6,
+.dark p,
+.dark span,
+.dark label,
+.dark li,
+.dark td,
+.dark th,
+.dark caption,
+.dark blockquote,
+.dark figcaption,
+.dark dt,
+.dark dd {
+  color: inherit;
+}
+
+/* Gray / slate / zinc / neutral families → white-shade */
+.dark .text-gray-950,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-gray-500 {
+  color: hsl(0 0% 90%) !important;
+}
+
+.dark .text-gray-400 {
+  color: hsl(0 0% 78%) !important;
+}
+
+.dark .text-slate-950,
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: hsl(215 20% 88%) !important;
+}
+
+.dark .text-slate-400 {
+  color: hsl(215 15% 75%) !important;
+}
+
+.dark .text-zinc-950,
+.dark .text-zinc-900,
+.dark .text-zinc-800,
+.dark .text-zinc-700,
+.dark .text-zinc-600,
+.dark .text-zinc-500 {
+  color: hsl(0 0% 88%) !important;
+}
+
+.dark .text-zinc-400 {
+  color: hsl(0 0% 75%) !important;
+}
+
+.dark .text-neutral-950,
+.dark .text-neutral-900,
+.dark .text-neutral-800,
+.dark .text-neutral-700,
+.dark .text-neutral-600,
+.dark .text-neutral-500 {
+  color: hsl(0 0% 88%) !important;
+}
+
+.dark .text-neutral-400 {
+  color: hsl(0 0% 75%) !important;
+}
+
+.dark .text-stone-950,
+.dark .text-stone-900,
+.dark .text-stone-800,
+.dark .text-stone-700,
+.dark .text-stone-600,
+.dark .text-stone-500 {
+  color: hsl(30 5% 88%) !important;
+}
+
+/* Coloured text families → bright pastel equivalent in dark mode */
+.dark .text-amber-900,
+.dark .text-amber-800,
+.dark .text-amber-700,
+.dark .text-amber-600 {
+  color: hsl(45 90% 80%) !important;
+}
+
+.dark .text-amber-500 {
+  color: hsl(45 90% 72%) !important;
+}
+
+.dark .text-yellow-900,
+.dark .text-yellow-800,
+.dark .text-yellow-700,
+.dark .text-yellow-600 {
+  color: hsl(48 95% 80%) !important;
+}
+
+.dark .text-yellow-500 {
+  color: hsl(48 90% 72%) !important;
+}
+
+.dark .text-orange-900,
+.dark .text-orange-800,
+.dark .text-orange-700,
+.dark .text-orange-600 {
+  color: hsl(28 90% 80%) !important;
+}
+
+.dark .text-orange-500 {
+  color: hsl(28 90% 70%) !important;
+}
+
+.dark .text-red-900,
+.dark .text-red-800,
+.dark .text-red-700,
+.dark .text-red-600 {
+  color: hsl(0 80% 80%) !important;
+}
+
+.dark .text-red-500 {
+  color: hsl(0 75% 72%) !important;
+}
+
+.dark .text-rose-900,
+.dark .text-rose-800,
+.dark .text-rose-700,
+.dark .text-rose-600 {
+  color: hsl(355 80% 80%) !important;
+}
+
+.dark .text-rose-500 {
+  color: hsl(355 75% 72%) !important;
+}
+
+.dark .text-pink-900,
+.dark .text-pink-800,
+.dark .text-pink-700,
+.dark .text-pink-600 {
+  color: hsl(330 75% 82%) !important;
+}
+
+.dark .text-pink-500 {
+  color: hsl(330 70% 74%) !important;
+}
+
+.dark .text-purple-900,
+.dark .text-purple-800,
+.dark .text-purple-700,
+.dark .text-purple-600 {
+  color: hsl(270 75% 82%) !important;
+}
+
+.dark .text-purple-500 {
+  color: hsl(270 70% 74%) !important;
+}
+
+.dark .text-violet-900,
+.dark .text-violet-800,
+.dark .text-violet-700,
+.dark .text-violet-600 {
+  color: hsl(255 72% 82%) !important;
+}
+
+.dark .text-violet-500 {
+  color: hsl(255 68% 74%) !important;
+}
+
+.dark .text-indigo-900,
+.dark .text-indigo-800,
+.dark .text-indigo-700,
+.dark .text-indigo-600 {
+  color: hsl(239 72% 82%) !important;
+}
+
+.dark .text-indigo-500 {
+  color: hsl(239 68% 74%) !important;
+}
+
+.dark .text-blue-900,
+.dark .text-blue-800,
+.dark .text-blue-700,
+.dark .text-blue-600 {
+  color: hsl(213 80% 82%) !important;
+}
+
+.dark .text-blue-500 {
+  color: hsl(213 75% 74%) !important;
+}
+
+.dark .text-sky-900,
+.dark .text-sky-800,
+.dark .text-sky-700,
+.dark .text-sky-600 {
+  color: hsl(198 78% 82%) !important;
+}
+
+.dark .text-sky-500 {
+  color: hsl(198 74% 74%) !important;
+}
+
+.dark .text-cyan-900,
+.dark .text-cyan-800,
+.dark .text-cyan-700,
+.dark .text-cyan-600 {
+  color: hsl(187 72% 78%) !important;
+}
+
+.dark .text-cyan-500 {
+  color: hsl(187 68% 70%) !important;
+}
+
+.dark .text-teal-900,
+.dark .text-teal-800,
+.dark .text-teal-700,
+.dark .text-teal-600 {
+  color: hsl(175 65% 76%) !important;
+}
+
+.dark .text-teal-500 {
+  color: hsl(175 62% 68%) !important;
+}
+
+.dark .text-emerald-900,
+.dark .text-emerald-800,
+.dark .text-emerald-700,
+.dark .text-emerald-600 {
+  color: hsl(152 65% 76%) !important;
+}
+
+.dark .text-emerald-500 {
+  color: hsl(152 60% 68%) !important;
+}
+
+.dark .text-green-900,
+.dark .text-green-800,
+.dark .text-green-700,
+.dark .text-green-600 {
+  color: hsl(142 62% 76%) !important;
+}
+
+.dark .text-green-500 {
+  color: hsl(142 58% 68%) !important;
+}
+
+.dark .text-lime-900,
+.dark .text-lime-800,
+.dark .text-lime-700,
+.dark .text-lime-600 {
+  color: hsl(85 68% 74%) !important;
+}
+
+.dark .text-lime-500 {
+  color: hsl(85 64% 66%) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LIGHT MODE — Global dark text override
+   Forces ALL light/washed-out Tailwind text colours to be
+   dark and readable on light backgrounds.
+══════════════════════════════════════════════════════════════ */
+
+/* Gray / slate / zinc / neutral — light shades → dark */
+:root:not(.dark) .text-gray-50,
+:root:not(.dark) .text-gray-100,
+:root:not(.dark) .text-gray-200,
+:root:not(.dark) .text-gray-300,
+:root:not(.dark) .text-gray-400 {
+  color: hsl(0 0% 28%) !important;
+}
+
+:root:not(.dark) .text-slate-50,
+:root:not(.dark) .text-slate-100,
+:root:not(.dark) .text-slate-200,
+:root:not(.dark) .text-slate-300,
+:root:not(.dark) .text-slate-400 {
+  color: hsl(215 25% 28%) !important;
+}
+
+:root:not(.dark) .text-zinc-50,
+:root:not(.dark) .text-zinc-100,
+:root:not(.dark) .text-zinc-200,
+:root:not(.dark) .text-zinc-300,
+:root:not(.dark) .text-zinc-400 {
+  color: hsl(0 0% 28%) !important;
+}
+
+:root:not(.dark) .text-neutral-50,
+:root:not(.dark) .text-neutral-100,
+:root:not(.dark) .text-neutral-200,
+:root:not(.dark) .text-neutral-300,
+:root:not(.dark) .text-neutral-400 {
+  color: hsl(0 0% 28%) !important;
+}
+
+/* Colored families — light shades → dark equivalents */
+:root:not(.dark) .text-amber-100,
+:root:not(.dark) .text-amber-200,
+:root:not(.dark) .text-amber-300,
+:root:not(.dark) .text-amber-400 {
+  color: hsl(30 80% 28%) !important;
+}
+
+:root:not(.dark) .text-yellow-100,
+:root:not(.dark) .text-yellow-200,
+:root:not(.dark) .text-yellow-300,
+:root:not(.dark) .text-yellow-400 {
+  color: hsl(40 80% 24%) !important;
+}
+
+:root:not(.dark) .text-orange-100,
+:root:not(.dark) .text-orange-200,
+:root:not(.dark) .text-orange-300,
+:root:not(.dark) .text-orange-400 {
+  color: hsl(24 75% 28%) !important;
+}
+
+:root:not(.dark) .text-red-100,
+:root:not(.dark) .text-red-200,
+:root:not(.dark) .text-red-300,
+:root:not(.dark) .text-red-400 {
+  color: hsl(0 72% 30%) !important;
+}
+
+:root:not(.dark) .text-rose-100,
+:root:not(.dark) .text-rose-200,
+:root:not(.dark) .text-rose-300,
+:root:not(.dark) .text-rose-400 {
+  color: hsl(355 68% 30%) !important;
+}
+
+:root:not(.dark) .text-pink-100,
+:root:not(.dark) .text-pink-200,
+:root:not(.dark) .text-pink-300,
+:root:not(.dark) .text-pink-400 {
+  color: hsl(330 65% 30%) !important;
+}
+
+:root:not(.dark) .text-purple-100,
+:root:not(.dark) .text-purple-200,
+:root:not(.dark) .text-purple-300,
+:root:not(.dark) .text-purple-400 {
+  color: hsl(270 65% 30%) !important;
+}
+
+:root:not(.dark) .text-violet-100,
+:root:not(.dark) .text-violet-200,
+:root:not(.dark) .text-violet-300,
+:root:not(.dark) .text-violet-400 {
+  color: hsl(255 62% 30%) !important;
+}
+
+:root:not(.dark) .text-indigo-100,
+:root:not(.dark) .text-indigo-200,
+:root:not(.dark) .text-indigo-300,
+:root:not(.dark) .text-indigo-400 {
+  color: hsl(239 60% 30%) !important;
+}
+
+:root:not(.dark) .text-blue-100,
+:root:not(.dark) .text-blue-200,
+:root:not(.dark) .text-blue-300,
+:root:not(.dark) .text-blue-400 {
+  color: hsl(213 72% 28%) !important;
+}
+
+:root:not(.dark) .text-sky-100,
+:root:not(.dark) .text-sky-200,
+:root:not(.dark) .text-sky-300,
+:root:not(.dark) .text-sky-400 {
+  color: hsl(198 70% 26%) !important;
+}
+
+:root:not(.dark) .text-cyan-100,
+:root:not(.dark) .text-cyan-200,
+:root:not(.dark) .text-cyan-300,
+:root:not(.dark) .text-cyan-400 {
+  color: hsl(187 65% 24%) !important;
+}
+
+:root:not(.dark) .text-teal-100,
+:root:not(.dark) .text-teal-200,
+:root:not(.dark) .text-teal-300,
+:root:not(.dark) .text-teal-400 {
+  color: hsl(175 60% 22%) !important;
+}
+
+:root:not(.dark) .text-emerald-100,
+:root:not(.dark) .text-emerald-200,
+:root:not(.dark) .text-emerald-300,
+:root:not(.dark) .text-emerald-400 {
+  color: hsl(152 60% 22%) !important;
+}
+
+:root:not(.dark) .text-green-100,
+:root:not(.dark) .text-green-200,
+:root:not(.dark) .text-green-300,
+:root:not(.dark) .text-green-400 {
+  color: hsl(142 58% 22%) !important;
+}
+
+:root:not(.dark) .text-lime-100,
+:root:not(.dark) .text-lime-200,
+:root:not(.dark) .text-lime-300,
+:root:not(.dark) .text-lime-400 {
+  color: hsl(85 60% 22%) !important;
 }

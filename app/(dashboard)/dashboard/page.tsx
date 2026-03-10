@@ -213,11 +213,11 @@ export default function DashboardPage() {
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
               <CardTitle className="text-sm font-medium text-muted-foreground">In Progress</CardTitle>
               <div className="h-10 w-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
-                <Clock className="h-5 w-5 text-blue-600" />
+                <Clock className="h-5 w-5 text-blue-800 dark:text-blue-400" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-blue-600">{displayStats.inProgressCount}</div>
+              <div className="text-3xl font-bold text-blue-800 dark:text-blue-400">{displayStats.inProgressCount}</div>
               <p className="text-xs text-muted-foreground mt-1">
                 Tasks you&apos;re working on
               </p>
@@ -229,14 +229,14 @@ export default function DashboardPage() {
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
               <CardTitle className="text-sm font-medium text-muted-foreground">Completed</CardTitle>
               <div className="h-10 w-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-                <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+                <CheckCircle2 className="h-5 w-5 text-emerald-800 dark:text-emerald-400" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-emerald-600">{displayStats.completedCount}</div>
+              <div className="text-3xl font-bold text-emerald-800 dark:text-emerald-400">{displayStats.completedCount}</div>
               <div className="flex items-center gap-1 mt-1">
-                <TrendingUp className="h-3 w-3 text-emerald-500" />
-                <p className="text-xs text-emerald-600">Great progress!</p>
+                <TrendingUp className="h-3 w-3 text-emerald-700 dark:text-emerald-500" />
+                <p className="text-xs text-emerald-800 dark:text-emerald-400">Great progress!</p>
               </div>
             </CardContent>
           </Card>
@@ -246,11 +246,11 @@ export default function DashboardPage() {
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
               <CardTitle className="text-sm font-medium text-muted-foreground">Due Soon</CardTitle>
               <div className="h-10 w-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
-                <AlertCircle className="h-5 w-5 text-orange-600" />
+                <AlertCircle className="h-5 w-5 text-orange-800 dark:text-orange-400" />
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-orange-600">{displayStats.overdueCount}</div>
+              <div className="text-3xl font-bold text-orange-800 dark:text-orange-400">{displayStats.overdueCount}</div>
               <p className="text-xs text-muted-foreground mt-1">Needs attention</p>
             </CardContent>
           </Card>
@@ -477,11 +477,11 @@ export default function DashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <CardTitle className="text-sm font-medium text-muted-foreground">In Progress</CardTitle>
             <div className="h-10 w-10 rounded-xl bg-pastel-blue/30 flex items-center justify-center">
-              <Clock className="h-5 w-5 text-blue-500" />
+              <Clock className="h-5 w-5 text-blue-800 dark:text-blue-400" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">{stats?.inProgressCount || 0}</div>
+            <div className="text-3xl font-bold text-blue-800 dark:text-blue-400">{stats?.inProgressCount || 0}</div>
             <p className="text-xs text-muted-foreground mt-1">
               Currently being worked on
             </p>
@@ -493,14 +493,14 @@ export default function DashboardPage() {
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <CardTitle className="text-sm font-medium text-muted-foreground">Completed</CardTitle>
             <div className="h-10 w-10 rounded-xl bg-pastel-green/30 flex items-center justify-center">
-              <CheckCircle2 className="h-5 w-5 text-green-500" />
+              <CheckCircle2 className="h-5 w-5 text-emerald-800 dark:text-emerald-400" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">{stats?.completedCount || 0}</div>
+            <div className="text-3xl font-bold text-emerald-800 dark:text-emerald-400">{stats?.completedCount || 0}</div>
             <div className="flex items-center gap-1 mt-1">
-              <TrendingUp className="h-3 w-3 text-green-500" />
-              <p className="text-xs text-green-600">Tasks done</p>
+              <TrendingUp className="h-3 w-3 text-emerald-700 dark:text-emerald-500" />
+              <p className="text-xs text-emerald-800 dark:text-emerald-400">Tasks done</p>
             </div>
           </CardContent>
         </Card>

@@ -77,7 +77,7 @@ interface Category {
 
 const priorityColors = {
   Low: "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300",
-  Medium: "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300",
+  Medium: "bg-blue-100 text-black dark:bg-blue-900 dark:text-white",
   High: "bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-300",
   Urgent: "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300",
 };

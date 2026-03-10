@@ -23,11 +23,21 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NotificationCenter } from "@/components/notification-center";
+import { useSidebar } from "@/components/layout/sidebar-context";
 
 export function TopBar() {
   const { theme, setTheme } = useTheme();
   const { user, logout } = useAuth();
+  const { toggleMobile } = useSidebar();
   const pathname = usePathname();
+
+  const handleThemeToggle = () => {
+    document.documentElement.classList.add("theme-switching");
+    setTheme(theme === "dark" ? "light" : "dark");
+    setTimeout(() => {
+      document.documentElement.classList.remove("theme-switching");
+    }, 400);
+  };
 
   // Get page title from pathname
   const getPageTitle = () => {
@@ -37,11 +47,11 @@ export function TopBar() {
 
   return (
     <header className="sticky top-0 z-30 h-16 bg-background/90 backdrop-blur-lg border-b-2 border-primary/10 shadow-sm">
-      <div className="flex h-full items-center justify-between px-6 lg:px-8">
+      <div className="flex h-full items-center justify-between px-4 sm:px-6 lg:px-8">
 
         {/* Left side - Page title */}
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" className="lg:hidden rounded-xl hover:bg-primary/10">
+        <div className="flex items-center gap-3">
+          <Button variant="ghost" size="icon" onClick={toggleMobile} className="lg:hidden rounded-xl hover:bg-primary/10">
             <Menu className="h-5 w-5" />
           </Button>
           <div>
@@ -63,7 +73,7 @@ export function TopBar() {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            onClick={handleThemeToggle}
             className="text-muted-foreground hover:text-primary rounded-xl hover:bg-gradient-to-r hover:from-pastel-yellow/30 hover:to-pastel-orange/20 transition-all duration-300"
           >
             <Sun className="h-5 w-5 rotate-0 scale-100 transition-all duration-500 dark:-rotate-90 dark:scale-0" />

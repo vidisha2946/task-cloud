@@ -19,7 +19,7 @@ function DashboardContent({ children }: { children: React.ReactNode }) {
         )}
       >
         <TopBar />
-        <main className="p-6 lg:p-8">
+        <main className="p-4 sm:p-6 lg:p-8">
           <div
             className={cn(
               "mx-auto transition-all duration-300",

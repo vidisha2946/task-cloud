@@ -75,7 +75,7 @@ interface CalendarEvent {
 
 const priorityConfig: Record<string, { color: string; dot: string }> = {
   Low:    { color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300", dot: "bg-emerald-500" },
-  Medium: { color: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",           dot: "bg-blue-500" },
+  Medium: { color: "bg-blue-100 text-blue-900 dark:bg-blue-900/40 dark:text-blue-200",           dot: "bg-blue-500" },
   High:   { color: "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300",   dot: "bg-orange-500" },
   Urgent: { color: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",               dot: "bg-red-500" },
 };
