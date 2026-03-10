@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
 import { useSidebar } from "@/components/layout/sidebar-context";
 import { cn } from "@/lib/utils";
 import {
-  Cloud,
   LayoutDashboard,
   FolderKanban,
   ListTodo,
@@ -204,8 +204,14 @@ export function Sidebar({ className }: SidebarProps) {
         >
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-pastel-pink/30 rounded-xl blur-lg group-hover:blur-xl group-hover:scale-110 transition-all duration-300" />
-            <div className="relative bg-gradient-to-br from-primary via-primary to-pastel-purple p-2.5 rounded-xl shadow-cute group-hover:shadow-cute-lg transition-all duration-300 group-hover:scale-105">
-              <Cloud className="h-5 w-5 text-primary-foreground group-hover:animate-bounce-cute" />
+            <div className="relative rounded-xl shadow-cute group-hover:shadow-cute-lg transition-all duration-300 group-hover:scale-105 overflow-hidden">
+              <Image
+                src="/logo.png"
+                alt="TaskCloud Logo"
+                width={40}
+                height={40}
+                className="group-hover:animate-bounce-cute"
+              />
             </div>
           </div>
           {!isCollapsed && (

@@ -1,9 +1,10 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Cloud, ArrowRight, Github, Linkedin } from "lucide-react";
+import { ArrowRight, Github, Linkedin } from "lucide-react";
 
 export function Navbar() {
   const [mounted, setMounted] = useState(false);
@@ -23,9 +24,13 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           <div className="relative">
             <div className="absolute inset-0 bg-primary/20 rounded-full blur-sm" />
-            <div className="relative bg-gradient-to-br from-primary to-primary/80 p-1.5 rounded-full">
-              <Cloud className="h-4 w-4 text-primary-foreground" />
-            </div>
+            <Image
+              src="/logo.png"
+              alt="TaskCloud Logo"
+              width={32}
+              height={32}
+              className="relative rounded-full"
+            />
           </div>
           <span className="text-lg font-bold bg-gradient-to-r from-primary to-purple-600 bg-clip-text text-transparent hidden sm:inline-block">
             TaskCloud

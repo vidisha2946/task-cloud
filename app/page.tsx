@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Navbar } from "@/components/Navbar";
 import {
-  Cloud,
   CheckCircle2,
   Users,
   User,
@@ -675,9 +675,7 @@ export default function LandingPage() {
             {/* Brand */}
             <div className="md:col-span-2">
               <div className="flex items-center gap-3 mb-4">
-                <div className="bg-gradient-to-br from-primary to-primary/80 p-2 rounded-xl">
-                  <Cloud className="h-5 w-5 text-primary-foreground" />
-                </div>
+                <Image src="/logo.png" alt="TaskCloud Logo" width={36} height={36} className="rounded-xl" />
                 <span className="font-bold text-lg">TaskCloud</span>
               </div>
               <p className="text-sm text-muted-foreground mb-4 max-w-sm">
