@@ -163,7 +163,7 @@ export default function DashboardPage() {
     return (
       <div className="space-y-8">
         {/* Welcome Header - Personal Use */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 p-8 border border-border/50">
+        <div className="relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 p-5 sm:p-8 border border-border/50">
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
           <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
           <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -172,10 +172,10 @@ export default function DashboardPage() {
                 <Star className="h-5 w-5 text-primary" />
                 <span className="text-sm font-medium text-primary">Personal Space</span>
               </div>
-              <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
                 Welcome back, {user?.userName}
               </h1>
-              <p className="text-muted-foreground max-w-md">
+              <p className="text-sm sm:text-base text-muted-foreground max-w-md">
                 Your personal productivity hub. Organize your life, achieve your goals!
               </p>
             </div>
@@ -191,7 +191,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Personal Stats Cards */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-4">
           <Card className="relative overflow-hidden group border-border hover:border-primary/50 transition-colors">
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
@@ -201,7 +201,7 @@ export default function DashboardPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-primary">{displayStats.totalTasks}</div>
+              <div className="text-2xl sm:text-3xl font-bold text-primary">{displayStats.totalTasks}</div>
               <p className="text-xs text-muted-foreground mt-1">
                 Total personal tasks
               </p>
@@ -217,7 +217,7 @@ export default function DashboardPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-blue-800 dark:text-blue-400">{displayStats.inProgressCount}</div>
+              <div className="text-2xl sm:text-3xl font-bold text-blue-800 dark:text-blue-400">{displayStats.inProgressCount}</div>
               <p className="text-xs text-muted-foreground mt-1">
                 Tasks you&apos;re working on
               </p>
@@ -233,7 +233,7 @@ export default function DashboardPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-emerald-800 dark:text-emerald-400">{displayStats.completedCount}</div>
+              <div className="text-2xl sm:text-3xl font-bold text-emerald-800 dark:text-emerald-400">{displayStats.completedCount}</div>
               <div className="flex items-center gap-1 mt-1">
                 <TrendingUp className="h-3 w-3 text-emerald-700 dark:text-emerald-500" />
                 <p className="text-xs text-emerald-800 dark:text-emerald-400">Great progress!</p>
@@ -250,13 +250,13 @@ export default function DashboardPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-orange-800 dark:text-orange-400">{displayStats.overdueCount}</div>
+              <div className="text-2xl sm:text-3xl font-bold text-orange-800 dark:text-orange-400">{displayStats.overdueCount}</div>
               <p className="text-xs text-muted-foreground mt-1">Needs attention</p>
             </CardContent>
           </Card>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
           {/* Quick Tasks */}
           <Card className="border-border">
             <CardHeader className="flex flex-row items-center justify-between pb-4">
@@ -427,7 +427,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Welcome Header */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 p-8 border border-border/50">
+      <div className="relative overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 p-5 sm:p-8 border border-border/50">
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
         <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
         <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -436,10 +436,10 @@ export default function DashboardPage() {
               <Sparkles className="h-5 w-5 text-primary" />
               <span className="text-sm font-medium text-primary">Dashboard</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">
               Welcome back, {user?.userName}
             </h1>
-            <p className="text-muted-foreground max-w-md">
+            <p className="text-sm sm:text-base text-muted-foreground max-w-md">
               Here&apos;s an overview of your tasks and projects. Stay productive!
             </p>
           </div>
@@ -455,7 +455,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:gap-6 grid-cols-2 lg:grid-cols-4">
         <Card className="relative overflow-hidden group">
           <div className="absolute inset-0 bg-gradient-to-br from-pastel-purple/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
@@ -465,7 +465,7 @@ export default function DashboardPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold">{stats?.totalTasks || 0}</div>
+            <div className="text-2xl sm:text-3xl font-bold">{stats?.totalTasks || 0}</div>
             <p className="text-xs text-muted-foreground mt-1">
               Across all projects
             </p>
@@ -481,7 +481,7 @@ export default function DashboardPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-blue-800 dark:text-blue-400">{stats?.inProgressCount || 0}</div>
+            <div className="text-2xl sm:text-3xl font-bold text-blue-800 dark:text-blue-400">{stats?.inProgressCount || 0}</div>
             <p className="text-xs text-muted-foreground mt-1">
               Currently being worked on
             </p>
@@ -497,7 +497,7 @@ export default function DashboardPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-emerald-800 dark:text-emerald-400">{stats?.completedCount || 0}</div>
+            <div className="text-2xl sm:text-3xl font-bold text-emerald-800 dark:text-emerald-400">{stats?.completedCount || 0}</div>
             <div className="flex items-center gap-1 mt-1">
               <TrendingUp className="h-3 w-3 text-emerald-700 dark:text-emerald-500" />
               <p className="text-xs text-emerald-800 dark:text-emerald-400">Tasks done</p>
@@ -514,7 +514,7 @@ export default function DashboardPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-3xl font-bold text-destructive">
+            <div className="text-2xl sm:text-3xl font-bold text-destructive">
               {stats?.overdueCount || 0}
             </div>
             <p className="text-xs text-muted-foreground mt-1">Needs attention</p>
@@ -522,7 +522,7 @@ export default function DashboardPage() {
         </Card>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
         {/* Recent Tasks */}
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-4">

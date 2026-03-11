@@ -370,15 +370,15 @@ export function Sidebar({ className }: SidebarProps) {
         {/* Backdrop */}
         {isMobileOpen && (
           <div
-            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-md lg:hidden transition-opacity duration-300"
             onClick={() => setIsMobileOpen(false)}
           />
         )}
         {/* Drawer */}
         <div
           className={cn(
-            "fixed left-0 top-0 z-50 h-screen w-64 transition-transform duration-300 ease-out lg:hidden",
-            isMobileOpen ? "translate-x-0" : "-translate-x-full"
+            "fixed left-0 top-0 z-50 h-screen w-[280px] transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] lg:hidden shadow-2xl",
+            isMobileOpen ? "translate-x-0 opacity-100" : "-translate-x-full opacity-0"
           )}
         >
           {sidebarContent}

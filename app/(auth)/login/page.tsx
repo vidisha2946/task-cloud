@@ -36,7 +36,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-background px-3 py-6 sm:p-4 relative overflow-hidden">
       {/* Animated Background */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Gradient Orbs with Animation */}
@@ -116,11 +116,11 @@ export default function LoginPage() {
 
       {/* Main Card with Animation */}
       <Card
-        className={`w-full max-w-md relative z-10 shadow-pastel-lg border-border/50 backdrop-blur-sm bg-background/95 transition-all duration-700 ease-out ${
+        className={`w-full max-w-[360px] sm:max-w-md relative z-10 shadow-pastel-lg border-border/50 backdrop-blur-sm bg-background/95 transition-all duration-700 ease-out ${
           mounted ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-95'
         }`}
       >
-        <CardHeader className="space-y-1 text-center pb-8">
+        <CardHeader className="space-y-1 text-center pb-4 sm:pb-8 px-4 sm:px-6">
           {/* Animated Logo */}
           <div
             className={`flex items-center justify-center gap-3 mb-6 transition-all duration-500 delay-200 ${
@@ -136,7 +136,7 @@ export default function LoginPage() {
                 <Cloud className="h-7 w-7 text-primary-foreground" />
               </div>
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-primary to-pastel-purple bg-clip-text text-transparent">
+            <span className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-primary to-pastel-purple bg-clip-text text-transparent">
               TaskCloud
             </span>
           </div>
@@ -156,7 +156,7 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
-          <CardContent className="space-y-5">
+          <CardContent className="space-y-4 sm:space-y-5 px-4 sm:px-6">
             {error && (
               <div className="p-4 text-sm text-destructive bg-destructive/10 rounded-xl border border-destructive/20 flex items-center gap-2 animate-shake">
                 <Sparkles className="h-4 w-4 flex-shrink-0" />
@@ -196,7 +196,7 @@ export default function LoginPage() {
               />
             </div>
           </CardContent>
-          <CardFooter className="flex flex-col space-y-4 pt-2">
+          <CardFooter className="flex flex-col space-y-3 sm:space-y-4 pt-2 px-4 sm:px-6">
             <Button
               type="submit"
               className={`w-full h-12 transition-all duration-500 delay-700 hover:scale-[1.02] hover:shadow-pastel-lg active:scale-[0.98] ${

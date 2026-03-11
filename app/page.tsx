@@ -206,23 +206,23 @@ export default function LandingPage() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 px-4">
+      <section className="relative pt-24 sm:pt-32 pb-12 sm:pb-20 px-4">
         {/* Animated Background */}
-        <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden hidden sm:block">
           <div
-            className={`absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-pastel-purple/30 to-pastel-pink/20 rounded-full blur-3xl transition-all duration-1000 ${
+            className={`absolute top-20 left-10 w-64 sm:w-96 h-64 sm:h-96 bg-gradient-to-br from-pastel-purple/30 to-pastel-pink/20 rounded-full blur-3xl transition-all duration-1000 ${
               mounted ? "opacity-100" : "opacity-0"
             }`}
             style={{ animation: mounted ? "float 10s ease-in-out infinite" : "none" }}
           />
           <div
-            className={`absolute top-40 right-10 w-80 h-80 bg-gradient-to-bl from-pastel-blue/30 to-pastel-purple/20 rounded-full blur-3xl transition-all duration-1000 delay-200 ${
+            className={`absolute top-40 right-10 w-56 sm:w-80 h-56 sm:h-80 bg-gradient-to-bl from-pastel-blue/30 to-pastel-purple/20 rounded-full blur-3xl transition-all duration-1000 delay-200 ${
               mounted ? "opacity-100" : "opacity-0"
             }`}
             style={{ animation: mounted ? "float 12s ease-in-out infinite reverse" : "none" }}
           />
           <div
-            className={`absolute bottom-20 left-1/3 w-72 h-72 bg-gradient-to-tr from-pastel-pink/30 to-pastel-blue/20 rounded-full blur-3xl transition-all duration-1000 delay-300 ${
+            className={`absolute bottom-20 left-1/3 w-48 sm:w-72 h-48 sm:h-72 bg-gradient-to-tr from-pastel-pink/30 to-pastel-blue/20 rounded-full blur-3xl transition-all duration-1000 delay-300 ${
               mounted ? "opacity-100" : "opacity-0"
             }`}
             style={{ animation: mounted ? "float 8s ease-in-out infinite" : "none" }}
@@ -261,14 +261,14 @@ export default function LandingPage() {
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-8">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-medium mb-6 sm:mb-8">
               <Sparkles className="h-4 w-4" />
               Modern Task Management Made Simple
             </div>
           </div>
 
           <h1
-            className={`text-5xl sm:text-6xl lg:text-7xl font-bold mb-6 transition-all duration-700 delay-300 ${
+            className={`text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 transition-all duration-700 delay-300 ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -280,7 +280,7 @@ export default function LandingPage() {
           </h1>
 
           <p
-            className={`text-xl text-muted-foreground max-w-2xl mx-auto mb-10 transition-all duration-700 delay-400 ${
+            className={`text-sm sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 sm:mb-10 px-2 transition-all duration-700 delay-400 ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -294,13 +294,13 @@ export default function LandingPage() {
             }`}
           >
             <Link href="/register">
-              <Button size="lg" className="h-14 px-8 text-lg shadow-pastel-lg hover:scale-105 transition-transform">
+              <Button size="lg" className="h-12 sm:h-14 px-6 sm:px-8 text-base sm:text-lg shadow-pastel-lg hover:scale-105 transition-transform">
                 Start Free Today
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
             <Link href="#features">
-              <Button variant="outline" size="lg" className="h-14 px-8 text-lg hover:scale-105 transition-transform">
+              <Button variant="outline" size="lg" className="h-12 sm:h-14 px-6 sm:px-8 text-base sm:text-lg hover:scale-105 transition-transform">
                 Learn More
                 <ChevronDown className="ml-2 h-5 w-5" />
               </Button>
@@ -309,7 +309,7 @@ export default function LandingPage() {
 
           {/* Stats */}
           <div
-            className={`grid grid-cols-2 sm:grid-cols-4 gap-8 mt-16 transition-all duration-700 delay-600 ${
+            className={`grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 mt-10 sm:mt-16 transition-all duration-700 delay-600 ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -320,7 +320,7 @@ export default function LandingPage() {
                   <div className="flex justify-center mb-2">
                     <Icon className="h-6 w-6 text-primary group-hover:scale-110 transition-transform" />
                   </div>
-                  <p className="text-3xl font-bold bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
+                  <p className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
                     {stat.value}
                   </p>
                   <p className="text-sm text-muted-foreground">{stat.label}</p>
@@ -332,10 +332,10 @@ export default function LandingPage() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-20 px-4 bg-muted/30">
+      <section id="features" className="py-12 sm:py-20 px-4 bg-muted/30">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
               Everything You Need to{" "}
               <span className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
                 Stay Organized
@@ -346,7 +346,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
@@ -376,10 +376,10 @@ export default function LandingPage() {
       </section>
 
       {/* Additional Features Section */}
-      <section className="py-20 px-4">
+      <section className="py-12 sm:py-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
               More{" "}
               <span className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
                 Amazing Features
@@ -390,7 +390,7 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {additionalFeatures.map((feature, index) => {
               const Icon = feature.icon;
               return (
@@ -415,10 +415,10 @@ export default function LandingPage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 px-4 bg-muted/30">
+      <section className="py-12 sm:py-20 px-4 bg-muted/30">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
               How{" "}
               <span className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
                 TaskCloud
@@ -459,10 +459,10 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 px-4">
+      <section className="py-12 sm:py-20 px-4">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
               What Our{" "}
               <span className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
                 Users Say
@@ -513,10 +513,10 @@ export default function LandingPage() {
       </section>
 
       {/* Role Section */}
-      <section className="py-20 px-4 bg-muted/30">
+      <section className="py-12 sm:py-20 px-4 bg-muted/30">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
               Built for{" "}
               <span className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
                 Everyone
@@ -527,11 +527,11 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {/* Manager Card */}
             <Card className="overflow-hidden border-2 hover:border-primary/30 transition-all duration-300 hover:shadow-xl">
               <div className="h-2 bg-gradient-to-r from-purple-500 to-pink-500" />
-              <CardContent className="p-8">
+              <CardContent className="p-5 sm:p-8">
                 <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-6">
                   <Shield className="h-8 w-8 text-white" />
                 </div>
@@ -556,7 +556,7 @@ export default function LandingPage() {
             {/* Employee Card */}
             <Card className="overflow-hidden border-2 hover:border-primary/30 transition-all duration-300 hover:shadow-xl">
               <div className="h-2 bg-gradient-to-r from-blue-500 to-cyan-500" />
-              <CardContent className="p-8">
+              <CardContent className="p-5 sm:p-8">
                 <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-6">
                   <Users className="h-8 w-8 text-white" />
                 </div>
@@ -581,7 +581,7 @@ export default function LandingPage() {
             {/* Personal Use Card */}
             <Card className="overflow-hidden border-2 hover:border-green-500/30 transition-all duration-300 hover:shadow-xl">
               <div className="h-2 bg-gradient-to-r from-green-500 to-emerald-500" />
-              <CardContent className="p-8">
+              <CardContent className="p-5 sm:p-8">
                 <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mb-6">
                   <User className="h-8 w-8 text-white" />
                 </div>
@@ -607,9 +607,9 @@ export default function LandingPage() {
       </section>
 
       {/* Tech Stack Section */}
-      <section className="py-20 px-4">
+      <section className="py-12 sm:py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
             Built with{" "}
             <span className="bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
               Modern Technology
@@ -633,16 +633,16 @@ export default function LandingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-4 bg-muted/30">
+      <section className="py-12 sm:py-20 px-4 bg-muted/30">
         <div className="max-w-4xl mx-auto text-center">
           <div className="relative">
             {/* Background decoration */}
             <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-purple-500/10 to-pink-500/10 rounded-3xl blur-3xl" />
 
             <Card className="relative border-2 border-primary/20 shadow-pastel-lg overflow-hidden">
-              <CardContent className="p-12">
+              <CardContent className="p-6 sm:p-12">
                 <Rocket className="h-12 w-12 text-primary mx-auto mb-6" />
-                <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4">
                   Ready to Get Started?
                 </h2>
                 <p className="text-muted-foreground max-w-xl mx-auto mb-8">
@@ -651,13 +651,13 @@ export default function LandingPage() {
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-4">
                   <Link href="/register">
-                    <Button size="lg" className="h-14 px-10 text-lg shadow-pastel hover:scale-105 transition-transform">
+                    <Button size="lg" className="h-12 sm:h-14 px-6 sm:px-10 text-base sm:text-lg shadow-pastel hover:scale-105 transition-transform">
                       Create Free Account
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
                   </Link>
                   <Link href="/login">
-                    <Button variant="outline" size="lg" className="h-14 px-10 text-lg hover:scale-105 transition-transform">
+                    <Button variant="outline" size="lg" className="h-12 sm:h-14 px-6 sm:px-10 text-base sm:text-lg hover:scale-105 transition-transform">
                       Sign In
                     </Button>
                   </Link>
@@ -669,9 +669,9 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-4 border-t bg-muted/20">
+      <footer className="py-8 sm:py-12 px-4 border-t bg-muted/20">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
             {/* Brand */}
             <div className="md:col-span-2">
               <div className="flex items-center gap-3 mb-4">

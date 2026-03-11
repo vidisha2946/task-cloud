@@ -47,15 +47,15 @@ export function TopBar() {
 
   return (
     <header className="sticky top-0 z-30 h-16 bg-background/90 backdrop-blur-lg border-b-2 border-primary/10 shadow-sm">
-      <div className="flex h-full items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="flex h-full items-center justify-between px-3 sm:px-6 lg:px-8">
 
         {/* Left side - Page title */}
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="icon" onClick={toggleMobile} className="lg:hidden rounded-xl hover:bg-primary/10">
+          <Button variant="ghost" size="icon" onClick={toggleMobile} className="lg:hidden rounded-xl hover:bg-primary/10 h-10 w-10">
             <Menu className="h-5 w-5" />
           </Button>
           <div>
-            <h1 className="text-xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
+            <h1 className="text-base sm:text-xl font-bold bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent">
               {getPageTitle()}
             </h1>
             <p className="text-sm text-muted-foreground hidden sm:block">
