@@ -1,10 +1,10 @@
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../generated/prisma"
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
 }
 
 model projects {
@@ -15,12 +15,12 @@ model projects {
   CategoryID    Int?
   GroupID       Int?
   CreatedAt     DateTime           @default(now())
-  users         users?             @relation(fields: [CreatedBy], references: [UserID], map: "Projects_CreatedBy_fkey")
+  users         users?             @relation(fields: [CreatedBy], references: [UserID])
   category      projectcategories? @relation(fields: [CategoryID], references: [CategoryID], onDelete: SetNull)
   projectgroup  projectgroups?     @relation(fields: [GroupID], references: [GroupID], onDelete: SetNull)
   tasklists     tasklists[]
 
-  @@index([CreatedBy], map: "Projects_CreatedBy_fkey")
+  @@index([CreatedBy])
   @@index([CategoryID])
   @@index([GroupID])
 }
@@ -71,7 +71,7 @@ model projectcategories {
 
 model roles {
   RoleID    Int         @id @default(autoincrement())
-  RoleName  String      @unique(map: "Roles_RoleName_key") @db.VarChar(50)
+  RoleName  String      @unique @db.VarChar(50)
   userroles userroles[]
 }
 
@@ -81,11 +81,11 @@ model taskcomments {
   UserID      Int?
   CommentText String   @db.VarChar(255)
   CreatedAt   DateTime @default(now())
-  tasks       tasks?   @relation(fields: [TaskID], references: [TaskID], onDelete: Cascade, map: "TaskComments_TaskID_fkey")
-  users       users?   @relation(fields: [UserID], references: [UserID], onDelete: Cascade, map: "TaskComments_UserID_fkey")
+  tasks       tasks?   @relation(fields: [TaskID], references: [TaskID], onDelete: Cascade)
+  users       users?   @relation(fields: [UserID], references: [UserID], onDelete: Cascade)
 
-  @@index([TaskID], map: "TaskComments_TaskID_fkey")
-  @@index([UserID], map: "TaskComments_UserID_fkey")
+  @@index([TaskID])
+  @@index([UserID])
 }
 
 model taskhistory {
@@ -94,21 +94,21 @@ model taskhistory {
   ChangedBy  Int?
   ChangeType String   @db.VarChar(50)
   ChangeTime DateTime @default(now())
-  users      users?   @relation(fields: [ChangedBy], references: [UserID], map: "TaskHistory_ChangedBy_fkey")
-  tasks      tasks?   @relation(fields: [TaskID], references: [TaskID], onDelete: Cascade, map: "TaskHistory_TaskID_fkey")
+  users      users?   @relation(fields: [ChangedBy], references: [UserID])
+  tasks      tasks?   @relation(fields: [TaskID], references: [TaskID], onDelete: Cascade)
 
-  @@index([ChangedBy], map: "TaskHistory_ChangedBy_fkey")
-  @@index([TaskID], map: "TaskHistory_TaskID_fkey")
+  @@index([ChangedBy])
+  @@index([TaskID])
 }
 
 model tasklists {
   ListID    Int       @id @default(autoincrement())
   ProjectID Int?
   ListName  String    @db.VarChar(100)
-  projects  projects? @relation(fields: [ProjectID], references: [ProjectID], onDelete: Cascade, map: "TaskLists_ProjectID_fkey")
+  projects  projects? @relation(fields: [ProjectID], references: [ProjectID], onDelete: Cascade)
   tasks     tasks[]
 
-  @@index([ProjectID], map: "TaskLists_ProjectID_fkey")
+  @@index([ProjectID])
 }
 
 model tasks {
@@ -125,30 +125,30 @@ model tasks {
   IsPrivate    Boolean        @default(false)
   taskcomments taskcomments[]
   taskhistory  taskhistory[]
-  users        users?         @relation("TaskAssignee", fields: [AssignedTo], references: [UserID], map: "Tasks_AssignedTo_fkey")
-  creator      users?         @relation("TaskCreator", fields: [CreatedBy], references: [UserID], map: "Tasks_CreatedBy_fkey")
-  tasklists    tasklists?     @relation(fields: [ListID], references: [ListID], onDelete: Cascade, map: "Tasks_ListID_fkey")
+  users        users?         @relation("TaskAssignee", fields: [AssignedTo], references: [UserID])
+  creator      users?         @relation("TaskCreator", fields: [CreatedBy], references: [UserID])
+  tasklists    tasklists?     @relation(fields: [ListID], references: [ListID], onDelete: Cascade)
 
-  @@index([AssignedTo], map: "Tasks_AssignedTo_fkey")
-  @@index([CreatedBy], map: "Tasks_CreatedBy_fkey")
-  @@index([ListID], map: "Tasks_ListID_fkey")
+  @@index([AssignedTo])
+  @@index([CreatedBy])
+  @@index([ListID])
 }
 
 model userroles {
   UserRoleID Int   @id @default(autoincrement())
   UserID     Int
   RoleID     Int
-  roles      roles @relation(fields: [RoleID], references: [RoleID], onDelete: Cascade, map: "UserRoles_RoleID_fkey")
-  users      users @relation(fields: [UserID], references: [UserID], onDelete: Cascade, map: "UserRoles_UserID_fkey")
+  roles      roles @relation(fields: [RoleID], references: [RoleID], onDelete: Cascade)
+  users      users @relation(fields: [UserID], references: [UserID], onDelete: Cascade)
 
-  @@index([RoleID], map: "UserRoles_RoleID_fkey")
-  @@index([UserID], map: "UserRoles_UserID_fkey")
+  @@index([RoleID])
+  @@index([UserID])
 }
 
 model users {
   UserID                  Int                       @id @default(autoincrement())
-  UserName                String                    @unique(map: "Users_UserName_key") @db.VarChar(50)
-  Email                   String                    @unique(map: "Users_Email_key") @db.VarChar(100)
+  UserName                String                    @unique @db.VarChar(50)
+  Email                   String                    @unique @db.VarChar(100)
   PasswordHash            String?                   @db.VarChar(255)
   CreatedAt               DateTime                  @default(now())
   projects                projects[]
