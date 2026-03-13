@@ -23,7 +23,7 @@ export async function GET() {
     });
 
     const pendingCount = taskStats.find((s: { Status: tasks_Status }) => s.Status === "Pending")?._count.Status || 0;
-    const inProgressCount = taskStats.find((s: { Status: tasks_Status }) => s.Status === "In Progress")?._count.Status || 0;
+    const inProgressCount = taskStats.find((s: { Status: tasks_Status }) => s.Status === tasks_Status.In_Progress)?._count.Status || 0;
     const completedCount = taskStats.find((s: { Status: tasks_Status }) => s.Status === "Completed")?._count.Status || 0;
     const totalTasks = pendingCount + inProgressCount + completedCount;
 
