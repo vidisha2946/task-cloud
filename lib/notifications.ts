@@ -1,5 +1,5 @@
 import prisma from "@/lib/prisma";
-import { notification_Type } from "@/generated/prisma/enums";
+import { notification_Type } from "@/generated/prisma";
 
 interface CreateNotificationParams {
   userId: number;
